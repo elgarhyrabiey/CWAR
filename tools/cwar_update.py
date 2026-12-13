@@ -1,0 +1,238 @@
+"""Weekly CWAR update from contractor WPRs (engmostafa2982-sudo/PROJECTS-).
+
+usage: python3 cwar_update.py BASE.xlsx PROJECTS_ROOT CALIB_WEEK CUR_WEEK REPORT_DATE OUT.xlsx
+  BASE.xlsx    last CWAR workbook (e.g. CWAR-08Dec2026-R00.xlsx)
+  CALIB_WEEK   week folder prefix whose WPRs fed BASE (e.g. W11)  -> used to prove each field mapping
+  CUR_WEEK     week folder prefix to apply (e.g. W12)
+  REPORT_DATE  YYYY-MM-DD, written to CWAR!B4 and BC of updated rows
+Writes OUT.xlsx (cell values edited in the XML: formulas, charts, pivots, slicers untouched,
+fullCalcOnLoad set), plus OUT.changes.md and OUT.csv (CWAR sheet).
+"""
+import sys, re, glob, os, zipfile, datetime, warnings, csv
+import openpyxl
+from openpyxl.utils import column_index_from_string as CI
+warnings.filterwarnings('ignore')
+
+# project folder number -> CWAR project ID
+IDS = {'01':'RDH4-02-002','02':'JDH3-02-009','03':'KHJ1-02-007','04':'JDH3-02-008','05':'DAM3-02-007',
+       '06':'DAM2-02-009','07':'SUD1-02-011','08':'JDH1-02-003','09':'TAB1-02-003','10':'DAM3-02-008',
+       '11':'DAM3-05-011','12':'DHRT-02-001','13':'DAMT-02-001','14':'MKH2-02-003','15':'MKH2-02-004',
+       '16':'SUD1-05-018','17':'MLTX-02-003','18':'MLTX-02-004','19':'MLTX-02-005','20':'JDH3-02-011'}
+# CWAR column <- source key. Core progress always applied; others only when calibrated.
+CORE = [('BG','AD'),('BH','AE'),('CP','AF'),('CQ','AG')]
+OPT  = [('AY','T'),('CG','EU'),('CH','EV'),('CI','AI'),('CK','AH'),('CL','BD'),('CE','CSCV'),
+        ('CF','CX'),('CD','CU'),('AL','AA'),('AE','CD'),('AF','CN')]
+NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','CO':'Original Physical Plan %',
+         'CP':'Revised Physical Plan %','CQ':'Physical Actual %','AY':'Forecast / IHO Date','CG':'Total Manhours',
+         'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
+         'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
+         'AE':'Count of Invoices Submitted','AF':'Last Invoice Period','BC':'Data Date'}
+PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
+num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
+
+def sheetnames(f):
+    try:
+        x = zipfile.ZipFile(f).read('xl/workbook.xml').decode('utf8','ignore')
+        return re.findall(r'<sheet [^>]*name="([^"]+)"', x)
+    except Exception: return []
+
+def read_wpr(f):
+    """Merge DB sheet row 4 (if valid) with the 'Weekly Progress Report' header block and HSE-Stat."""
+    wb = openpyxl.load_workbook(f, read_only=True, data_only=True); d = {}
+    if 'DB' in wb.sheetnames:
+        r = list(list(wb['DB'].iter_rows(min_row=4, max_row=4, values_only=True))[0])
+        g = lambda c: r[CI(c)-1] if CI(c)-1 < len(r) else None
+        a = g('A')
+        if isinstance(a, datetime.datetime) and a.year >= 2026:  # skip broken (#REF!) or stale DB sheets
+            for k in ['A','T','AA','AD','AE','AF','AG','AH','AI','BD','CD','CN','CS','CU','CV','CX','EU','EV']:
+                d[k] = g(k)
+            if num(g('CV')): d['CSCV'] = (g('CS') or 0) + g('CV') if (g('CS') is None or num(g('CS'))) else None
+    nm = [n for n in wb.sheetnames if n.strip().lower() == 'weekly progress report']
+    if nm:
+        rows = [list(x) for x in wb[nm[0]].iter_rows(min_row=1, max_row=6, max_col=40, values_only=True)]
+        w = {'AD':rows[2][21], 'AE':rows[3][21], 'AF':rows[2][23], 'AG':rows[3][23]}
+        if all(num(v) for v in w.values()):
+            for k,v in w.items(): d.setdefault(k, v)
+        for j,v in enumerate(rows[4]):
+            if isinstance(v,str) and v.strip().lower().startswith('forecast completion'):
+                fc = [x for x in rows[4][j+1:j+8] if x not in (None,'')]
+                if fc and isinstance(fc[0], datetime.datetime): d.setdefault('T', fc[0])
+        dd = [x for x in rows[0][31:40] if isinstance(x, datetime.datetime)]
+        if dd: d.setdefault('A', dd[0])
+    hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
+    if hs:
+        h = list(wb[hs[0]].iter_rows(min_row=4, max_row=4, max_col=8, values_only=True))[0]
+        if num(h[5]): d.setdefault('EU', h[5])
+        if num(h[6]): d.setdefault('EV', h[6])
+    return d if all(num(d.get(k)) for k in ('AD','AE')) else None
+
+def find_wpr(root, p, week):
+    for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/All Files/*.xls[xm]')):
+        u = os.path.basename(f).upper()
+        if any(s in u for s in ('PROCUREMENT','RISK','_RI_','RI-REGISTER','LOG','TRACK','SUBMITTAL','FIR','QUANTIT')): continue
+        n = sheetnames(f)
+        if 'DB' in n or any(x.strip().lower()=='weekly progress report' for x in n):
+            d = read_wpr(f)
+            if d: return f, d
+    return None, None
+
+def pptx_physical(root, p, week):
+    """DAM3-05-011 style: progress % only in the PowerPoint (MD copy)."""
+    for f in glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/MD Files/*pptx*.md'):
+        t = open(f, encoding='utf8').read()
+        m = re.search(r'نسبة الإنجاز المخطط له \| ([\d.]+)% \| نسبة الإنجاز الفعلي \| ([\d.]+)%', t)
+        if m: return f, {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100}
+    return None, None
+
+def match(cw, cv):
+    if isinstance(cw, datetime.datetime) and isinstance(cv, datetime.datetime): return None if cw.date()==cv.date() else False
+    if not (num(cw) and num(cv)): return False
+    if abs(cw-cv) <= 1e-9*max(1,abs(cv)): return None
+    for dp in (4,3,2,0):
+        if abs(cw-round(cv,dp)) < 1e-12*max(1,abs(cv)): return dp
+    return False
+
+def read_sheet(path, name, data_only=True):
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=data_only)
+    return [list(r) for r in wb[name].iter_rows(min_row=1, max_row=wb[name].max_row, values_only=True)]
+
+def main(base, root, calw, curw, rdate, out):
+    rd = datetime.datetime.strptime(rdate, '%Y-%m-%d')
+    b = read_sheet(base, 'CWAR')
+    rowi = {str(r[2]).strip(): i for i, r in enumerate(b) if len(r) > 2 and r[2]}
+    plan, notes, skipped = [], [], []
+    for p, pid in IDS.items():
+        if pid not in rowi: skipped.append((p,pid,'not in CWAR')); continue
+        i = rowi[pid]; r = b[i]; cw = lambda c: r[CI(c)-1]
+        f, cur = find_wpr(root, p, curw); cf, cal = find_wpr(root, p, calw)
+        fields = CORE + OPT
+        if not cur:
+            f, cur = pptx_physical(root, p, curw); cf, cal = pptx_physical(root, p, calw)
+            fields = [('CP','AF'),('CQ','AG')]
+        if not cur: skipped.append((p,pid,f'no readable WPR in {curw}')); continue
+        if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping, so only the main progress fields were updated (rounded to 4 decimals)')
+        for c, k in fields:
+            nv = cur.get(k)
+            if nv is None or isinstance(nv, str) or (num(nv) and nv == 0 and c != 'CL'): continue
+            if cal is None:
+                if c not in ('BG','BH','CP','CQ'): continue
+                rnd = 4 if (num(cw(c)) and round(cw(c),4)==cw(c)) else None
+            else:
+                rnd = match(cw(c), cal.get(k))
+                if rnd is False:
+                    if c not in ('BG','BH','CP','CQ'): continue
+                    rnd = 4 if (num(cw(c)) and round(cw(c),4)==cw(c)) else None
+                    notes.append(f'{pid} {c}: CWAR value did not match the {calw} WPR; updated anyway (main progress field)')
+            if num(nv) and rnd is not None: nv = round(nv, rnd) if rnd > 0 else int(round(nv))
+            old = cw(c)
+            if old == nv or (num(old) and num(nv) and abs(old-nv) < 1e-6): continue
+            if isinstance(old, datetime.datetime) and isinstance(nv, datetime.datetime) and old.date()==nv.date(): continue
+            plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=os.path.basename(f)))
+        for fc, gc in (('BF','BG'), ('CO','CP')):
+            if num(cw(fc)) and num(cw(gc)) and abs(cw(fc)-cw(gc)) < 1e-12:
+                g = [x for x in plan if x['id']==pid and x['col']==gc]
+                if g: plan.append(dict(g[0], col=fc, old=cw(fc), src=g[0]['src']+f' (same as {gc})'))
+            elif num(cw(fc)): notes.append(f'{pid} {fc} kept (tracked separately from {gc})')
+        if any(x['id']==pid for x in plan):
+            dd = cur.get('A')
+            plan.append(dict(p=p, id=pid, row=i+1, col='BC', old=cw('BC'), new=rd, src='CWAR report date'))
+            if isinstance(dd, datetime.datetime) and (rd-dd).days > 10: notes.append(f'{pid}: WPR data date {dd:%d-%b-%Y} is old')
+        else: skipped.append((p,pid,'no change in WPR'))
+    write(base, out, plan, b, rd)
+    report(out, plan, notes, skipped, base, calw, curw, rd)
+
+def ser(v):
+    if isinstance(v, datetime.datetime): return str((v-datetime.datetime(1899,12,30)).days)
+    return repr(float(v)) if isinstance(v, float) else str(v)
+
+def setcells(xml, changes):
+    for ref, val in changes.items():
+        m = re.search(r'<c r="%s"((?: [a-z]+="[^"]*")*)(?:/>|>(.*?)</c>)' % ref, xml, re.S)
+        if not m: raise SystemExit('missing cell ' + ref)
+        if '<f' in (m.group(2) or ''): raise SystemExit('refusing to overwrite formula cell ' + ref)
+        attrs = re.sub(r' t="[^"]*"', '', m.group(1))
+        xml = xml[:m.start()] + f'<c r="{ref}"{attrs}><v>{ser(val)}</v></c>' + xml[m.end():]
+    return xml
+
+def sheet_paths(z):
+    wbx = z.read('xl/workbook.xml').decode('utf8'); rels = z.read('xl/_rels/workbook.xml.rels').decode('utf8')
+    out = {}
+    for name, rid in re.findall(r'<sheet name="([^"]+)" sheetId="\d+"(?: state="\w+")? r:id="(rId\d+)"', wbx):
+        t = re.search(r'Id="%s"[^>]*Target="([^"]+)"' % rid, rels).group(1)
+        out[name] = 'xl/' + t.lstrip('/').replace('xl/','')
+    return out
+
+def write(base, out, plan, b, rd):
+    z = zipfile.ZipFile(base); sp = sheet_paths(z)
+    s9 = z.read(sp['CWAR']).decode('utf8')
+    ch = {f"{x['col']}{x['row']}": x['new'] for x in plan}; ch['B4'] = rd
+    s9 = setcells(s9, ch)
+    # roll hidden 'old' sheet (previous week, used by Weekly Delta and CMC) to BASE values of BG/BH
+    o = read_sheet(base, 'old')
+    orow = {}
+    for i, r in enumerate(o[6:], start=7):
+        if len(r) > 2 and r[2]: orow.setdefault(str(r[2]).strip(), i)
+    s8 = z.read(sp['old']).decode('utf8'); och = {}
+    for r in b[6:]:
+        pid = str(r[2]).strip() if len(r) > 2 and r[2] else None
+        if pid not in orow: continue
+        for col, idx in (('BG',58), ('BH',59)):
+            ref = f'{col}{orow[pid]}'
+            m = re.search(r'<c r="%s"((?: [a-z]+="[^"]*")*)(?:/>|>(.*?)</c>)' % ref, s8, re.S)
+            if num(r[idx]) and m and '<f' not in (m.group(2) or ''): och[ref] = r[idx]
+    s8 = setcells(s8, och)
+    wbx = z.read('xl/workbook.xml').decode('utf8')
+    if 'fullCalcOnLoad' not in wbx: wbx = re.sub(r'<calcPr ', '<calcPr fullCalcOnLoad="1" ', wbx, count=1)
+    with zipfile.ZipFile(out, 'w') as zo:
+        for it in z.infolist():
+            d = z.read(it.filename)
+            if it.filename == sp['CWAR']: d = s9.encode('utf8')
+            elif it.filename == sp['old']: d = s8.encode('utf8')
+            elif it.filename == 'xl/workbook.xml': d = wbx.encode('utf8')
+            zo.writestr(it, d, compress_type=zipfile.ZIP_DEFLATED)
+    # CSV of CWAR sheet (stored values; formulas recalculate in Excel)
+    n = read_sheet(out, 'CWAR')
+    with open(out[:-5] + '.csv', 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow([str(h or '').replace('\n',' ') for h in n[5][1:145]])
+        for r in n[6:]:
+            if len(r) > 2 and r[2]:
+                w.writerow([(v.strftime('%d-%b-%Y') if isinstance(v, datetime.datetime) else
+                             (v.replace('\n',' | ') if isinstance(v,str) else ('' if v is None else v))) for v in r[1:145]])
+
+def fmt(c, v):
+    if v is None: return '—'
+    if isinstance(v, datetime.datetime): return v.strftime('%d-%b-%Y')
+    if c in PCT and num(v): return f'{v*100:.2f}%'
+    if c == 'AL' and num(v): return f'{v:,.2f}'
+    return f'{v:,.0f}' if num(v) else str(v)
+
+def report(out, plan, notes, skipped, base, calw, curw, rd):
+    L = [f'# CWAR update — {rd:%d-%b-%Y}\n',
+         f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
+         f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
+         '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
+         '- FIR, invoice approvals and payments (AC/AD/AG/AH/AM/AN) are not in WPRs and are not changed.\n',
+         '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
+    ids = []
+    for x in plan:
+        if x['id'] not in ids: ids.append(x['id'])
+    for pid in ids:
+        xs = [x for x in plan if x['id']==pid]; g = {x['col']: x for x in xs}
+        pl = f"{fmt('BG',g['BG']['old'])} → {fmt('BG',g['BG']['new'])}" if 'BG' in g else 'unchanged'
+        ac = f"{fmt('BH',g['BH']['old'])} → {fmt('BH',g['BH']['new'])}" if 'BH' in g else 'unchanged'
+        L.append(f"| {xs[0]['p']} | {pid} | {xs[0]['src'].split(' (')[0]} | {pl} | {ac} |")
+    L += ['\n## Not updated\n', '| # | ID | Reason |', '|---|---|---|'] + [f'| {p} | {i} | {r} |' for p,i,r in skipped]
+    L += ['\n## Points to check\n']
+    for x in plan:
+        o, n = x['old'], x['new']
+        if x['col'] in ('BH','CQ') and num(o) and num(n) and n < o: L.append(f"- {x['id']} {NAMES[x['col']]} went down: {fmt(x['col'],o)} → {fmt(x['col'],n)}")
+        if x['col']=='AY' and isinstance(o,datetime.datetime) and abs((n-o).days) > 30: L.append(f"- {x['id']} forecast moved {(n-o).days} days: {fmt('AY',o)} → {fmt('AY',n)}")
+        if x['col'] in ('CE','CF') and num(o) and o and abs(n-o)/o > 0.3: L.append(f"- {x['id']} {NAMES[x['col']]}: {o} → {n}")
+    L += [f'- {n}' for n in notes]
+    L += ['\n## All cell changes (CWAR sheet)\n', '| ID | Cell | Field | Before | After | Source |', '|---|---|---|---|---|---|']
+    L += [f"| {x['id']} | {x['col']}{x['row']} | {NAMES[x['col']]} | {fmt(x['col'],x['old'])} | {fmt(x['col'],x['new'])} | {x['src']} |" for x in plan]
+    open(out[:-5] + '.changes.md', 'w').write('\n'.join(L) + '\n')
+    print(f'{len(plan)} cells, {len(ids)} projects updated, {len(skipped)} not updated')
+
+if __name__ == '__main__':
+    main(*sys.argv[1:7])
