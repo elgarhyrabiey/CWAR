@@ -26,7 +26,9 @@ NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','
          'CP':'Revised Physical Plan %','CQ':'Physical Actual %','AY':'Forecast / IHO Date','CG':'Total Manhours',
          'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
          'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
-         'AE':'Count of Invoices Submitted','AF':'Last Invoice Period','BC':'Data Date'}
+         'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date'}
+# AK (last invoice paid, from Invoice Log 'Date Paid') is off until the owner confirms the rule
+LABELLED = [('AD','FIRV')]
 PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
 num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
 
@@ -59,6 +61,23 @@ def read_wpr(f):
                 if fc and isinstance(fc[0], datetime.datetime): d.setdefault('T', fc[0])
         dd = [x for x in rows[0][31:40] if isinstance(x, datetime.datetime)]
         if dd: d.setdefault('A', dd[0])
+        for r in rows[3:6]:  # AD: 'FIR Value (Todate)' label in the header block
+            for j, v in enumerate(r):
+                if isinstance(v, str) and v.strip().lower().startswith('fir value'):
+                    n = [x for x in r[j+1:j+4] if num(x)]
+                    if n: d['FIRV'] = n[0]
+    il = [n for n in wb.sheetnames if n.strip().lower().startswith('invoice log')]
+    if il:  # AK: gross value of the last invoice that has a 'Date Paid'
+        rr = [list(x) for x in wb[il[0]].iter_rows(min_row=1, max_row=200, max_col=40, values_only=True)]
+        for hi, r in enumerate(rr[:20]):
+            lab = [str(v).strip().lower() if v is not None else '' for v in r]
+            if 'gross value' in lab and 'date paid' in lab:
+                gi, pi = lab.index('gross value'), lab.index('date paid'); last = None
+                for x in rr[hi+1:]:
+                    if len(x) > pi and isinstance(x[pi], datetime.datetime) and num(x[gi]): last = x[gi]
+                if last: d['LASTPAID'] = last
+                d['INV'] = [x[gi] for x in rr[hi+1:] if len(x) > gi and num(x[gi]) and x[gi] > 0]
+                break
     hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
     if hs:
         h = list(wb[hs[0]].iter_rows(min_row=4, max_row=4, max_col=8, values_only=True))[0]
@@ -84,6 +103,44 @@ def pptx_physical(root, p, week):
         if m: return f, {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100}
     return None, None
 
+def find_pfp(root, extra_dirs=()):
+    """Newest PORTFOLIO_FINANCIAL_PERFORMANCE_DD-MM-YYYY.xlsx in PROJECTS- (any folder) or extra dirs."""
+    fs = glob.glob(f'{root}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
+    for d in extra_dirs: fs += glob.glob(f'{d}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
+    def fdate(f):
+        m = re.search(r'(\d{1,2})-(\d{1,2})-(\d{4})', os.path.basename(f))
+        return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else datetime.datetime(1900,1,1)
+    fs = sorted(fs, key=fdate)
+    return (fs[-1], fdate(fs[-1])) if fs else (None, None)
+
+def read_pfp(f):
+    wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
+    ws = [w for w in wb.worksheets if w.title.strip().lower().startswith('master data')][0]
+    rows = [list(r) for r in ws.iter_rows(values_only=True)]
+    h = [str(x).strip() if x is not None else '' for x in rows[0]]
+    out = {}
+    for r in rows[1:]:
+        code = str(r[h.index('Project_Code')] or '').strip()
+        if code and code != 'N/A': out.setdefault(code, {k: r[h.index(k)] for k in h if k})
+    return out
+
+def pfp_date(v, cur, fdate, note):
+    """Date_Last_Invoice_Paid is typed dd-mm-yyyy. Dates with day > 12 stay text; dates with day <= 12
+    were read by Excel as mm-dd, so a real date in this column has day and month swapped."""
+    def parse(x):
+        if isinstance(x, str):
+            m = re.match(r'\s*(\d{1,2})[-/](\d{1,2})[-/](\d{4})', x)
+            return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+        return x if isinstance(x, datetime.datetime) else None
+    if isinstance(v, str): return parse(v)
+    if not isinstance(v, datetime.datetime): return None
+    sw = v.replace(month=v.day, day=v.month) if v.day <= 12 else v
+    lo = parse(cur) or datetime.datetime(1900,1,1); hi = fdate or datetime.datetime(2100,1,1)
+    for c in (sw, v):
+        if lo <= c <= hi: return c
+    note(f'{sw:%d-%b-%Y} is earlier than the current date or after the file date; not changed')
+    return None
+
 def match(cw, cv):
     if isinstance(cw, datetime.datetime) and isinstance(cv, datetime.datetime): return None if cw.date()==cv.date() else False
     if not (num(cw) and num(cv)): return False
@@ -100,7 +157,7 @@ def main(base, root, calw, curw, rdate, out):
     rd = datetime.datetime.strptime(rdate, '%Y-%m-%d')
     b = read_sheet(base, 'CWAR')
     rowi = {str(r[2]).strip(): i for i, r in enumerate(b) if len(r) > 2 and r[2]}
-    plan, notes, skipped = [], [], []
+    plan, notes, skipped, wprs = [], [], [], {}
     for p, pid in IDS.items():
         if pid not in rowi: skipped.append((p,pid,'not in CWAR')); continue
         i = rowi[pid]; r = b[i]; cw = lambda c: r[CI(c)-1]
@@ -110,6 +167,7 @@ def main(base, root, calw, curw, rdate, out):
             f, cur = pptx_physical(root, p, curw); cf, cal = pptx_physical(root, p, calw)
             fields = [('CP','AF'),('CQ','AG')]
         if not cur: skipped.append((p,pid,f'no readable WPR in {curw}')); continue
+        wprs[pid] = (cur, os.path.basename(f))
         if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping, so only the main progress fields were updated (rounded to 4 decimals)')
         for c, k in fields:
             nv = cur.get(k)
@@ -133,11 +191,62 @@ def main(base, root, calw, curw, rdate, out):
                 g = [x for x in plan if x['id']==pid and x['col']==gc]
                 if g: plan.append(dict(g[0], col=fc, old=cw(fc), src=g[0]['src']+f' (same as {gc})'))
             elif num(cw(fc)): notes.append(f'{pid} {fc} kept (tracked separately from {gc})')
+        for c, k in LABELLED:  # labelled fields: taken as reported
+            nv, old = cur.get(k), cw(c)
+            if num(nv) and nv > 0 and not (num(old) and abs(old-nv) < 1):
+                if c == 'AD' and num(old) and nv < old: notes.append(f'{pid} AD: WPR FIR value {nv:,.2f} is lower than CWAR {old:,.2f}; not changed'); continue
+                plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=os.path.basename(f)))
         if any(x['id']==pid for x in plan):
             dd = cur.get('A')
             plan.append(dict(p=p, id=pid, row=i+1, col='BC', old=cw('BC'), new=rd, src='CWAR report date'))
             if isinstance(dd, datetime.datetime) and (rd-dd).days > 10: notes.append(f'{pid}: WPR data date {dd:%d-%b-%Y} is old')
         else: skipped.append((p,pid,'no change in WPR'))
+    # finance from PORTFOLIO FINANCIAL PERFORMANCE (official MODON figures, taken as reported)
+    pf, pdt = find_pfp(root, [os.path.dirname(os.path.abspath(base))])
+    if pf:
+        P = read_pfp(pf); src = os.path.basename(pf)
+        for p, pid in IDS.items():
+            if pid not in rowi or pid not in P: continue
+            i = rowi[pid]; r = b[i]; q = P[pid]
+            for c, k in (('AM','Executed_Work_Value'), ('AN','Value_of_Invoice_Paid'), ('AJ','Date_Last_Invoice_Paid')):
+                old = r[CI(c)-1]; nv = q.get(k)
+                if c == 'AJ':
+                    if num(old): old = datetime.datetime(1899,12,30) + datetime.timedelta(days=old)
+                    nv = pfp_date(nv, old, pdt, lambda m: notes.append(f'{pid} AJ: {m}'))
+                    po = pfp_date(old, None, None, lambda m: None) if isinstance(old, str) else old
+                    if nv is None or (isinstance(po, datetime.datetime) and po.date() == nv.date()): continue
+                else:
+                    if not num(nv) or nv <= 0 or (num(old) and abs(old-nv) < 1): continue
+                    if num(old) and nv < old: notes.append(f'{pid} {c}: financial file value {nv:,.2f} is lower than CWAR {old:,.2f}; not changed'); continue
+                    if c == 'AG': nv = int(nv)
+                plan.append(dict(p=p, id=pid, row=i+1, col=c, old=r[CI(c)-1], new=nv, src=src))
+        notes.append(f'Finance (AJ, AM, AN) from {src}.')
+    # AG / AH = number of invoices whose running total in the WPR Invoice Log equals AM / AN; AK = value of invoice no. AH
+    for pid, (cur, wsrc) in wprs.items():
+        inv = cur.get('INV') or []
+        if not inv: continue
+        i = rowi[pid]; r = b[i]; p = [k for k, v in IDS.items() if v == pid][0]
+        val = lambda c: next((x['new'] for x in plan if x['id'] == pid and x['col'] == c), r[CI(c)-1])
+        cum, t = [], 0
+        for g in inv: t += g; cum.append(t)
+        def count(v):
+            if not num(v) or v <= 0: return None
+            k = [n+1 for n, c in enumerate(cum) if abs(c - v) <= max(5, v * 0.0005)]
+            return k[0] if k else None
+        ag, ah = count(val('AM')), count(val('AN'))
+        for c, nv in (('AG', ag), ('AH', ah), ('AK', inv[ah-1] if ah else None)):
+            if c == 'AK' and ah is None and nv is not None: continue
+            old = r[CI(c)-1]
+            if nv is None:
+                notes.append(f'{pid} {c}: invoice values in the WPR Invoice Log do not add up to the {"approved" if c=="AG" else "paid"} value; not changed'); continue
+            if num(old) and abs(old - nv) < (0.5 if c != 'AK' else 1): continue
+            if c in ('AG', 'AH') and num(old) and nv < old:
+                notes.append(f'{pid} {c}: invoice matching gives {nv}, lower than CWAR {old}; not changed (check the Invoice Log)')
+                if c == 'AH': ah = None
+                continue
+            plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=wsrc + ' (Invoice Log, matched to ' + ('AM' if c == 'AG' else 'AN') + ')'))
+    else:
+        notes.append('No PORTFOLIO_FINANCIAL_PERFORMANCE file found: AG, AJ, AM, AN not changed.')
     write(base, out, plan, b, rd)
     report(out, plan, notes, skipped, base, calw, curw, rd)
 
@@ -203,7 +312,7 @@ def fmt(c, v):
     if v is None: return '—'
     if isinstance(v, datetime.datetime): return v.strftime('%d-%b-%Y')
     if c in PCT and num(v): return f'{v*100:.2f}%'
-    if c == 'AL' and num(v): return f'{v:,.2f}'
+    if c in ('AL','AD','AK','AM','AN') and num(v): return f'{v:,.2f}'
     return f'{v:,.0f}' if num(v) else str(v)
 
 def report(out, plan, notes, skipped, base, calw, curw, rd):
