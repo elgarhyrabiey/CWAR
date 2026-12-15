@@ -27,7 +27,7 @@ NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','
          'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
          'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
          'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date'}
-# AK (value of last invoice paid) is left to the user: it does not come reliably from the WPR Invoice Log
+# AK = Gross Value of invoice number AH in the WPR Invoice Log
 LABELLED = [('AD','FIRV')]
 PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
 num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
@@ -94,6 +94,9 @@ def read_wpr(f):
                     if len(x) > pi and isinstance(x[pi], datetime.datetime) and num(x[gi]): last = x[gi]
                 if last: d['LASTPAID'] = last
                 d['INV'] = [x[gi] for x in rr[hi+1:] if len(x) > gi and num(x[gi]) and x[gi] > 0]
+                if 'invoice no.' in lab or '#' in lab:  # invoice number -> gross value
+                    ni = lab.index('invoice no.') if 'invoice no.' in lab else lab.index('#')
+                    d['INVN'] = {int(x[ni]): x[gi] for x in rr[hi+1:] if len(x) > max(gi, ni) and num(x[ni]) and x[ni] == int(x[ni]) and num(x[gi]) and x[gi] > 0}
                 break
     if nm:  # header scores and submitted invoices by label (the value to the right of the label)
         lab = {'safety score':'AI', 'quality score':'AH', 'submitted invoices (gross value)':'AA'}
@@ -289,7 +292,6 @@ def main(base, root, calw, curw, rdate, out):
             k = [n+1 for n, c in enumerate(cum) if abs(c - v) <= max(5, v * 0.0005)]
             return k[0] if k else None
         ag, ah = count(val('AM')), count(val('AN'))
-        # AK is not set: in the 24-Nov trial the manual value was often not any invoice in the WPR Invoice Log
         for c, nv in (('AG', ag), ('AH', ah)):
             if c == 'AK' and ah is None and nv is not None: continue
             old = r[CI(c)-1]
@@ -297,10 +299,15 @@ def main(base, root, calw, curw, rdate, out):
                 notes.append(f'{pid} {c}: invoice values in the WPR Invoice Log do not add up to the {"approved" if c=="AG" else "paid"} value; not changed'); continue
             if num(old) and abs(old - nv) < (0.5 if c != 'AK' else 1): continue
             if c in ('AG', 'AH') and num(old) and nv < old:
-                notes.append(f'{pid} {c}: invoice matching gives {nv}, lower than CWAR {old}; not changed (check the Invoice Log)')
-                if c == 'AH': ah = None
-                continue
+                notes.append(f'{pid} {c}: lowered {old} -> {nv}: the Invoice Log running total matches the {"approved" if c=="AG" else "paid"} value at invoice {nv} (please check)')
             plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=wsrc + ' (Invoice Log, matched to ' + ('AM' if c == 'AG' else 'AN') + ')'))
+        # AK = Gross Value of invoice number AH (the final AH: updated or as in the CWAR)
+        fah = val('AH'); old = r[CI('AK')-1]
+        invn = cur.get('INVN') or {}
+        if num(fah) and fah == int(fah) and (int(fah) in invn or 1 <= int(fah) <= len(inv)):
+            nv = invn[int(fah)] if int(fah) in invn else inv[int(fah)-1]
+            if not (num(old) and abs(old - nv) < 1):
+                plan.append(dict(p=p, id=pid, row=i+1, col='AK', old=old, new=nv, src=wsrc + f' (Invoice Log, Gross Value of invoice #{int(fah)})'))
     else:
         if not pf: notes.append('No PORTFOLIO_FINANCIAL_PERFORMANCE file found: AG, AJ, AM, AN not changed.')
     write(base, out, plan, b, rd)
@@ -376,7 +383,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
-         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the WPR "FIR Value (Todate)".\n',
+         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:

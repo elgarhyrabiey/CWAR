@@ -12,8 +12,8 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 
 ## Automated vs manual CWAR (trial)
 
-- [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 446 of 540 cells match (82.6%).
-- [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 466 of 540 cells match (86.3%)
+- [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 434 of 540 cells match (80.4%).
+- [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 433 of 540 cells match (80.2%)
 
 ## Report 08-Dec-2026
 
@@ -21,7 +21,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 
 - CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
-- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the WPR "FIR Value (Todate)".
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 
 ## Summary
 
@@ -77,4 +77,4 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
 - DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
 - DAMT-02-001 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
-- DAMT-02-001 AH: invoice matching gives 2, lower than CWAR 3; not changed (check the Invoice Log)
+- DAMT-02-001 AH: lowered 3 -> 2: the Invoice Log running total matches the paid value at invoice 2 (please check)

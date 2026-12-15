@@ -4,7 +4,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 
 - CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
-- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the WPR "FIR Value (Todate)".
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 
 ## Summary
 
@@ -60,7 +60,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
 - DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
 - DAMT-02-001 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
-- DAMT-02-001 AH: invoice matching gives 2, lower than CWAR 3; not changed (check the Invoice Log)
+- DAMT-02-001 AH: lowered 3 -> 2: the Invoice Log running total matches the paid value at invoice 2 (please check)
 
 ## All cell changes (CWAR sheet)
 
@@ -313,18 +313,31 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | JDH3-02-011 | AM966 | Value of Invoices Approved | 15,898,118.79 | 15,898,126.65 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
 | JDH3-02-011 | AJ966 | Date Last Invoice Paid | 05-Jul-2026 | 02-Sep-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
 | RDH4-02-002 | AH547 | Count of Invoices Paid | 6 | 8 | RHD4- WPR#15 2026-12-07.xlsx (Invoice Log, matched to AN) |
+| RDH4-02-002 | AK547 | Value of Last Invoice Paid | 820,488.00 | 15,527,945.50 | RHD4- WPR#15 2026-12-07.xlsx (Invoice Log, Gross Value of invoice #8) |
 | KHJ1-02-007 | AG621 | Count of Invoices Approved | 6 | 7 | KHJ1-02-007_WPR52_2026-12-07.xlsx (Invoice Log, matched to AM) |
 | DAM3-02-007 | AG835 | Count of Invoices Approved | 18 | 21 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx (Invoice Log, matched to AM) |
 | DAM3-02-007 | AH835 | Count of Invoices Paid | 18 | 20 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| DAM3-02-007 | AK835 | Value of Last Invoice Paid | 6,511,277.80 | 7,234,753.10 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx (Invoice Log, Gross Value of invoice #20) |
 | DAM2-02-009 | AG838 | Count of Invoices Approved | 7 | 8 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (Invoice Log, matched to AM) |
 | DAM2-02-009 | AH838 | Count of Invoices Paid | 6 | 7 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (Invoice Log, matched to AN) |
+| DAM2-02-009 | AK838 | Value of Last Invoice Paid | 12,998,014.00 | 12,727,534.48 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (Invoice Log, Gross Value of invoice #7) |
 | SUD1-02-011 | AH598 | Count of Invoices Paid | 3 | 4 | SUD1-02-011 WPR 07-12-2026..xlsx (Invoice Log, matched to AN) |
+| SUD1-02-011 | AK598 | Value of Last Invoice Paid | 3,504,251.37 | 7,801,589.09 | SUD1-02-011 WPR 07-12-2026..xlsx (Invoice Log, Gross Value of invoice #4) |
 | JDH1-02-003 | AH964 | Count of Invoices Paid | 6 | 7 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| JDH1-02-003 | AK964 | Value of Last Invoice Paid | 5,022,995.19 | 3,064,060.14 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx (Invoice Log, Gross Value of invoice #7) |
 | TAB1-02-003 | AG969 | Count of Invoices Approved | 16 | 17 | WPR 7-12-2026.xlsx (Invoice Log, matched to AM) |
 | TAB1-02-003 | AH969 | Count of Invoices Paid | 13 | 15 | WPR 7-12-2026.xlsx (Invoice Log, matched to AN) |
+| TAB1-02-003 | AK969 | Value of Last Invoice Paid | 2,714,793.00 | 4,647,428.00 | WPR 7-12-2026.xlsx (Invoice Log, Gross Value of invoice #15) |
+| DAM3-02-008 | AK839 | Value of Last Invoice Paid | 6,327,953.61 | 4,484,286.68 | 00.DAM3-02-008-WPR 12-06-2026.xlsx (Invoice Log, Gross Value of invoice #13) |
+| DAMT-02-001 | AH869 | Count of Invoices Paid | 3 | 2 | DAMT-01-002_WPR44_08-12-2026.xlsx (Invoice Log, matched to AN) |
+| DAMT-02-001 | AK869 | Value of Last Invoice Paid | 688,529.00 | 2,908,089.38 | DAMT-01-002_WPR44_08-12-2026.xlsx (Invoice Log, Gross Value of invoice #2) |
 | MKH2-02-003 | AH1102 | Count of Invoices Paid | 5 | 6 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| MKH2-02-003 | AK1102 | Value of Last Invoice Paid | 4,265,230.58 | 4,047,847.20 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx (Invoice Log, Gross Value of invoice #6) |
 | SUD1-05-018 | AH625 | Count of Invoices Paid | 1 | 2 | SUD1-05-018 WPR 07-12-2026..xlsx (Invoice Log, matched to AN) |
+| SUD1-05-018 | AK625 | Value of Last Invoice Paid | 1,234,646.24 | 474,473.73 | SUD1-05-018 WPR 07-12-2026..xlsx (Invoice Log, Gross Value of invoice #2) |
 | MLTX-02-003 | AG616 | Count of Invoices Approved | 3 | 4 | MLTX-02-003-WPR 2026-Dec-06.xlsx (Invoice Log, matched to AM) |
 | MLTX-02-003 | AH616 | Count of Invoices Paid | — | 2 | MLTX-02-003-WPR 2026-Dec-06.xlsx (Invoice Log, matched to AN) |
+| MLTX-02-003 | AK616 | Value of Last Invoice Paid | 3,570,999.20 | 1,039,611.99 | MLTX-02-003-WPR 2026-Dec-06.xlsx (Invoice Log, Gross Value of invoice #2) |
 | MLTX-02-005 | AG872 | Count of Invoices Approved | 5 | 7 | MLTX-02-005_WPR32-07-12-26.xlsx (Invoice Log, matched to AM) |
 | MLTX-02-005 | AH872 | Count of Invoices Paid | 4 | 6 | MLTX-02-005_WPR32-07-12-26.xlsx (Invoice Log, matched to AN) |
+| MLTX-02-005 | AK872 | Value of Last Invoice Paid | 1,625,680.75 | 827,610.68 | MLTX-02-005_WPR32-07-12-26.xlsx (Invoice Log, Gross Value of invoice #6) |

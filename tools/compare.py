@@ -32,6 +32,7 @@ def same(c, a, m):
     if (a in (None,'') and m in (None,'',0)) or (m in (None,'') and a in (None,'',0)): return True
     if num(a) and num(m):
         if c in PCT: return abs(a-m) < 0.0005          # 0.05 percentage points
+        if c in ('AE','AG','AH','CD','CE','CF','CJ','CL'): return abs(a-m) < 0.5  # counts: exact
         return abs(a-m) <= max(1, abs(m)*1e-6)
     return str(a).strip() == str(m).strip()
 
