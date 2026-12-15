@@ -4,6 +4,10 @@ import sys, datetime
 tag = sys.argv[1]; d = datetime.datetime.strptime(tag, '%d%b%Y').strftime('%d-%b-%Y')
 t = open(f'CHANGES-{tag}.md', encoding='utf8').read()
 body = t.split('## All cell changes')[0].split('\n', 1)[1].strip()
+import glob as _gg, os as _oo
+_w = sorted(_gg.glob(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), '..', f'CWAR-{tag}-R*.xlsx')))
+wbk = _oo.path.basename(_w[-1]) if _w else f'CWAR-{tag}-R00.xlsx'
+
 import glob as _g, os as _o, re as _re
 _fs = sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'COMPARE-*.md')))
 cmp = ''
@@ -17,7 +21,7 @@ open('README.md', 'w', encoding='utf8').write(f"""# CWAR — Weekly Report
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-{tag}-R00.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-{tag}-R00.xlsx) |
+| Workbook (Excel) | [Download {wbk}](https://github.com/elgarhyrabiey/CWAR/raw/main/{wbk}) |
 | CWAR sheet (table view) | [CWAR-sheet-{tag}.csv](CWAR-sheet-{tag}.csv) |
 | Every changed cell | [CHANGES-{tag}.md](CHANGES-{tag}.md) |
 

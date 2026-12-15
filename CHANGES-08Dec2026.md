@@ -1,61 +1,68 @@
-# CWAR update — 08-Dec-2026 (R00)
+# CWAR update — 08-Dec-2026
 
-Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-) (folder `4-Weekly update/W11 - 10-Dec-2026`, or W10 where W11 is missing).
+Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `W11`; mapping checked against `W09`.
 
-- Report date (CWAR!B4) changed from 24-Nov-2026 to **08-Dec-2026**.
-- The hidden **old** sheet (previous week, used by *Weekly Delta* and the CMC sheet) was rolled forward to the 24-Nov values, columns BG and BH.
-- Only input cells were changed. No formula, chart, pivot or slicer was touched. The workbook is set to recalculate fully when opened in Excel.
-- A field was only updated where the same WPR field matched the 24-Nov CWAR value for that project (W09 check). Anything else was left as it was.
+- CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
+- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the FIR Summary sheet ("Cum up To Date FIR" / "Total FIR Amount"), else the WPR "FIR Value (Todate)"; scores and submitted invoices from the WPR header.
 
 ## Summary
 
-| # | Project | ID | Source WPR | Plan % (24-Nov → 08-Dec) | Actual % (24-Nov → 08-Dec) | Schedule variance (08-Dec) |
-|---|---|---|---|---|---|---|
-| 01 | Riyadh 4th – Infrastructure Networks | RDH4-02-002 | RHD4- WPR#15 2026-12-07.xlsx | 26.55% → 27.88% | 26.56% → 28.12% | 0.24% |
-| 03 | Kharj – Infrastructure Networks | KHJ1-02-007 | KHJ1-02-007_WPR52_2026-12-07.xlsx | 39.37% → 40.80% | 39.02% → 40.66% | -0.14% |
-| 04 | Jeddah 3rd – Infrastructure Completion | JDH3-02-008 | JDH3-02-008_WPR112_2026-11-29.xlsx | 100.00% → 100.00% | 99.28% → 99.28% | -0.72% |
-| 05 | Dammam 3rd – Phase 2 Part 2 Zone J | DAM3-02-007 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx | 98.65% → 99.64% | 75.85% → 78.83% | -20.81% |
-| 06 | Dammam 2nd – Logistics Zone 1 km² | DAM2-02-009 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx | 94.44% → 96.85% | 61.15% → 65.89% | -30.96% |
-| 07 | Sudair – Infrastructure Phase 3 | SUD1-02-011 | SUD1-02-011 WPR 07-12-2026..xlsx | 60.68% → 67.51% | 60.43% → 62.28% | -5.23% |
-| 08 | Jeddah 1st – Infrastructure 1 km² X | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx | 58.69% → 62.88% | 83.15% → 85.11% | 22.23% |
-| 09 | Tabuk – Additional Networks Completion | TAB1-02-003 | WPR 7-12-2026.xlsx | 40.49% → 41.25% | 52.27% → 54.37% | 13.12% |
-| 10 | Dammam 3rd – Phase 1 Part 2 | DAM3-02-008 | 00.DAM3-02-008-WPR 12-06-2026.xlsx | 90.62% → 92.54% | 78.45% → 78.75% | -13.78% |
-| 11 | Dammam 3rd – 44 Ready-Built Factories | DAM3-05-011 | DAM3-05-11_WPR42_2026-12-08.pptx | 81.65% → 81.65% | 85.35% → 85.35% | 3.70% |
-| 12 | Dhahran – Tech Zones Development | DHRT-02-001 | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx | 48.12% → 55.29% | 29.86% → 30.69% | -24.60% |
-| 13 | Dammam – Tech Zones Development | DAMT-02-001 | DAMT-01-002_WPR44_08-12-2026.xlsx | 53.44% → 61.60% | 42.72% → 43.74% | -17.86% |
-| 14 | Makkah 2nd – Networks Completion | MKH2-02-003 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx | 61.05% → 65.56% | 87.13% → 91.47% | 25.91% |
-| 15 | Makkah 2nd – Akishiya Roads | MKH2-02-004 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx | 39.89% → 47.84% | 50.03% → 57.86% | 10.02% |
-| 16 | Sudair – SAR Passenger Station | SUD1-05-018 | SUD1-05-018 WPR 07-12-2026..xlsx | 35.89% → 50.81% | 26.58% → 28.20% | -22.62% |
-| 17 | Stadiums Initiative – Central | MLTX-02-003 | MLTX-02-003-WPR 2026-Dec-06.xlsx | 90.61% → 95.80% | 74.05% → 74.38% | -21.42% |
-| 18 | Stadiums Initiative – Western | MLTX-02-004 | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx | 61.61% → 75.26% | 45.28% → 49.29% | -25.96% |
-| 19 | Stadiums Initiative – Eastern | MLTX-02-005 | MLTX-02-005_WPR32-07-12-26.xlsx | 52.43% → 71.53% | 46.93% → 49.41% | -22.12% |
+| # | ID | Source | Plan % | Actual % |
+|---|---|---|---|---|
+| 01 | RDH4-02-002 | RHD4- WPR#15 2026-12-07.xlsx | 26.55% → 27.88% | 26.56% → 28.12% |
+| 03 | KHJ1-02-007 | KHJ1-02-007_WPR52_2026-12-07.xlsx | 39.37% → 40.80% | 39.02% → 40.66% |
+| 05 | DAM3-02-007 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx | 98.65% → 99.64% | 75.85% → 78.83% |
+| 06 | DAM2-02-009 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx | 94.44% → 96.85% | 61.15% → 65.89% |
+| 07 | SUD1-02-011 | SUD1-02-011 WPR 07-12-2026..xlsx | 60.68% → 67.51% | 60.43% → 62.28% |
+| 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx | 58.69% → 62.88% | 83.15% → 85.11% |
+| 09 | TAB1-02-003 | WPR 7-12-2026.xlsx | 40.49% → 41.25% | 52.27% → 54.37% |
+| 10 | DAM3-02-008 | 00.DAM3-02-008-WPR 12-06-2026.xlsx | 90.62% → 92.54% | 78.45% → 78.75% |
+| 11 | DAM3-05-011 | DAM3-05-11_WPR42_2026-12-08.pptx.md | unchanged | unchanged |
+| 12 | DHRT-02-001 | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx | 48.12% → 55.29% | 29.86% → 30.69% |
+| 13 | DAMT-02-001 | DAMT-01-002_WPR44_08-12-2026.xlsx | 53.44% → 61.60% | 42.72% → 43.74% |
+| 14 | MKH2-02-003 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx | 61.05% → 65.56% | 87.13% → 91.47% |
+| 15 | MKH2-02-004 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx | 39.89% → 47.84% | 50.03% → 57.86% |
+| 16 | SUD1-05-018 | SUD1-05-018 WPR 07-12-2026..xlsx | 35.89% → 50.81% | 26.58% → 28.20% |
+| 17 | MLTX-02-003 | MLTX-02-003-WPR 2026-Dec-06.xlsx | 90.61% → 95.80% | 74.05% → 74.38% |
+| 18 | MLTX-02-004 | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx | 61.61% → 75.26% | 45.28% → 49.29% |
+| 19 | MLTX-02-005 | MLTX-02-005_WPR32-07-12-26.xlsx | 52.43% → 71.53% | 46.93% → 49.41% |
+| 02 | JDH3-02-009 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx | unchanged | unchanged |
+| 20 | JDH3-02-011 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx | unchanged | unchanged |
 
 ## Not updated
 
-| # | Project | ID | Reason |
-|---|---|---|---|
-| 02 | Jeddah 3rd – Infrastructure | JDH3-02-009 | W10 and W11 only contain a P6 `.xer` inside the `.rar`. There is no WPR Excel, so plan/actual % can't be read. Left at 24-Nov values. |
-| 20 | Jeddah 3rd Logistics Zone Ph.1 | JDH3-02-011 | No weekly files uploaded (project is Substantial Complete). |
-| 11 | Dammam 3rd 44 RBF | DAM3-05-011 | Partly updated: only physical % and manhours were available (from the PowerPoint). Cost-weighted Plan/Actual % (BF/BG/BH) and forecast kept at 24-Nov values. |
-| 04 | Jeddah 3rd Completion | JDH3-02-008 | No W11 files yet. Updated from W10 (data date 29-Nov-2026). |
+| # | ID | Reason |
+|---|---|---|
+| 02 | JDH3-02-009 | no readable WPR in W11 |
+| 04 | JDH3-02-008 | no readable WPR in W11 |
+| 20 | JDH3-02-011 | no readable WPR in W11 |
 
 ## Points to check
 
-- RDH4-02-002 forecast moved by -119 days: 10-Jan-2029 → 13-Sep-2028.
-- JDH3-02-008 Physical Actual % went **down**: 99.23% → 99.18% (as reported in the WPR).
-- DAM3-02-008 Physical Actual % went **down**: 77.88% → 76.71% (as reported in the WPR).
-- DHRT-02-001 forecast moved by -58 days: 10-Aug-2027 → 13-Jun-2027.
-- DAMT-02-001 Actual Manpower changed sharply: 292 → 132.
-- DAMT-02-001 Saudi Manpower changed sharply: 119 → 27.
-- MKH2-02-003 forecast moved by -82 days: 06-Sep-2027 → 16-Jun-2027.
-- MKH2-02-004 Actual Manpower changed sharply: 94 → 146.
-- TAB1-02-003: Original Baseline Plan % (BF) kept, because it is tracked separately from the revised plan.
-- MKH2-02-004: there was no W09 WPR to check the mapping against, so W08 was used. Progress values were still taken from the W11 WPR.
-- FIR approvals, invoice approvals and payments (AC, AD, AG, AH, AM, AN) are not in the contractor WPRs, so they were **not** changed.
+- RDH4-02-002 forecast moved -119 days: 10-Jan-2029 → 13-Sep-2028
+- DAM3-02-008 Physical Actual % went down: 77.88% → 76.71%
+- DHRT-02-001 forecast moved -58 days: 10-Aug-2027 → 13-Jun-2027
+- DAMT-02-001 Actual Manpower: 292 → 132
+- DAMT-02-001 Saudi Manpower: 119 → 27
+- MKH2-02-003 forecast moved -82 days: 06-Sep-2027 → 16-Jun-2027
+- MKH2-02-004 Actual Manpower: 94 → 146
+- RDH4-02-002 AD: WPR FIR value 2,970.36 is lower than CWAR 92,296,340.88; not changed
+- TAB1-02-003 BF kept (tracked separately from BG)
+- DAM3-05-011 CP: CWAR value did not match the W09 WPR; updated anyway (main progress field)
+- DAM3-05-011 CQ: CWAR value did not match the W09 WPR; updated anyway (main progress field)
+- DAMT-02-001 AD: WPR FIR value 2,759,747.32 is lower than CWAR 17,837,089.43; not changed
+- MKH2-02-004: no W09 WPR to verify the mapping; values taken from the W11 WPR as reported
+- JDH3-02-011 AN: financial file value 12,870,359.16 is lower than CWAR 12,873,508.30; not changed
+- Finance (AJ, AM, AN) from PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx.
+- DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
+- DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
+- DAMT-02-001 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
+- DAMT-02-001 AH: invoice matching gives 2, lower than CWAR 3; not changed (check the Invoice Log)
 
 ## All cell changes (CWAR sheet)
 
-| ID | Cell | Field | 24-Nov | 08-Dec | Source |
+| ID | Cell | Field | Before | After | Source |
 |---|---|---|---|---|---|
 | RDH4-02-002 | BG547 | Revised Plan % | 26.55% | 27.88% | RHD4- WPR#15 2026-12-07.xlsx |
 | RDH4-02-002 | BH547 | Actual % | 26.56% | 28.12% | RHD4- WPR#15 2026-12-07.xlsx |
@@ -81,11 +88,16 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | KHJ1-02-007 | AY621 | Forecast / IHO Date | 02-Dec-2027 | 23-Nov-2027 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
 | KHJ1-02-007 | CG621 | Total Manhours | 1,246,925 | 1,362,575 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
 | KHJ1-02-007 | CH621 | Safe Manhours | 1,246,925 | 1,362,575 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | CL621 | Quality NCRs | 45 | 49 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | CE621 | Actual Manpower | 520 | 674 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | CF621 | Saudi Manpower | 161 | 126 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | CD621 | Plan Manpower | 493 | 291 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | AE621 | Count of Invoices Submitted | 6 | 7 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
+| KHJ1-02-007 | AF621 | Last Invoice Period | 31-Oct-2026 | 25-Nov-2026 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
 | KHJ1-02-007 | BF621 | Original Baseline Plan % | 39.37% | 40.80% | KHJ1-02-007_WPR52_2026-12-07.xlsx (same as BG) |
 | KHJ1-02-007 | CO621 | Original Physical Plan % | 52.44% | 53.75% | KHJ1-02-007_WPR52_2026-12-07.xlsx (same as CP) |
+| KHJ1-02-007 | AD621 | Total FIR Approved Value | 70,134,833.00 | 71,968,475.89 | KHJ1-02-007_WPR52_2026-12-07.xlsx |
 | KHJ1-02-007 | BC621 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
-| JDH3-02-008 | CQ967 | Physical Actual % | 99.23% | 99.18% | JDH3-02-008_WPR112_2026-11-29.xlsx |
-| JDH3-02-008 | BC967 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | DAM3-02-007 | BG835 | Revised Plan % | 98.65% | 99.64% | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx |
 | DAM3-02-007 | BH835 | Actual % | 75.85% | 78.83% | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx |
 | DAM3-02-007 | CP835 | Revised Physical Plan % | 90.44% | 91.69% | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx |
@@ -110,10 +122,12 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | DAM2-02-009 | CI838 | Safety Score | 92.86% | 91.67% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | CE838 | Actual Manpower | 613 | 631 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | CF838 | Saudi Manpower | 335 | 337 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
+| DAM2-02-009 | AL838 | Value of Invoices Submitted | 74,722,891.39 | 84,733,168.99 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | AE838 | Count of Invoices Submitted | 8 | 9 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | AF838 | Last Invoice Period | 31-Oct-2026 | 21-Nov-2026 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | BF838 | Original Baseline Plan % | 94.44% | 96.85% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (same as BG) |
 | DAM2-02-009 | CO838 | Original Physical Plan % | 89.23% | 97.90% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (same as CP) |
+| DAM2-02-009 | AD838 | Total FIR Approved Value | 97,316,229.00 | 105,246,990.56 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx |
 | DAM2-02-009 | BC838 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | SUD1-02-011 | BG598 | Revised Plan % | 60.68% | 67.51% | SUD1-02-011 WPR 07-12-2026..xlsx |
 | SUD1-02-011 | BH598 | Actual % | 60.43% | 62.28% | SUD1-02-011 WPR 07-12-2026..xlsx |
@@ -122,6 +136,7 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | SUD1-02-011 | AY598 | Forecast / IHO Date | 12-Dec-2027 | 14-Dec-2027 | SUD1-02-011 WPR 07-12-2026..xlsx |
 | SUD1-02-011 | CG598 | Total Manhours | 1,072,346 | 1,115,426 | SUD1-02-011 WPR 07-12-2026..xlsx |
 | SUD1-02-011 | CH598 | Safe Manhours | 1,072,346 | 1,115,426 | SUD1-02-011 WPR 07-12-2026..xlsx |
+| SUD1-02-011 | CI598 | Safety Score | 83.00% | 75.00% | SUD1-02-011 WPR 07-12-2026..xlsx |
 | SUD1-02-011 | BF598 | Original Baseline Plan % | 60.68% | 67.51% | SUD1-02-011 WPR 07-12-2026..xlsx (same as BG) |
 | SUD1-02-011 | CO598 | Original Physical Plan % | 50.58% | 53.71% | SUD1-02-011 WPR 07-12-2026..xlsx (same as CP) |
 | SUD1-02-011 | BC598 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
@@ -130,8 +145,11 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | JDH1-02-003 | CP964 | Revised Physical Plan % | 52.25% | 54.76% | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
 | JDH1-02-003 | CQ964 | Physical Actual % | 78.92% | 81.03% | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
 | JDH1-02-003 | CH964 | Safe Manhours | 511,090 | 568,690 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
+| JDH1-02-003 | CK964 | Quality Score | 86.24% | 86.76% | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
+| JDH1-02-003 | AL964 | Value of Invoices Submitted | 49,767,172.94 | 52,538,810.89 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
 | JDH1-02-003 | BF964 | Original Baseline Plan % | 58.69% | 62.88% | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx (same as BG) |
 | JDH1-02-003 | CO964 | Original Physical Plan % | 52.25% | 54.76% | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx (same as CP) |
+| JDH1-02-003 | AD964 | Total FIR Approved Value | 62,315,787.81 | 62,993,593.75 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx |
 | JDH1-02-003 | BC964 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | TAB1-02-003 | BG969 | Revised Plan % | 40.49% | 41.25% | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | BH969 | Actual % | 52.27% | 54.37% | WPR 7-12-2026.xlsx |
@@ -141,9 +159,11 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | TAB1-02-003 | CG969 | Total Manhours | 424,274 | 435,854 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | CH969 | Safe Manhours | 424,274 | 435,854 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | CK969 | Quality Score | 92.81% | 92.64% | WPR 7-12-2026.xlsx |
+| TAB1-02-003 | AL969 | Value of Invoices Submitted | 55,125,862.43 | 59,017,694.43 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | AE969 | Count of Invoices Submitted | 17 | 18 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | AF969 | Last Invoice Period | 16-Nov-2026 | 30-Nov-2026 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | CO969 | Original Physical Plan % | 40.01% | 41.74% | WPR 7-12-2026.xlsx (same as CP) |
+| TAB1-02-003 | AD969 | Total FIR Approved Value | 60,435,025.96 | 64,080,626.41 | WPR 7-12-2026.xlsx |
 | TAB1-02-003 | BC969 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | DAM3-02-008 | BG839 | Revised Plan % | 90.62% | 92.54% | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
 | DAM3-02-008 | BH839 | Actual % | 78.45% | 78.75% | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
@@ -151,14 +171,13 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | DAM3-02-008 | CQ839 | Physical Actual % | 77.88% | 76.71% | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
 | DAM3-02-008 | CG839 | Total Manhours | 1,650,296 | 1,678,896 | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
 | DAM3-02-008 | CH839 | Safe Manhours | 1,650,296 | 1,678,896 | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
+| DAM3-02-008 | CI839 | Safety Score | 83.00% | 84.00% | 00.DAM3-02-008-WPR 12-06-2026.xlsx |
 | DAM3-02-008 | BF839 | Original Baseline Plan % | 90.62% | 92.54% | 00.DAM3-02-008-WPR 12-06-2026.xlsx (same as BG) |
 | DAM3-02-008 | CO839 | Original Physical Plan % | 96.97% | 95.75% | 00.DAM3-02-008-WPR 12-06-2026.xlsx (same as CP) |
 | DAM3-02-008 | BC839 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
-| DAM3-05-011 | CP870 | Revised Physical Plan % | 85.49% | 90.24% | DAM3-05-11_WPR42_2026-12-08.pptx (slides: progress %, safe manhours) |
-| DAM3-05-011 | CQ870 | Physical Actual % | 86.89% | 92.26% | DAM3-05-11_WPR42_2026-12-08.pptx (slides: progress %, safe manhours) |
-| DAM3-05-011 | CG870 | Total Manhours | 354,060 | 383,490 | DAM3-05-11_WPR42_2026-12-08.pptx (slides: progress %, safe manhours) |
-| DAM3-05-011 | CH870 | Safe Manhours | 354,060 | 383,490 | DAM3-05-11_WPR42_2026-12-08.pptx (slides: progress %, safe manhours) |
-| DAM3-05-011 | CO870 | Original Physical Plan % | 85.49% | 90.24% | DAM3-05-11_WPR42_2026-12-08.pptx (slides: progress %, safe manhours) (same as CP) |
+| DAM3-05-011 | CP870 | Revised Physical Plan % | 85.49% | 90.24% | DAM3-05-11_WPR42_2026-12-08.pptx.md |
+| DAM3-05-011 | CQ870 | Physical Actual % | 86.89% | 92.26% | DAM3-05-11_WPR42_2026-12-08.pptx.md |
+| DAM3-05-011 | CO870 | Original Physical Plan % | 85.49% | 90.24% | DAM3-05-11_WPR42_2026-12-08.pptx.md (same as CP) |
 | DAM3-05-011 | BC870 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | DHRT-02-001 | BG871 | Revised Plan % | 48.12% | 55.29% | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx |
 | DHRT-02-001 | BH871 | Actual % | 29.86% | 30.69% | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx |
@@ -171,6 +190,7 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | DHRT-02-001 | CF871 | Saudi Manpower | 126 | 142 | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx |
 | DHRT-02-001 | BF871 | Original Baseline Plan % | 48.12% | 55.29% | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx (same as BG) |
 | DHRT-02-001 | CO871 | Original Physical Plan % | 54.92% | 60.12% | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx (same as CP) |
+| DHRT-02-001 | AD871 | Total FIR Approved Value | 19,624,341.96 | 22,003,949.82 | DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx |
 | DHRT-02-001 | BC871 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | DAMT-02-001 | BG869 | Revised Plan % | 53.44% | 61.60% | DAMT-01-002_WPR44_08-12-2026.xlsx |
 | DAMT-02-001 | BH869 | Actual % | 42.72% | 43.74% | DAMT-01-002_WPR44_08-12-2026.xlsx |
@@ -197,14 +217,23 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | MKH2-02-003 | CF1102 | Saudi Manpower | 72 | 57 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx |
 | MKH2-02-003 | BF1102 | Original Baseline Plan % | 61.05% | 65.56% | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx (same as BG) |
 | MKH2-02-003 | CO1102 | Original Physical Plan % | 56.70% | 61.58% | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx (same as CP) |
+| MKH2-02-003 | AD1102 | Total FIR Approved Value | 43,936,068.03 | 45,450,081.27 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx |
 | MKH2-02-003 | BC1102 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | MKH2-02-004 | BG1105 | Revised Plan % | 39.89% | 47.84% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | BH1105 | Actual % | 50.03% | 57.86% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | CP1105 | Revised Physical Plan % | 53.36% | 61.41% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | CQ1105 | Physical Actual % | 61.77% | 69.36% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | AY1105 | Forecast / IHO Date | 25-Oct-2027 | 26-Oct-2027 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CG1105 | Total Manhours | 51,869 | 57,821 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CH1105 | Safe Manhours | 51,869 | 57,821 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CK1105 | Quality Score | 89.95% | 89.97% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CL1105 | Quality NCRs | 1 | 0 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | CE1105 | Actual Manpower | 94 | 146 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CF1105 | Saudi Manpower | 63 | 65 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
+| MKH2-02-004 | CD1105 | Plan Manpower | 28 | 15 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | BF1105 | Original Baseline Plan % | 39.89% | 47.84% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx (same as BG) |
 | MKH2-02-004 | CO1105 | Original Physical Plan % | 53.36% | 61.41% | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx (same as CP) |
+| MKH2-02-004 | AD1105 | Total FIR Approved Value | 12,223,646.85 | 13,106,028.14 | 00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx |
 | MKH2-02-004 | BC1105 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | SUD1-05-018 | BG625 | Revised Plan % | 35.89% | 50.81% | SUD1-05-018 WPR 07-12-2026..xlsx |
 | SUD1-05-018 | BH625 | Actual % | 26.58% | 28.20% | SUD1-05-018 WPR 07-12-2026..xlsx |
@@ -213,6 +242,7 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | SUD1-05-018 | AY625 | Forecast / IHO Date | 29-Dec-2027 | 12-Jan-2028 | SUD1-05-018 WPR 07-12-2026..xlsx |
 | SUD1-05-018 | CG625 | Total Manhours | 103,840 | 111,830 | SUD1-05-018 WPR 07-12-2026..xlsx |
 | SUD1-05-018 | CH625 | Safe Manhours | 103,840 | 111,830 | SUD1-05-018 WPR 07-12-2026..xlsx |
+| SUD1-05-018 | CI625 | Safety Score | 83.30% | 81.20% | SUD1-05-018 WPR 07-12-2026..xlsx |
 | SUD1-05-018 | BF625 | Original Baseline Plan % | 35.89% | 50.81% | SUD1-05-018 WPR 07-12-2026..xlsx (same as BG) |
 | SUD1-05-018 | CO625 | Original Physical Plan % | 46.04% | 49.81% | SUD1-05-018 WPR 07-12-2026..xlsx (same as CP) |
 | SUD1-05-018 | BC625 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
@@ -223,8 +253,11 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | MLTX-02-003 | AY616 | Forecast / IHO Date | 15-Mar-2027 | 29-Mar-2027 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | CG616 | Total Manhours | 152,570 | 175,190 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | CH616 | Safe Manhours | 152,570 | 175,190 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
+| MLTX-02-003 | CI616 | Safety Score | 90.20% | 94.80% | MLTX-02-003-WPR 2026-Dec-06.xlsx |
+| MLTX-02-003 | AL616 | Value of Invoices Submitted | 4,244,770.74 | 7,170,261.68 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | BF616 | Original Baseline Plan % | 90.61% | 95.80% | MLTX-02-003-WPR 2026-Dec-06.xlsx (same as BG) |
 | MLTX-02-003 | CO616 | Original Physical Plan % | 93.00% | 97.17% | MLTX-02-003-WPR 2026-Dec-06.xlsx (same as CP) |
+| MLTX-02-003 | AD616 | Total FIR Approved Value | 4,464,608.00 | 7,170,027.55 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | BC616 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | MLTX-02-004 | BG1103 | Revised Plan % | 61.61% | 75.26% | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx |
 | MLTX-02-004 | BH1103 | Actual % | 45.28% | 49.29% | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx |
@@ -248,4 +281,47 @@ Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in 
 | MLTX-02-005 | CF872 | Saudi Manpower | 16 | 14 | MLTX-02-005_WPR32-07-12-26.xlsx |
 | MLTX-02-005 | BF872 | Original Baseline Plan % | 52.43% | 71.53% | MLTX-02-005_WPR32-07-12-26.xlsx (same as BG) |
 | MLTX-02-005 | CO872 | Original Physical Plan % | 67.16% | 78.07% | MLTX-02-005_WPR32-07-12-26.xlsx (same as CP) |
+| MLTX-02-005 | AD872 | Total FIR Approved Value | 7,585,465.49 | 8,276,456.35 | MLTX-02-005_WPR32-07-12-26.xlsx |
 | MLTX-02-005 | BC872 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| RDH4-02-002 | AN547 | Value of Invoices Paid | 55,473,415.17 | 71,001,360.67 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| RDH4-02-002 | AJ547 | Date Last Invoice Paid | 04-Oct-2026 | 10-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH3-02-009 | AM962 | Value of Invoices Approved | 268,959,842.42 | 280,450,762.43 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH3-02-009 | AN962 | Value of Invoices Paid | 263,926,800.97 | 268,959,840.19 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH3-02-009 | AJ962 | Date Last Invoice Paid | 10-Nov-2026 | 08-Dec-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| KHJ1-02-007 | AM621 | Value of Invoices Approved | 58,434,343.60 | 64,382,037.96 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-02-007 | AN835 | Value of Invoices Paid | 43,414,467.48 | 50,649,220.58 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-02-007 | AJ835 | Date Last Invoice Paid | 04-Oct-2026 | 04-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH1-02-003 | AN964 | Value of Invoices Paid | 41,792,891.60 | 44,851,849.33 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH1-02-003 | AJ964 | Date Last Invoice Paid | 24-Sep-2026 | 22-Oct-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| TAB1-02-003 | AM969 | Value of Invoices Approved | 53,185,241.52 | 55,125,871.64 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| TAB1-02-003 | AN969 | Value of Invoices Paid | 46,212,660.43 | 50,860,096.83 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| TAB1-02-003 | AJ969 | Date Last Invoice Paid | 04-Nov-2026 | 22-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-02-008 | AM839 | Value of Invoices Approved | 65,141,130.55 | 68,456,866.38 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-02-008 | AN839 | Value of Invoices Paid | 63,266,951.58 | 65,141,130.53 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-02-008 | AJ839 | Date Last Invoice Paid | 27-Oct-2026 | 08-Dec-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-05-011 | AM870 | Value of Invoices Approved | 50,050,337.18 | 64,384,708.65 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-05-011 | AN870 | Value of Invoices Paid | 41,195,807.92 | 50,050,337.15 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| DAM3-05-011 | AJ870 | Date Last Invoice Paid | 20-Oct-2026 | 03-Dec-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| MLTX-02-003 | AM616 | Value of Invoices Approved | 4,244,770.74 | 5,680,164.15 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| MLTX-02-003 | AJ616 | Date Last Invoice Paid | 18-08-2026 | 04-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| MLTX-02-005 | AM872 | Value of Invoices Approved | 4,501,526.87 | 5,374,031.41 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| MLTX-02-005 | AN872 | Value of Invoices Paid | 3,673,916.20 | 4,501,526.86 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| MLTX-02-005 | AJ872 | Date Last Invoice Paid | 46,317 | 16-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH3-02-011 | AM966 | Value of Invoices Approved | 15,898,118.79 | 15,898,126.65 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| JDH3-02-011 | AJ966 | Date Last Invoice Paid | 05-Jul-2026 | 02-Sep-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx |
+| RDH4-02-002 | AH547 | Count of Invoices Paid | 6 | 8 | RHD4- WPR#15 2026-12-07.xlsx (Invoice Log, matched to AN) |
+| KHJ1-02-007 | AG621 | Count of Invoices Approved | 6 | 7 | KHJ1-02-007_WPR52_2026-12-07.xlsx (Invoice Log, matched to AM) |
+| DAM3-02-007 | AG835 | Count of Invoices Approved | 18 | 21 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx (Invoice Log, matched to AM) |
+| DAM3-02-007 | AH835 | Count of Invoices Paid | 18 | 20 | 00.DAM3-02-007-WPR-100-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| DAM2-02-009 | AG838 | Count of Invoices Approved | 7 | 8 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (Invoice Log, matched to AM) |
+| DAM2-02-009 | AH838 | Count of Invoices Paid | 6 | 7 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx (Invoice Log, matched to AN) |
+| SUD1-02-011 | AH598 | Count of Invoices Paid | 3 | 4 | SUD1-02-011 WPR 07-12-2026..xlsx (Invoice Log, matched to AN) |
+| JDH1-02-003 | AH964 | Count of Invoices Paid | 6 | 7 | 00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| TAB1-02-003 | AG969 | Count of Invoices Approved | 16 | 17 | WPR 7-12-2026.xlsx (Invoice Log, matched to AM) |
+| TAB1-02-003 | AH969 | Count of Invoices Paid | 13 | 15 | WPR 7-12-2026.xlsx (Invoice Log, matched to AN) |
+| MKH2-02-003 | AH1102 | Count of Invoices Paid | 5 | 6 | 00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx (Invoice Log, matched to AN) |
+| SUD1-05-018 | AH625 | Count of Invoices Paid | 1 | 2 | SUD1-05-018 WPR 07-12-2026..xlsx (Invoice Log, matched to AN) |
+| MLTX-02-003 | AG616 | Count of Invoices Approved | 3 | 4 | MLTX-02-003-WPR 2026-Dec-06.xlsx (Invoice Log, matched to AM) |
+| MLTX-02-003 | AH616 | Count of Invoices Paid | — | 2 | MLTX-02-003-WPR 2026-Dec-06.xlsx (Invoice Log, matched to AN) |
+| MLTX-02-005 | AG872 | Count of Invoices Approved | 5 | 7 | MLTX-02-005_WPR32-07-12-26.xlsx (Invoice Log, matched to AM) |
+| MLTX-02-005 | AH872 | Count of Invoices Paid | 4 | 6 | MLTX-02-005_WPR32-07-12-26.xlsx (Invoice Log, matched to AN) |

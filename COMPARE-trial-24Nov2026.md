@@ -4,7 +4,7 @@
 
 ## Findings
 
-**Result: 460 of 540 cells match (85.2%).**
+**Result: 466 of 540 cells match (86.3%)** (after the script fixes of 15-Dec).
 
 | Group | Columns | Differ | Verdict |
 |---|---|---|---|
@@ -31,7 +31,8 @@
 
 | Col | Field | Differ / checked |
 |---|---|---|
-| AD | Total FIR Approved Value (SAR) | 8 / 20 |
+| AD | Total FIR Approved Value (SAR) | 6 / 20 |
+| AE | Count of Invoices Submitted | 1 / 20 |
 | AF | Last "Invoice Period" Date | 1 / 20 |
 | AG | Count of Invoices Approved | 1 / 20 |
 | AH | Count of Invoices Paid | 2 / 20 |
@@ -42,14 +43,14 @@
 | BF | Original Baseline Plan (%) | 1 / 20 |
 | BG | Revised/Recovery Plan (%) | 1 / 20 |
 | BH | Actual (%) | 1 / 20 |
-| CD | Plan Manpower at Site | 4 / 20 |
-| CE | Actual Total Manpower at Site | 7 / 20 |
-| CF | Saudi Manpower at Site | 5 / 20 |
+| CD | Plan Manpower at Site | 5 / 20 |
+| CE | Actual Total Manpower at Site | 6 / 20 |
+| CF | Saudi Manpower at Site | 4 / 20 |
 | CG | Total Manhours Worked | 6 / 20 |
 | CH | Safe Manhours | 6 / 20 |
-| CI | Safety Score | 6 / 20 |
+| CI | Safety Score | 3 / 20 |
 | CJ | Safety NCRs Issued (Nos.) | 1 / 20 |
-| CK | Quality Score | 7 / 20 |
+| CK | Quality Score | 6 / 20 |
 | CL | Quality NCRs Issued (Nos.) | 5 / 20 |
 | CO | Original Physical  Plan % | 1 / 20 |
 | CP | Revised Physical  Plan % | 1 / 20 |
@@ -59,7 +60,6 @@
 
 | # | Project | Col | Field | Automated | Manual |
 |---|---|---|---|---|---|
-| 01 | RDH4-02-002 | AD | Total FIR Approved Value (SAR) | 90,184,297.95 | 92,296,340.88 |
 | 01 | RDH4-02-002 | AM | Value of Invoices Approved | 71,001,360.67 | 86,818,263.06 |
 | 02 | JDH3-02-009 | AD | Total FIR Approved Value (SAR) | 301,433,402.89 | 304,899,123.89 |
 | 02 | JDH3-02-009 | AY | Forecast / IHO Date | 21-Mar-2028 | 22-Mar-2028 |
@@ -82,11 +82,8 @@
 | 08 | JDH1-02-003 | AM | Value of Invoices Approved | 44,851,849.36 | 49,767,172.94 |
 | 08 | JDH1-02-003 | AY | Forecast / IHO Date | 18-Nov-2027 | 09-Apr-2027 |
 | 08 | JDH1-02-003 | CG | Total Manhours Worked | 501,874 | 511,090 |
-| 08 | JDH1-02-003 | CI | Safety Score | 72.83% | 77.00% |
-| 08 | JDH1-02-003 | CK | Quality Score | 86.07% | 86.24% |
 | 08 | JDH1-02-003 | CL | Quality NCRs Issued (Nos.) | 17 | 19 |
 | 09 | TAB1-02-003 | CE | Actual Total Manpower at Site | 411 | 447 |
-| 10 | DAM3-02-008 | CI | Safety Score | 84.00% | 83.00% |
 | 10 | DAM3-02-008 | CL | Quality NCRs Issued (Nos.) | 53 | 60 |
 | 11 | DAM3-05-011 | AD | Total FIR Approved Value (SAR) | 50,050,337.15 | 59,763,199.62 |
 | 11 | DAM3-05-011 | AH | Count of Invoices Paid | 4 | 6 |
@@ -102,9 +99,9 @@
 | 12 | DHRT-02-001 | CE | Actual Total Manpower at Site | 224 | 214 |
 | 12 | DHRT-02-001 | CI | Safety Score | 88.89% | 89.90% |
 | 12 | DHRT-02-001 | CK | Quality Score | 83.78% | 90.00% |
+| 13 | DAMT-02-001 | AE | Count of Invoices Submitted | 14 | 4 |
 | 13 | DAMT-02-001 | AY | Forecast / IHO Date | 28-Jun-2027 | 03-Jul-2027 |
-| 13 | DAMT-02-001 | CE | Actual Total Manpower at Site | 445 | 292 |
-| 13 | DAMT-02-001 | CF | Saudi Manpower at Site | 156 | 119 |
+| 13 | DAMT-02-001 | CD | Plan Manpower at Site | 91 | 100 |
 | 13 | DAMT-02-001 | CG | Total Manhours Worked | 268,364 | 285,044 |
 | 13 | DAMT-02-001 | CH | Safe Manhours | 268,364 | 285,044 |
 | 13 | DAMT-02-001 | CI | Safety Score | 82.00% | 81.80% |
@@ -130,12 +127,10 @@
 | 17 | MLTX-02-003 | AM | Value of Invoices Approved | 3,357,105.30 | 4,244,770.74 |
 | 17 | MLTX-02-003 | CE | Actual Total Manpower at Site | 65 | 63 |
 | 17 | MLTX-02-003 | CF | Saudi Manpower at Site | 20 | 17 |
-| 17 | MLTX-02-003 | CI | Safety Score | 94.60% | 90.20% |
 | 17 | MLTX-02-003 | CL | Quality NCRs Issued (Nos.) | 26 | 30 |
 | 18 | MLTX-02-004 | AD | Total FIR Approved Value (SAR) | 7,228,105.95 | 7,670,496.60 |
 | 18 | MLTX-02-004 | CG | Total Manhours Worked | 137,270 | 160,380 |
 | 18 | MLTX-02-004 | CH | Safe Manhours | 137,270 | 160,380 |
 | 18 | MLTX-02-004 | CL | Quality NCRs Issued (Nos.) | 23 | 35 |
-| 19 | MLTX-02-005 | AD | Total FIR Approved Value (SAR) | 6,579,697.96 | 7,585,465.49 |
 | 19 | MLTX-02-005 | AY | Forecast / IHO Date | 29-Mar-2027 | 22-Mar-2027 |
 | 19 | MLTX-02-005 | CK | Quality Score | 86.05% | 86.80% |

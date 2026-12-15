@@ -95,6 +95,31 @@ def read_wpr(f):
                 if last: d['LASTPAID'] = last
                 d['INV'] = [x[gi] for x in rr[hi+1:] if len(x) > gi and num(x[gi]) and x[gi] > 0]
                 break
+    if nm:  # header scores and submitted invoices by label (the value to the right of the label)
+        lab = {'safety score':'AI', 'quality score':'AH', 'submitted invoices (gross value)':'AA'}
+        got = {}
+        for r in wb[nm[0]].iter_rows(min_row=1, max_row=9, max_col=40, values_only=True):
+            r = list(r)
+            for j, v in enumerate(r):
+                k = lab.get(' '.join(str(v).split()).lower()) if isinstance(v, str) else None
+                if k and k not in got:
+                    n = [x for x in r[j+1:j+4] if x not in (None, '')]
+                    if n and num(n[0]) and n[0] > 0: got[k] = n[0]
+        d.update(got)
+    fs = [n for n in wb.sheetnames if n.strip().lower().startswith('fir summary')]
+    for n in fs:  # AD: 'Total FIR Amount' (value under the label) in the FIR Summary sheet
+        rr = [list(x) for x in wb[n].iter_rows(min_row=1, max_row=6, max_col=20, values_only=True)]
+        below = lambda i, j: rr[i+1][j] if j < len(rr[i+1]) else None
+        budget = [r[j+1] for r in rr for j, v in enumerate(r[:-1]) if isinstance(v, str) and v.strip().lower() == 'project budget']
+        cands = {}
+        for i, r in enumerate(rr[:-1]):
+            for j, v in enumerate(r):
+                t = ' '.join(str(v).split()).lower() if isinstance(v, str) else ''
+                if t.startswith('cum up to date fi') or t == 'total fir amount':
+                    x = below(i, j)
+                    if num(x) and x > 0 and x not in budget: cands.setdefault('cum' if t.startswith('cum') else 'tot', x)
+        x = cands.get('cum', cands.get('tot'))
+        if num(x) and (not num(d.get('FIRV')) or x >= d['FIRV'] or 'cum' in cands): d['FIRV'] = x
     hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
     if hs:
         h = list(wb[hs[0]].iter_rows(min_row=4, max_row=4, max_col=8, values_only=True))[0]
@@ -197,13 +222,12 @@ def main(base, root, calw, curw, rdate, out):
             fields = [('CP','AF'),('CQ','AG')] if cur and 'AF' in cur else [('BG','AD'),('BH','AE')]
         if not cur: skipped.append((p,pid,f'no readable WPR in {curw}')); continue
         wprs[pid] = (cur, os.path.basename(f))
-        if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping, so only the main progress fields were updated (rounded to 4 decimals)')
+        if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping; values taken from the {curw} WPR as reported')
         for c, k in fields:
             nv = cur.get(k)
-            if nv is None or isinstance(nv, str) or (num(nv) and nv == 0 and c != 'CL'): continue
-            if cal is None:
-                if c not in ('BG','BH','CP','CQ'): continue
-                rnd = 4 if (num(cw(c)) and round(cw(c),4)==cw(c)) else None
+            if not (num(nv) or isinstance(nv, datetime.datetime)) or (num(nv) and nv == 0 and c != 'CL'): continue
+            if cal is None or cal.get(k) is None:  # nothing to check against: take the WPR value
+                rnd = 4 if (c in PCT and num(cw(c)) and round(cw(c),4)==cw(c)) else None
             else:
                 rnd = match(cw(c), cal.get(k))
                 if rnd is False:
@@ -276,7 +300,7 @@ def main(base, root, calw, curw, rdate, out):
                 continue
             plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=wsrc + ' (Invoice Log, matched to ' + ('AM' if c == 'AG' else 'AN') + ')'))
     else:
-        notes.append('No PORTFOLIO_FINANCIAL_PERFORMANCE file found: AG, AJ, AM, AN not changed.')
+        if not pf: notes.append('No PORTFOLIO_FINANCIAL_PERFORMANCE file found: AG, AJ, AM, AN not changed.')
     write(base, out, plan, b, rd)
     report(out, plan, notes, skipped, base, calw, curw, rd)
 
