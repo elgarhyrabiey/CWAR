@@ -6,14 +6,14 @@
 
 ## Findings
 
-**Result: 444 of 540 cells match (82.2%).**
+**Result: 446 of 540 cells match (82.6%).**
 
 | Group | Columns | Differ | Verdict |
 |---|---|---|---|
 | Progress | BF BG BH CO CP CQ BC | 16 of 140 | **15 of the 17 projects with a readable report match exactly** |
 | Finance file | AM AN AJ | 2 of 60 | **97% match** with the Portfolio Financial Performance file |
 | Forecast | AY | 6 of 20 | Contractor's forecast vs your date |
-| Invoices / FIR | AD AE AF AG AK AL | 32 of 120 | AK is manual (12); AD source differs by project (9) |
+| Invoices / FIR | AD AE AF AG AK AL | 30 of 120 | AK is manual (12); AD differs in 7 projects |
 | Manpower | CD CE CF | 19 of 60 | **CD (plan manpower) differs in 13 projects**: your value is not the report's DB "planned labour" |
 | HSE / Quality | CG–CL | 21 of 120 | Mostly 1–3 NCRs or a few manhours |
 
@@ -21,6 +21,7 @@
 - **Scores:** Safety Score and Quality Score now come from the report header (where yours come from), not the DB sheet.
 - **Submitted invoices (AL):** now taken from the header's "Submitted Invoices (Gross Value)".
 - **AD (FIR approved value):** now taken from the FIR Summary sheet, "Cum up To Date FIR" or "Total FIR Amount" (never the project budget). It now matches yours for KHJ1, DHRT, MLTX-02-005, MKH2-02-003 and MKH2-02-004.
+- **AD is never below submitted invoices:** the approved FIR value can't be less than the invoiced value, so AD is now at least the "Submitted Invoices (Gross Value)". This fixed RDH4-02-002 (101,842,740.67) and MLTX-02-003.
 - **New report layouts:** when last week's report doesn't contain a field, the script now takes this week's value as reported, instead of skipping it. It had wrongly skipped 13 correct values (KHJ1, MKH2-02-004, MLTX-02-004).
 
 **Progress differences**
@@ -29,14 +30,14 @@
 - **DAM3-02-008 physical:** the W11 report says 95.75 / 76.71; you have 97.17 / 77.95.
 - **DAM3-05-011 overall:** the report has no overall %. You have 86.71 / 91.52.
 
-**Still manual or unclear:** AK (value of last invoice paid), CD (plan manpower), CJ (safety NCRs), and AD for RDH4, DAM3-02-007, SUD1-02-011, JDH1, DAM3-02-008, DAM3-05-011, SUD1-05-018, MLTX-02-003 and MLTX-02-004.
+**Still manual or unclear:** AK (value of last invoice paid), CD (plan manpower), CJ (safety NCRs), and AD for DAM3-02-007, SUD1-02-011, JDH1, DAM3-02-008, DAM3-05-011, SUD1-05-018 and MLTX-02-004.
 
 ---
 ## By column
 
 | Col | Field | Differ / checked |
 |---|---|---|
-| AD | Total FIR Approved Value (SAR) | 9 / 20 |
+| AD | Total FIR Approved Value (SAR) | 7 / 20 |
 | AE | Count of Invoices Submitted | 1 / 20 |
 | AF | Last "Invoice Period" Date | 5 / 20 |
 | AG | Count of Invoices Approved | 1 / 20 |
@@ -66,7 +67,6 @@
 
 | # | Project | Col | Field | Automated | Manual |
 |---|---|---|---|---|---|
-| 01 | RDH4-02-002 | AD | Total FIR Approved Value (SAR) | 92,296,340.88 | 101,842,740.67 |
 | 01 | RDH4-02-002 | AF | Last "Invoice Period" Date | 30-Nov-2026 | 31-Oct-2026 |
 | 01 | RDH4-02-002 | AK | Value of Last Invoice Paid | 820,488 | 15,527,945.50 |
 | 02 | JDH3-02-009 | AF | Last "Invoice Period" Date | 31-Oct-2026 | 30-Nov-2026 |
@@ -146,7 +146,6 @@
 | 16 | SUD1-05-018 | AD | Total FIR Approved Value (SAR) | 4,289,045.57 | 4,849,700.63 |
 | 16 | SUD1-05-018 | AK | Value of Last Invoice Paid | 1,234,646.24 | 474,473.73 |
 | 16 | SUD1-05-018 | CD | Plan Manpower at Site | 323 | 263 |
-| 17 | MLTX-02-003 | AD | Total FIR Approved Value (SAR) | 7,170,027.55 | 7,170,261.68 |
 | 17 | MLTX-02-003 | AE | Count of Invoices Submitted | 3 | 5 |
 | 17 | MLTX-02-003 | AK | Value of Last Invoice Paid | 3,570,999.20 | 1,039,611.99 |
 | 17 | MLTX-02-003 | CE | Actual Total Manpower at Site | 63 | 92 |

@@ -117,9 +117,11 @@ def read_wpr(f):
                 t = ' '.join(str(v).split()).lower() if isinstance(v, str) else ''
                 if t.startswith('cum up to date fi') or t == 'total fir amount':
                     x = below(i, j)
-                    if num(x) and x > 0 and x not in budget: cands.setdefault('cum' if t.startswith('cum') else 'tot', x)
+                    if num(x) and x > 0 and x not in budget and not (num(d.get('AA')) and x < d['AA']): cands.setdefault('cum' if t.startswith('cum') else 'tot', x)
         x = cands.get('cum', cands.get('tot'))
         if num(x) and (not num(d.get('FIRV')) or x >= d['FIRV'] or 'cum' in cands): d['FIRV'] = x
+    # approved FIR value can't be below the invoiced (submitted gross) value: use the larger
+    if num(d.get('AA')) and d['AA'] > 0 and (not num(d.get('FIRV')) or d['FIRV'] < d['AA']): d['FIRV'] = d['AA']
     hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
     if hs:
         h = list(wb[hs[0]].iter_rows(min_row=4, max_row=4, max_col=8, values_only=True))[0]

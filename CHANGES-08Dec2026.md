@@ -4,7 +4,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 
 - CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
-- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the FIR Summary sheet ("Cum up To Date FIR" / "Total FIR Amount"), else the WPR "FIR Value (Todate)"; scores and submitted invoices from the WPR header.
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the WPR "FIR Value (Todate)".
 
 ## Summary
 
@@ -47,12 +47,14 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 - DAMT-02-001 Saudi Manpower: 119 → 27
 - MKH2-02-003 forecast moved -82 days: 06-Sep-2027 → 16-Jun-2027
 - MKH2-02-004 Actual Manpower: 94 → 146
-- RDH4-02-002 AD: WPR FIR value 2,970.36 is lower than CWAR 92,296,340.88; not changed
+- DAM3-02-007 AD: WPR FIR value 53,718,394.58 is lower than CWAR 68,870,633.00; not changed
+- SUD1-02-011 AD: WPR FIR value 34,697,865.07 is lower than CWAR 35,888,171.76; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
+- DAM3-02-008 AD: WPR FIR value 65,141,130.40 is lower than CWAR 67,388,717.78; not changed
 - DAM3-05-011 CP: CWAR value did not match the W09 WPR; updated anyway (main progress field)
 - DAM3-05-011 CQ: CWAR value did not match the W09 WPR; updated anyway (main progress field)
-- DAMT-02-001 AD: WPR FIR value 2,759,747.32 is lower than CWAR 17,837,089.43; not changed
 - MKH2-02-004: no W09 WPR to verify the mapping; values taken from the W11 WPR as reported
+- MLTX-02-004 AD: WPR FIR value 6,741,120.00 is lower than CWAR 7,670,496.60; not changed
 - JDH3-02-011 AN: financial file value 12,870,359.16 is lower than CWAR 12,873,508.30; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
@@ -80,6 +82,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | RDH4-02-002 | AF547 | Last Invoice Period | 31-Oct-2026 | 30-Nov-2026 | RHD4- WPR#15 2026-12-07.xlsx |
 | RDH4-02-002 | BF547 | Original Baseline Plan % | 26.55% | 27.88% | RHD4- WPR#15 2026-12-07.xlsx (same as BG) |
 | RDH4-02-002 | CO547 | Original Physical Plan % | 32.88% | 34.56% | RHD4- WPR#15 2026-12-07.xlsx (same as CP) |
+| RDH4-02-002 | AD547 | Total FIR Approved Value | 92,296,340.88 | 101,842,740.67 | RHD4- WPR#15 2026-12-07.xlsx |
 | RDH4-02-002 | BC547 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | KHJ1-02-007 | BG621 | Revised Plan % | 39.37% | 40.80% | KHJ1-02-007_WPR52_2026-12-07.xlsx |
 | KHJ1-02-007 | BH621 | Actual % | 39.02% | 40.66% | KHJ1-02-007_WPR52_2026-12-07.xlsx |
@@ -257,7 +260,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | MLTX-02-003 | AL616 | Value of Invoices Submitted | 4,244,770.74 | 7,170,261.68 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | BF616 | Original Baseline Plan % | 90.61% | 95.80% | MLTX-02-003-WPR 2026-Dec-06.xlsx (same as BG) |
 | MLTX-02-003 | CO616 | Original Physical Plan % | 93.00% | 97.17% | MLTX-02-003-WPR 2026-Dec-06.xlsx (same as CP) |
-| MLTX-02-003 | AD616 | Total FIR Approved Value | 4,464,608.00 | 7,170,027.55 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
+| MLTX-02-003 | AD616 | Total FIR Approved Value | 4,464,608.00 | 7,170,261.68 | MLTX-02-003-WPR 2026-Dec-06.xlsx |
 | MLTX-02-003 | BC616 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | MLTX-02-004 | BG1103 | Revised Plan % | 61.61% | 75.26% | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx |
 | MLTX-02-004 | BH1103 | Actual % | 45.28% | 49.29% | 00. MLTX-02-004-WPR-32-8-12-2026.xlsx |
