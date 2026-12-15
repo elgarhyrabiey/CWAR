@@ -4,7 +4,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 
 - CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
-- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 
 ## Summary
 
@@ -29,6 +29,12 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | 19 | MLTX-02-005 | MLTX-02-005_WPR32-07-12-26.xlsx → DB!AD4 | 52.43% → 71.53% | 46.93% → 49.41% |
 | 02 | JDH3-02-009 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-009, column Executed_Work_Value | unchanged | unchanged |
 | 20 | JDH3-02-011 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Executed_Work_Value | unchanged | unchanged |
+| S | MLTX-01-100 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value | 39.17% → 45.50% | 39.17% → 45.50% |
+| S | ORG1-06-005 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value | 95.84% → 96.39% | 95.84% → 96.39% |
+| S | ORG1-06-006 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value | 23.86% → 26.11% | 23.86% → 26.11% |
+| S | MLTX-01-113 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-113, column Last_invoice | unchanged | unchanged |
+| S | WAS1-02-002S | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value | 55.08% → 59.36% | 55.08% → 59.36% |
+| S | MLTX-07-006 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value | 91.68% → 95.07% | 91.68% → 95.07% |
 
 ## Not updated
 
@@ -342,6 +348,90 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | MLTX-02-005 | AJ872 | Date Last Invoice Paid | 46,317 | 16-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-02-005, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
 | JDH3-02-011 | AM966 | Value of Invoices Approved | 15,898,118.79 | 15,898,126.65 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Executed_Work_Value |
 | JDH3-02-011 | AJ966 | Date Last Invoice Paid | 05-Jul-2026 | 02-Sep-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| MLTX-01-100 | AD274 | Total FIR Approved Value | 24,618,882.51 | 27,302,483.16 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| MLTX-01-100 | AL274 | Value of Invoices Submitted | 24,618,882.51 | 27,302,483.16 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| MLTX-01-100 | AM274 | Value of Invoices Approved | 24,618,882.51 | 27,302,483.16 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| MLTX-01-100 | AN274 | Value of Invoices Paid | 23,500,017.79 | 26,506,223.99 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Value_of_Invoice_Paid |
+| MLTX-01-100 | AK274 | Value of Last Invoice Paid | 1,118,864.69 | 796,259.17 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value − Value_of_Invoice_Paid |
+| MLTX-01-100 | AE274 | Count of Invoices Submitted | 23 | 26 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice |
+| MLTX-01-100 | AG274 | Count of Invoices Approved | 23 | 26 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice |
+| MLTX-01-100 | AH274 | Count of Invoices Paid | 22 | 25 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice − 1 |
+| MLTX-01-100 | BF274 | Original Baseline Plan % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | BG274 | Revised Plan % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | BH274 | Actual % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | CO274 | Original Physical Plan % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | CP274 | Revised Physical Plan % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | CQ274 | Physical Actual % | 39.17% | 45.50% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| MLTX-01-100 | AJ274 | Date Last Invoice Paid | 24-Aug-2026 | 08-Dec-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| MLTX-01-100 | BC274 | Data Date | 19-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| ORG1-06-005 | AD630 | Total FIR Approved Value | 31,585,328.03 | 31,767,564.70 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value |
+| ORG1-06-005 | AL630 | Value of Invoices Submitted | 31,585,328.03 | 31,767,564.70 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value |
+| ORG1-06-005 | AM630 | Value of Invoices Approved | 31,585,328.03 | 31,767,564.70 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value |
+| ORG1-06-005 | AN630 | Value of Invoices Paid | 31,357,525.23 | 31,585,328.02 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Value_of_Invoice_Paid |
+| ORG1-06-005 | AK630 | Value of Last Invoice Paid | 227,802.79 | 182,236.68 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value − Value_of_Invoice_Paid |
+| ORG1-06-005 | AE630 | Count of Invoices Submitted | 39 | 43 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Last_invoice |
+| ORG1-06-005 | AG630 | Count of Invoices Approved | 39 | 43 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Last_invoice |
+| ORG1-06-005 | AH630 | Count of Invoices Paid | 38 | 42 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Last_invoice − 1 |
+| ORG1-06-005 | BF630 | Original Baseline Plan % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | BG630 | Revised Plan % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | BH630 | Actual % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | CO630 | Original Physical Plan % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | CP630 | Revised Physical Plan % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | CQ630 | Physical Actual % | 95.84% | 96.39% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Financial_Progress_% |
+| ORG1-06-005 | AJ630 | Date Last Invoice Paid | 12-Oct-2026 | 19-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| ORG1-06-005 | BC630 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| ORG1-06-006 | AD632 | Total FIR Approved Value | 11,482,646.66 | 12,566,249.99 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value |
+| ORG1-06-006 | AL632 | Value of Invoices Submitted | 11,482,646.66 | 12,566,249.99 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value |
+| ORG1-06-006 | AM632 | Value of Invoices Approved | 11,482,646.66 | 12,566,249.99 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value |
+| ORG1-06-006 | AN632 | Value of Invoices Paid | 10,356,226.66 | 11,482,646.66 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Value_of_Invoice_Paid |
+| ORG1-06-006 | AK632 | Value of Last Invoice Paid | 1,126,420.00 | 1,083,603.33 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid |
+| ORG1-06-006 | AE632 | Count of Invoices Submitted | 17 | 21 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Last_invoice |
+| ORG1-06-006 | AG632 | Count of Invoices Approved | 17 | 21 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Last_invoice |
+| ORG1-06-006 | AH632 | Count of Invoices Paid | 16 | 20 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Last_invoice − 1 |
+| ORG1-06-006 | BF632 | Original Baseline Plan % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | BG632 | Revised Plan % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | BH632 | Actual % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | CO632 | Original Physical Plan % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | CP632 | Revised Physical Plan % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | CQ632 | Physical Actual % | 23.86% | 26.11% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Financial_Progress_% |
+| ORG1-06-006 | AJ632 | Date Last Invoice Paid | 20-Oct-2026 | 29-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| ORG1-06-006 | BC632 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| MLTX-01-113 | AE633 | Count of Invoices Submitted | 8 | 10 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-113, column Last_invoice |
+| MLTX-01-113 | AG633 | Count of Invoices Approved | 8 | 10 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-113, column Last_invoice |
+| MLTX-01-113 | AH633 | Count of Invoices Paid | 7 | 9 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-113, column Last_invoice − 1 |
+| MLTX-01-113 | BC633 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| WAS1-02-002S | AD864 | Total FIR Approved Value | 12,871,136.85 | 13,341,136.85 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value |
+| WAS1-02-002S | AL864 | Value of Invoices Submitted | 12,871,136.85 | 13,341,136.85 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value |
+| WAS1-02-002S | AM864 | Value of Invoices Approved | 12,871,136.85 | 13,341,136.85 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value |
+| WAS1-02-002S | AN864 | Value of Invoices Paid | 12,379,233.62 | 12,871,136.84 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Value_of_Invoice_Paid |
+| WAS1-02-002S | AK864 | Value of Last Invoice Paid | 491,903.23 | 470,000.01 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value − Value_of_Invoice_Paid |
+| WAS1-02-002S | AE864 | Count of Invoices Submitted | 26 | 30 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice |
+| WAS1-02-002S | AG864 | Count of Invoices Approved | 26 | 30 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice |
+| WAS1-02-002S | AH864 | Count of Invoices Paid | 24 | 29 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice − 1 |
+| WAS1-02-002S | BF864 | Original Baseline Plan % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | BG864 | Revised Plan % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | BH864 | Actual % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | CO864 | Original Physical Plan % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | CP864 | Revised Physical Plan % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | CQ864 | Physical Actual % | 55.08% | 59.36% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| WAS1-02-002S | AJ864 | Date Last Invoice Paid | 04-Nov-2026 | 29-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| WAS1-02-002S | BC864 | Data Date | 24-Nov-2026 | 08-Dec-2026 | CWAR report date |
+| MLTX-07-006 | AD963 | Total FIR Approved Value | 164,031,600.96 | 170,106,317.63 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value |
+| MLTX-07-006 | AL963 | Value of Invoices Submitted | 164,031,600.96 | 170,106,317.63 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value |
+| MLTX-07-006 | AM963 | Value of Invoices Approved | 164,031,600.96 | 170,106,317.63 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value |
+| MLTX-07-006 | AN963 | Value of Invoices Paid | 157,651,884.28 | 164,031,600.96 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Value_of_Invoice_Paid |
+| MLTX-07-006 | AK963 | Value of Last Invoice Paid | 6,558,283.00 | 6,074,716.67 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value − Value_of_Invoice_Paid |
+| MLTX-07-006 | AE963 | Count of Invoices Submitted | 26 | 28 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Last_invoice |
+| MLTX-07-006 | AG963 | Count of Invoices Approved | 26 | 28 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Last_invoice |
+| MLTX-07-006 | AH963 | Count of Invoices Paid | 25 | 27 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Last_invoice − 1 |
+| MLTX-07-006 | BF963 | Original Baseline Plan % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | BG963 | Revised Plan % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | BH963 | Actual % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | CO963 | Original Physical Plan % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | CP963 | Revised Physical Plan % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | CQ963 | Physical Actual % | 91.68% | 95.07% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Financial_Progress_% |
+| MLTX-07-006 | AJ963 | Date Last Invoice Paid | 27-Oct-2026 | 29-Nov-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| MLTX-07-006 | BC963 | Data Date | 10-Nov-2026 | 08-Dec-2026 | CWAR report date |
 | RDH4-02-002 | AH547 | Count of Invoices Paid | 6 | 8 | RHD4- WPR#15 2026-12-07.xlsx → Invoice Log (Gross Value, column F): invoices 1..8 add up to AN = 71,001,360.67 |
 | RDH4-02-002 | AK547 | Value of Last Invoice Paid | 820,488.00 | 15,527,945.50 | RHD4- WPR#15 2026-12-07.xlsx → Invoice Log!F16: Gross Value of invoice #8 (invoice number = AH 8) |
 | KHJ1-02-007 | AG621 | Count of Invoices Approved | 6 | 7 | KHJ1-02-007_WPR52_2026-12-07.xlsx → Invoice Log (Gross Value, column F): invoices 1..7 add up to AM = 64,382,037.96 |

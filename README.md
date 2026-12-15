@@ -12,7 +12,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 
 ## Automated vs manual CWAR (trial)
 
-- [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 438 of 540 cells match (81.1%)
+- [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 08-Dec-2026
@@ -21,7 +21,7 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 
 - CWAR!B4 report date -> 08-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
-- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
+- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 
 ## Summary
 
@@ -46,6 +46,12 @@ Base: **CWAR-24Nov2026-R00.xlsx**. Source: contractor WPRs in engmostafa2982-sud
 | 19 | MLTX-02-005 | MLTX-02-005_WPR32-07-12-26.xlsx → DB!AD4 | 52.43% → 71.53% | 46.93% → 49.41% |
 | 02 | JDH3-02-009 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-009, column Executed_Work_Value | unchanged | unchanged |
 | 20 | JDH3-02-011 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Executed_Work_Value | unchanged | unchanged |
+| S | MLTX-01-100 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value | 39.17% → 45.50% | 39.17% → 45.50% |
+| S | ORG1-06-005 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-005, column Executed_Work_Value | 95.84% → 96.39% | 95.84% → 96.39% |
+| S | ORG1-06-006 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value | 23.86% → 26.11% | 23.86% → 26.11% |
+| S | MLTX-01-113 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-113, column Last_invoice | unchanged | unchanged |
+| S | WAS1-02-002S | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Executed_Work_Value | 55.08% → 59.36% | 55.08% → 59.36% |
+| S | MLTX-07-006 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value | 91.68% → 95.07% | 91.68% → 95.07% |
 
 ## Not updated
 

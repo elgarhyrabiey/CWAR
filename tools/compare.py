@@ -60,7 +60,8 @@ def main(auto, manual, out, sources=None):
     S = json.load(open(sources, encoding='utf8')) if os.path.exists(sources) else {}
     name = lambda c: str(hdr[CI(c)-1] or c).replace('\n', ' ').strip()
     diffs = []; total = 0; per_col = {c: [0, 0] for c in COLS}
-    for p, pid in IDS.items():
+    projects = list(IDS.items()) + [('S', q) for q in S if q != '_base' and q not in IDS.values()]
+    for p, pid in projects:
         if pid not in A or pid not in M: continue
         for c in COLS:
             a, m = A[pid][CI(c)-1], M[pid][CI(c)-1]; total += 1; per_col[c][1] += 1
@@ -69,7 +70,7 @@ def main(auto, manual, out, sources=None):
     L = [f'# CWAR comparison — automated vs manual\n',
          f'- Automated: **{os.path.basename(auto)}** (report date {fmt("BC", ad)})',
          f'- Manual: **{os.path.basename(manual)}** (report date {fmt("BC", md)})',
-         f'- Checked {total} cells (27 weekly columns × {total//len(COLS)} projects): **{ok} match ({ok/total*100:.1f}%)**, **{len(diffs)} differ**.',
+         f'- Checked {total} cells (27 weekly columns × {total//len(COLS)} projects; S = supervision contract from the financial file): **{ok} match ({ok/total*100:.1f}%)**, **{len(diffs)} differ**.',
          '- Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.\n',
          '## By column\n', '| Col | Field | Differ / checked |', '|---|---|---|']
     L += [f'| {c} | {name(c)} | {d} / {n} |' for c, (d, n) in per_col.items() if d]

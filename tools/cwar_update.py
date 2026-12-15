@@ -325,6 +325,40 @@ def main(base, root, calw, curw, rdate, out):
                     if c == 'AG': nv = int(nv)
                 plan.append(dict(p=p, id=pid, row=i+1, col=c, old=r[CI(c)-1], new=nv, src=why[(pid, c)]))
         notes.append(f'Finance (AJ, AM, AN) from {src}.')
+        # supervision contracts (CWAR column D = Supervision): every weekly field from the financial file
+        for pid, i in rowi.items():
+            r = b[i]
+            if pid in IDS.values() or pid not in P or str(r[3] or '').strip().lower() != 'supervision': continue
+            q = P[pid]; ev, pd, li, fp = q.get('Executed_Work_Value'), q.get('Value_of_Invoice_Paid'), q.get('Last_invoice'), q.get('Financial_Progress_%')
+            M = f'{src} → Master Data, row Project_Code = {pid}, column'
+            want = {}
+            if num(ev) and ev > 0:
+                for c in ('AD', 'AL', 'AM'): want[c] = (ev, f'{M} Executed_Work_Value')
+            if num(pd) and pd > 0: want['AN'] = (pd, f'{M} Value_of_Invoice_Paid')
+            if num(ev) and num(pd) and ev >= pd: want['AK'] = (ev - pd, f'{M} Executed_Work_Value − Value_of_Invoice_Paid')
+            if num(li) and li > 0:
+                want['AE'] = want['AG'] = (int(li), f'{M} Last_invoice')
+                want['AH'] = (int(li) - 1, f'{M} Last_invoice − 1')
+            if num(fp) and fp > 0:
+                for c in ('BF', 'BG', 'BH', 'CO', 'CP', 'CQ'): want[c] = (fp, f'{M} Financial_Progress_%')
+            old = r[CI('AJ')-1]
+            if num(old): old = datetime.datetime(1899,12,30) + datetime.timedelta(days=old)
+            dj = pfp_date(q.get('Date_Last_Invoice_Paid'), old, pdt, lambda m: W(pid, 'AJ', f'kept from base CWAR: {M} Date_Last_Invoice_Paid = {m}'))
+            if dj: want['AJ'] = (dj, f'{M} Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected)')
+            ch = False
+            for c, (nv, t) in want.items():
+                W(pid, c, t); o = r[CI(c)-1]
+                if isinstance(nv, datetime.datetime):
+                    po = pfp_date(o, None, None, lambda m: None) if isinstance(o, str) else (datetime.datetime(1899,12,30) + datetime.timedelta(days=o) if num(o) else o)
+                    if isinstance(po, datetime.datetime) and po.date() == nv.date(): continue
+                elif num(o) and abs(o - nv) < (1e-6 if c in PCT else 0.01): continue
+                plan.append(dict(p='S', id=pid, row=i+1, col=c, old=o, new=nv, src=t)); ch = True
+            for c in ('AF', 'AY', 'CD', 'CE', 'CF', 'CG', 'CH', 'CI', 'CJ', 'CK', 'CL'):
+                W(pid, c, 'kept from base CWAR: supervision contract, this column is not in the financial file')
+            if ch:
+                plan.append(dict(p='S', id=pid, row=i+1, col='BC', old=r[CI('BC')-1], new=rd, src='CWAR report date'))
+                W(pid, 'BC', 'CWAR report date (set for every updated project)')
+            else: W(pid, 'BC', 'kept from base CWAR: nothing changed in the financial file')
     # AG / AH = number of invoices whose running total in the WPR Invoice Log equals AM / AN; AK = value of invoice no. AH
     for pid, (cur, wsrc) in wprs.items():
         inv = cur.get('INV') or []
@@ -367,7 +401,7 @@ def main(base, root, calw, curw, rdate, out):
     write(base, out, plan, b, rd)
     report(out, plan, notes, skipped, base, calw, curw, rd)
     srcs = {}
-    for pid in IDS.values():
+    for pid in list(IDS.values()) + sorted({q for q, c in why if q not in IDS.values()}):
         if pid not in rowi: continue
         d = srcs[pid] = {}
         for (q, c), t in why.items():
@@ -445,7 +479,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
-         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".\n',
+         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:

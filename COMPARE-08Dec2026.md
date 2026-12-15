@@ -7,7 +7,7 @@
 
 ## Findings
 
-**Result: 438 of 540 cells match (81.1%)**, with counts compared exactly. These are the 102 differences, grouped by cause:
+**Result: 571 of 702 cells match (81.3%)**: 20 construction projects (438 of 540) plus 6 supervision contracts (133 of 162). Counts are compared exactly. The 102 construction differences, grouped by cause:
 
 | Cause | Cells | What it means |
 |---|---|---|
@@ -19,6 +19,27 @@
 | Finance file | 2 | DAM3-02-008 AM, JDH3-02-011 AJ |
 | **The script took a report cell, but you have another value** | **27** | **Please tell me where your value comes from** (mostly CD plan manpower, forecast AY, scores) |
 
+
+**Supervision contracts (rows marked "S"): every weekly field comes from the financial file**
+
+The rows are those where CWAR column D = Supervision and the project is in PORTFOLIO FINANCIAL PERFORMANCE → Master Data: MLTX-01-100, ORG1-06-005, ORG1-06-006, MLTX-01-113, WAS1-02-002S and MLTX-07-006.
+
+| CWAR | From the financial file |
+|---|---|
+| AD, AL, AM | Executed_Work_Value |
+| AN | Value_of_Invoice_Paid |
+| AJ | Date_Last_Invoice_Paid |
+| AE, AG | Last_invoice |
+| AH | Last_invoice − 1 |
+| AK | Executed_Work_Value − Value_of_Invoice_Paid |
+| BF BG BH CO CP CQ | Financial_Progress_% |
+| BC | report date |
+
+- **ORG1-06-005 and MLTX-01-113 match yours in every cell.**
+- **ORG1-06-006 and MLTX-07-006:** only AK differs. The file gives 1,083,603.33 and 6,074,716.67; you have 1,126,420 and 6,379,716.68.
+- **WAS1-02-002S:** the file says 30 invoices and 59.36%; you have 29 and 57.27%. Your AK (470,000) matches the file, so you may have used an older finance file for the rest.
+- **MLTX-01-100:** your 08-Dec values are the same as on 24-Nov (not updated). The file has 27,302,483.16 executed, 26 invoices and 45.50%.
+
 **Script changes made from this comparison**
 - **Report values are now taken every time.** Before, a value was skipped when last week's report didn't match the old CWAR. That check wrongly blocked correct values, such as DHRT safety 88.89%, MLTX-02-004 manpower 35/4, MLTX-02-005 forecast 12-Apr-2027 and KHJ1 submitted invoices.
 - **Running totals (quality NCRs, manhours, invoice count) never go down.** This stops wrong cells, such as DAM2 quality NCRs dropping from 53 to 4.
@@ -29,32 +50,33 @@
 
 | Col | Field | Differ / checked |
 |---|---|---|
-| AD | Total FIR Approved Value (SAR) | 6 / 20 |
-| AE | Count of Invoices Submitted | 7 / 20 |
-| AF | Last "Invoice Period" Date | 6 / 20 |
-| AG | Count of Invoices Approved | 4 / 20 |
-| AH | Count of Invoices Paid | 5 / 20 |
-| AJ | Date Last Invoice Paid | 1 / 20 |
-| AK | Value of Last Invoice Paid | 7 / 20 |
-| AL | Value of Invoices Submitted | 3 / 20 |
-| AM | Value of Invoices Approved | 1 / 20 |
-| AY | Forecast / IHO Date | 5 / 20 |
-| BC | Data Date | 2 / 20 |
-| BF | Original Baseline Plan (%) | 2 / 20 |
-| BG | Revised/Recovery Plan (%) | 2 / 20 |
-| BH | Actual (%) | 3 / 20 |
-| CD | Plan Manpower at Site | 14 / 20 |
-| CE | Actual Total Manpower at Site | 4 / 20 |
-| CF | Saudi Manpower at Site | 2 / 20 |
-| CG | Total Manhours Worked | 4 / 20 |
-| CH | Safe Manhours | 4 / 20 |
-| CI | Safety Score | 5 / 20 |
-| CJ | Safety NCRs Issued (Nos.) | 1 / 20 |
-| CK | Quality Score | 2 / 20 |
-| CL | Quality NCRs Issued (Nos.) | 5 / 20 |
-| CO | Original Physical  Plan % | 2 / 20 |
-| CP | Revised Physical  Plan % | 2 / 20 |
-| CQ | Physical Actual % | 3 / 20 |
+| AD | Total FIR Approved Value (SAR) | 7 / 26 |
+| AE | Count of Invoices Submitted | 9 / 26 |
+| AF | Last "Invoice Period" Date | 7 / 26 |
+| AG | Count of Invoices Approved | 6 / 26 |
+| AH | Count of Invoices Paid | 7 / 26 |
+| AJ | Date Last Invoice Paid | 2 / 26 |
+| AK | Value of Last Invoice Paid | 10 / 26 |
+| AL | Value of Invoices Submitted | 4 / 26 |
+| AM | Value of Invoices Approved | 2 / 26 |
+| AN | Value of Invoices Paid | 1 / 26 |
+| AY | Forecast / IHO Date | 5 / 26 |
+| BC | Data Date | 4 / 26 |
+| BF | Original Baseline Plan (%) | 4 / 26 |
+| BG | Revised/Recovery Plan (%) | 4 / 26 |
+| BH | Actual (%) | 5 / 26 |
+| CD | Plan Manpower at Site | 14 / 26 |
+| CE | Actual Total Manpower at Site | 4 / 26 |
+| CF | Saudi Manpower at Site | 2 / 26 |
+| CG | Total Manhours Worked | 4 / 26 |
+| CH | Safe Manhours | 4 / 26 |
+| CI | Safety Score | 5 / 26 |
+| CJ | Safety NCRs Issued (Nos.) | 1 / 26 |
+| CK | Quality Score | 2 / 26 |
+| CL | Quality NCRs Issued (Nos.) | 5 / 26 |
+| CO | Original Physical  Plan % | 4 / 26 |
+| CP | Revised Physical  Plan % | 4 / 26 |
+| CQ | Physical Actual % | 5 / 26 |
 
 ## Differences
 
@@ -164,3 +186,32 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 19 | MLTX-02-005 | CD | Plan Manpower at Site | 90 | 109 | MLTX-02-005_WPR32-07-12-26.xlsx → DB!CU4 |
 | 19 | MLTX-02-005 | CI | Safety Score | 88.04% | 87.54% | MLTX-02-005_WPR32-07-12-26.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | 20 | JDH3-02-011 | AJ | Date Last Invoice Paid | 02-Sep-2026 | 05-Jul-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| S | MLTX-01-100 | AD | Total FIR Approved Value (SAR) | 27,302,483.16 | 24,618,882.51 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| S | MLTX-01-100 | AE | Count of Invoices Submitted | 26 | 23 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice |
+| S | MLTX-01-100 | AG | Count of Invoices Approved | 26 | 23 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice |
+| S | MLTX-01-100 | AH | Count of Invoices Paid | 25 | 22 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Last_invoice − 1 |
+| S | MLTX-01-100 | AJ | Date Last Invoice Paid | 08-Dec-2026 | 24-Aug-2026 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
+| S | MLTX-01-100 | AK | Value of Last Invoice Paid | 796,259.17 | 1,118,864.69 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value − Value_of_Invoice_Paid |
+| S | MLTX-01-100 | AL | Value of Invoices Submitted | 27,302,483.16 | 24,618,882.51 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| S | MLTX-01-100 | AM | Value of Invoices Approved | 27,302,483.16 | 24,618,882.51 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value |
+| S | MLTX-01-100 | AN | Value of Invoices Paid | 26,506,223.99 | 23,500,017.79 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Value_of_Invoice_Paid |
+| S | MLTX-01-100 | BC | Data Date | 08-Dec-2026 | 10-Dec-2026 | CWAR report date (set for every updated project) |
+| S | MLTX-01-100 | BF | Original Baseline Plan (%) | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-01-100 | BG | Revised/Recovery Plan (%) | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-01-100 | BH | Actual (%) | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-01-100 | CO | Original Physical  Plan % | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-01-100 | CP | Revised Physical  Plan % | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-01-100 | CQ | Physical Actual % | 45.50% | 39.17% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
+| S | MLTX-07-006 | AK | Value of Last Invoice Paid | 6,074,716.67 | 6,379,716.68 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value − Value_of_Invoice_Paid |
+| S | ORG1-06-006 | AK | Value of Last Invoice Paid | 1,083,603.33 | 1,126,420 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid |
+| S | WAS1-02-002S | AE | Count of Invoices Submitted | 30 | 29 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice |
+| S | WAS1-02-002S | AF | Last "Invoice Period" Date | 30-Apr-2026 | 30-Nov-2026 | kept from CWAR-24Nov2026 (base): supervision contract, this column is not in the financial file |
+| S | WAS1-02-002S | AG | Count of Invoices Approved | 30 | 29 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice |
+| S | WAS1-02-002S | AH | Count of Invoices Paid | 29 | 28 | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice − 1 |
+| S | WAS1-02-002S | BC | Data Date | 08-Dec-2026 | 01-Dec-2026 | CWAR report date (set for every updated project) |
+| S | WAS1-02-002S | BF | Original Baseline Plan (%) | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| S | WAS1-02-002S | BG | Revised/Recovery Plan (%) | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| S | WAS1-02-002S | BH | Actual (%) | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| S | WAS1-02-002S | CO | Original Physical  Plan % | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| S | WAS1-02-002S | CP | Revised Physical  Plan % | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
+| S | WAS1-02-002S | CQ | Physical Actual % | 59.36% | 57.27% | PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
