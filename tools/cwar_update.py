@@ -27,7 +27,7 @@ NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','
          'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
          'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
          'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date'}
-# AK = gross value of invoice number AH in the WPR Invoice Log (set in the invoice-matching step)
+# AK (value of last invoice paid) is left to the user: it does not come reliably from the WPR Invoice Log
 LABELLED = [('AD','FIRV')]
 PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
 num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
@@ -51,17 +51,34 @@ def read_wpr(f):
             if num(g('CV')): d['CSCV'] = (g('CS') or 0) + g('CV') if (g('CS') is None or num(g('CS'))) else None
     nm = [n for n in wb.sheetnames if n.strip().lower() == 'weekly progress report']
     if nm:
-        rows = [list(x) for x in wb[nm[0]].iter_rows(min_row=1, max_row=6, max_col=40, values_only=True)]
-        w = {'AD':rows[2][21], 'AE':rows[3][21], 'AF':rows[2][23], 'AG':rows[3][23]}
-        if all(num(v) for v in w.values()):
-            for k,v in w.items(): d.setdefault(k, v)
-        for j,v in enumerate(rows[4]):
-            if isinstance(v,str) and v.strip().lower().startswith('forecast completion'):
-                fc = [x for x in rows[4][j+1:j+8] if x not in (None,'')]
-                if fc and isinstance(fc[0], datetime.datetime): d.setdefault('T', fc[0])
+        rows = [list(x) for x in wb[nm[0]].iter_rows(min_row=1, max_row=9, max_col=40, values_only=True)]
+        rows += [[] for _ in range(9 - len(rows))]
+        cell = lambda r, c: rows[r][c] if c < len(rows[r]) else None
+        w = {'AD':cell(2,21), 'AE':cell(3,21), 'AF':cell(2,23), 'AG':cell(3,23)}
+        if not all(num(v) for v in w.values()):
+            # same template shifted (e.g. KHJ1-02-007): find the values by their labels
+            lab = {'plan value':'AD', 'earned value':'AE', 'phys. plan value':'AF', 'phys. earn value':'AG',
+                   'submitted invoices (gross value)':'AA', 'quality score':'AH', 'safety score':'AI'}
+            w = {}
+            for r in rows:
+                for j, v in enumerate(r):
+                    k = lab.get(' '.join(str(v).split()).lower()) if isinstance(v, str) else None
+                    if k and k not in w:
+                        n = [x for x in r[j+1:j+4] if x not in (None, '')]
+                        if n and num(n[0]): w[k] = n[0]
+            if not all(num(w.get(k)) for k in ('AD','AE','AF','AG')): w = {}
+        for k,v in w.items(): d.setdefault(k, v)
+        for r in rows:
+            for j,v in enumerate(r):
+                if isinstance(v,str) and v.strip().lower().startswith('forecast completion') and 'T' not in d:
+                    fc = [x for x in r[j+1:j+8] if x not in (None,'')]
+                    if fc and isinstance(fc[0], datetime.datetime): d['T'] = fc[0]
+                if isinstance(v,str) and v.strip().lower() == 'data date' and 'A' not in d:
+                    dd = [x for x in r[j+1:j+4] if isinstance(x, datetime.datetime)]
+                    if dd: d['A'] = dd[0]
         dd = [x for x in rows[0][31:40] if isinstance(x, datetime.datetime)]
         if dd: d.setdefault('A', dd[0])
-        for r in rows[3:6]:  # AD: 'FIR Value (Todate)' label in the header block
+        for r in rows[3:8]:  # AD: 'FIR Value (Todate)' label in the header block
             for j, v in enumerate(r):
                 if isinstance(v, str) and v.strip().lower().startswith('fir value'):
                     n = [x for x in r[j+1:j+4] if num(x)]
@@ -97,10 +114,13 @@ def find_wpr(root, p, week):
 
 def pptx_physical(root, p, week):
     """DAM3-05-011 style: progress % only in the PowerPoint (MD copy)."""
-    for f in glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/MD Files/*pptx*.md'):
+    for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/MD Files/*.md'), key=lambda x: 'pptx' not in x and 'tracking' not in x.lower()):
         t = open(f, encoding='utf8').read()
         m = re.search(r'نسبة الإنجاز المخطط له \| ([\d.]+)% \| نسبة الإنجاز الفعلي \| ([\d.]+)%', t)
         if m: return f, {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100}
+        # MKH2-02-004 tracking sheet: overall progress (actual first, then plan)
+        m = re.search(r'([\d.]+) ?% \| نسبة إنجاز المشروع الفعلية \| ([\d.]+) ?% \| نسبة تقدم المشروع المخططة', t)
+        if m: return f, {'AD': round(float(m.group(2))/100, 4), 'AE': round(float(m.group(1))/100, 4)}
     return None, None
 
 def find_pfp(root, extra_dirs=(), week=None):
@@ -174,7 +194,7 @@ def main(base, root, calw, curw, rdate, out):
         fields = CORE + OPT
         if not cur:
             f, cur = pptx_physical(root, p, curw); cf, cal = pptx_physical(root, p, calw)
-            fields = [('CP','AF'),('CQ','AG')]
+            fields = [('CP','AF'),('CQ','AG')] if cur and 'AF' in cur else [('BG','AD'),('BH','AE')]
         if not cur: skipped.append((p,pid,f'no readable WPR in {curw}')); continue
         wprs[pid] = (cur, os.path.basename(f))
         if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping, so only the main progress fields were updated (rounded to 4 decimals)')
@@ -243,7 +263,8 @@ def main(base, root, calw, curw, rdate, out):
             k = [n+1 for n, c in enumerate(cum) if abs(c - v) <= max(5, v * 0.0005)]
             return k[0] if k else None
         ag, ah = count(val('AM')), count(val('AN'))
-        for c, nv in (('AG', ag), ('AH', ah), ('AK', inv[ah-1] if ah else None)):
+        # AK is not set: in the 24-Nov trial the manual value was often not any invoice in the WPR Invoice Log
+        for c, nv in (('AG', ag), ('AH', ah)):
             if c == 'AK' and ah is None and nv is not None: continue
             old = r[CI(c)-1]
             if nv is None:
@@ -329,7 +350,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
-         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH/AK by matching AM/AN to the WPR Invoice Log running total; AD from the WPR "FIR Value (Todate)".\n',
+         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH by matching AM/AN to the WPR Invoice Log running total; AK is not changed (enter it by hand); AD from the WPR "FIR Value (Todate)".\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:

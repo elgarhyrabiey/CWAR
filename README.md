@@ -10,6 +10,10 @@
 
 Updated every Thursday from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-).
 
+## Automated vs manual CWAR (trial)
+
+- [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 460 of 540 cells match (85.2%).
+
 ## Report 08-Dec-2026
 
 Updated from **CWAR-24Nov2026-R00.xlsx** using the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-) (folder `4-Weekly update/W11 - 10-Dec-2026`, or W10 where W11 is missing).
