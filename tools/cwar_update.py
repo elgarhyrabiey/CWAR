@@ -27,7 +27,7 @@ NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','
          'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
          'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
          'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date'}
-# AK (last invoice paid, from Invoice Log 'Date Paid') is off until the owner confirms the rule
+# AK = gross value of invoice number AH in the WPR Invoice Log (set in the invoice-matching step)
 LABELLED = [('AD','FIRV')]
 PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
 num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
@@ -329,7 +329,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
-         '- FIR, invoice approvals and payments (AC/AD/AG/AH/AM/AN) are not in WPRs and are not changed.\n',
+         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); AG/AH/AK by matching AM/AN to the WPR Invoice Log running total; AD from the WPR "FIR Value (Todate)".\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:
