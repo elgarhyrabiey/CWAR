@@ -103,14 +103,23 @@ def pptx_physical(root, p, week):
         if m: return f, {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100}
     return None, None
 
-def find_pfp(root, extra_dirs=()):
-    """Newest PORTFOLIO_FINANCIAL_PERFORMANCE_DD-MM-YYYY.xlsx in PROJECTS- (any folder) or extra dirs."""
-    fs = glob.glob(f'{root}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
-    for d in extra_dirs: fs += glob.glob(f'{d}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
+def find_pfp(root, extra_dirs=(), week=None):
+    """The week's file in 'main files/2-Portfolio financial performance/<week> - ...', else the newest
+    PORTFOLIO_FINANCIAL_PERFORMANCE_DD-MM-YYYY.xlsx anywhere in PROJECTS- or extra dirs."""
     def fdate(f):
         m = re.search(r'(\d{1,2})-(\d{1,2})-(\d{4})', os.path.basename(f))
-        return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else datetime.datetime(1900,1,1)
-    fs = sorted(fs, key=fdate)
+        return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+    if week:
+        wk = [f for f in glob.glob(f'{root}/main files/2-Portfolio*/{week} *-*/*.xls*') if not os.path.basename(f).startswith('~$')]
+        if wk:
+            f = sorted(wk, key=lambda x: fdate(x) or datetime.datetime(1900,1,1))[-1]
+            if fdate(f) is None:  # no date in the name: use the folder's Thursday
+                m = re.search(r'(\d{1,2}-\w{3}-\d{4})', os.path.basename(os.path.dirname(f)))
+                return f, datetime.datetime.strptime(m.group(1), '%d-%b-%Y') if m else None
+            return f, fdate(f)
+    fs = glob.glob(f'{root}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
+    for d in extra_dirs: fs += glob.glob(f'{d}/**/PORTFOLIO*FINANCIAL*PERFORMANCE*.xls*', recursive=True)
+    fs = sorted(fs, key=lambda x: fdate(x) or datetime.datetime(1900,1,1))
     return (fs[-1], fdate(fs[-1])) if fs else (None, None)
 
 def read_pfp(f):
@@ -202,7 +211,7 @@ def main(base, root, calw, curw, rdate, out):
             if isinstance(dd, datetime.datetime) and (rd-dd).days > 10: notes.append(f'{pid}: WPR data date {dd:%d-%b-%Y} is old')
         else: skipped.append((p,pid,'no change in WPR'))
     # finance from PORTFOLIO FINANCIAL PERFORMANCE (official MODON figures, taken as reported)
-    pf, pdt = find_pfp(root, [os.path.dirname(os.path.abspath(base))])
+    pf, pdt = find_pfp(root, [os.path.dirname(os.path.abspath(base))], curw)
     if pf:
         P = read_pfp(pf); src = os.path.basename(pf)
         for p, pid in IDS.items():
