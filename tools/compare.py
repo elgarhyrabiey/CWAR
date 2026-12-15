@@ -1,7 +1,8 @@
 """Compare the automated CWAR with the manual CWAR for the same week.
-usage: python3 compare.py AUTO.xlsx MANUAL.xlsx OUT.md
-Checks the weekly-update columns for the 20 PROJECTS- projects and lists every difference."""
-import sys, datetime, warnings, os
+usage: python3 compare.py AUTO.xlsx MANUAL.xlsx OUT.md [SOURCES.json]
+Checks the weekly-update columns for the 20 PROJECTS- projects and lists every difference, with
+where the automated value comes from (AUTO.sources.json written by cwar_update.py). Also writes OUT.xlsx."""
+import sys, datetime, warnings, os, json
 import openpyxl
 from openpyxl.utils import column_index_from_string as CI
 warnings.filterwarnings('ignore')
@@ -44,8 +45,19 @@ def fmt(c, v):
     if num(v): return f'{v:,.2f}' if abs(v) >= 1000 and not float(v).is_integer() else f'{v:,.0f}'
     return str(v)
 
-def main(auto, manual, out):
+NOTREAD = {'CJ': 'not in the contractor WPR: the script never changes it (manual column)'}
+
+def source(S, pid, c):
+    base = S.get('_base', 'the base CWAR')
+    d = S.get(pid, {})
+    t = d.get(c) or d.get('*')
+    if not t: t = 'kept from base CWAR: ' + NOTREAD.get(c, 'this column was not read from the WPR for this project')
+    return t.replace('kept from base CWAR', f'kept from {base}')
+
+def main(auto, manual, out, sources=None):
     A, hdr, ad = load(auto); M, _, md = load(manual)
+    sources = sources or auto[:-5] + '.sources.json'
+    S = json.load(open(sources, encoding='utf8')) if os.path.exists(sources) else {}
     name = lambda c: str(hdr[CI(c)-1] or c).replace('\n', ' ').strip()
     diffs = []; total = 0; per_col = {c: [0, 0] for c in COLS}
     for p, pid in IDS.items():
@@ -62,10 +74,21 @@ def main(auto, manual, out):
          '## By column\n', '| Col | Field | Differ / checked |', '|---|---|---|']
     L += [f'| {c} | {name(c)} | {d} / {n} |' for c, (d, n) in per_col.items() if d]
     if not any(d for d, n in per_col.values()): L.append('| — | all columns match | — |')
-    L += ['\n## Differences\n', '| # | Project | Col | Field | Automated | Manual |', '|---|---|---|---|---|---|']
-    L += [f'| {p} | {pid} | {c} | {name(c)} | {fmt(c,a)} | {fmt(c,m)} |' for p, pid, c, a, m in diffs]
+    L += ['\n## Differences\n', 'Every difference with **where the automated value comes from** (file → sheet!cell), or why the script kept the value of the base CWAR.\n',
+          '| # | Project | Col | Field | Automated | Manual | Where the automated value comes from |', '|---|---|---|---|---|---|---|']
+    L += [f'| {p} | {pid} | {c} | {name(c)} | {fmt(c,a)} | {fmt(c,m)} | {source(S, pid, c).replace("|", "/")} |' for p, pid, c, a, m in diffs]
     open(out, 'w', encoding='utf8').write('\n'.join(L) + '\n')
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Differences'
+    ws.append(['#', 'Project', 'Col', 'Field', 'Automated', 'Manual', 'Where the automated value comes from', 'Your comment'])
+    for p, pid, c, a, m in diffs: ws.append([p, pid, c, name(c), fmt(c, a), fmt(c, m), source(S, pid, c), ''])
+    from openpyxl.styles import Font, Alignment, PatternFill
+    for cell in ws[1]: cell.font = Font(bold=True, color='FFFFFF'); cell.fill = PatternFill('solid', fgColor='1F4E78')
+    for col, w in zip('ABCDEFGH', (5, 14, 6, 30, 18, 18, 90, 40)): ws.column_dimensions[col].width = w
+    for row in ws.iter_rows(min_row=2):
+        for cell in row: cell.alignment = Alignment(wrap_text=True, vertical='top')
+    ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
+    wb.save(out[:-3] + '.xlsx')
     print(f'{ok}/{total} match, {len(diffs)} differ')
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
