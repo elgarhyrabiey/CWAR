@@ -270,6 +270,10 @@ def main(base, root, calw, curw, rdate, out):
                     notes.append(f'{pid} {c}: CWAR value did not match the {calw} WPR; updated anyway (main progress field)')
             if num(nv) and rnd is not None: nv = round(nv, rnd) if rnd > 0 else int(round(nv))
             old = cw(c)
+            if c == 'CD' and num(nv): nv = int(round(nv))  # planned manpower may be an average: round it
+            if c in ('CE','CF','CL','AE') and num(nv) and abs(nv - round(nv)) > 0.01:  # head counts are whole numbers
+                W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {nv:,.2f} is not a whole number, so it is not a head count')
+                notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {nv:,.2f} is not a whole number; not changed'); continue
             if c in ('CL','AE','CG','CH') and num(old) and num(nv) and nv < old:  # running totals never go down
                 W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {fmt(c, nv)} is lower than the base CWAR {fmt(c, old)}, and this is a running total')
                 notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {fmt(c, nv)} is lower than CWAR {fmt(c, old)}; not changed'); continue
