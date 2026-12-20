@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R03.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R03.xlsx) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R04.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R04.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
 | Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
 
@@ -13,7 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 622 match (88.6%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 621 match (88.5%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
@@ -23,7 +23,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
-- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total and safe manhours (CG, CH) = HSE-Stat "Total Hours Worked" Cumulative (the contractor safe-hours counter restarts after an accident; the CWAR keeps the cumulative).
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
@@ -72,6 +72,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-005 Actual Manpower: 89 → 62
 - RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
 - JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
+- JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
 - DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed

@@ -1,8 +1,8 @@
 # CWAR comparison — automated vs manual
 
-- Automated: **CWAR-15Dec2026-R03.xlsx** (report date 15-Dec-2026)
+- Automated: **CWAR-15Dec2026-R04.xlsx** (report date 15-Dec-2026)
 - Manual: **CWAR-15Dec2026-manual.xlsx** (report date 15-Dec-2026)
-- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **622 match (88.6%)**, **80 differ**.
+- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **621 match (88.5%)**, **81 differ**.
 - Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.
 
 ## By column
@@ -27,7 +27,7 @@
 | CD | Plan Manpower at Site | 3 / 26 |
 | CE | Actual Total Manpower at Site | 3 / 26 |
 | CG | Total Manhours Worked | 1 / 26 |
-| CH | Safe Manhours | 1 / 26 |
+| CH | Safe Manhours | 2 / 26 |
 | CI | Safety Score | 1 / 26 |
 | CJ | Safety NCRs Issued (Nos.) | 1 / 26 |
 | CK | Quality Score | 1 / 26 |
@@ -49,6 +49,7 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 02 | JDH3-02-009 | BF | Original Baseline Plan (%) | 60.02% | 75.56% | same as BG: WPR.xlsx → DB!AD4 |
 | 02 | JDH3-02-009 | CD | Plan Manpower at Site | 1,972 | 190 | WPR.xlsx → Weekly Progress Report!T90 (under "Total Plan") |
 | 02 | JDH3-02-009 | CE | Actual Total Manpower at Site | 794 | 291 | kept from CWAR-08Dec2026-manual.xlsx: WPR.xlsx DB!CS4 + DB!CV4 = 2,858.16 is not a whole number, so it is not a head count |
+| 02 | JDH3-02-009 | CH | Safe Manhours | 130,820 | 2,191,696 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
 | 02 | JDH3-02-009 | CJ | Safety NCRs Issued (Nos.) | 147 | 159 | kept from CWAR-08Dec2026-manual.xlsx: not in the contractor WPR: the script never changes it (manual column) |
 | 05 | DAM3-02-007 | AE | Count of Invoices Submitted | 22 | 21 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!CD4 |
 | 06 | DAM2-02-009 | AY | Forecast / IHO Date | 27-Mar-2027 | 10-Mar-2027 | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |

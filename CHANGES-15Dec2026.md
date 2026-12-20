@@ -5,7 +5,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
-- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total and safe manhours (CG, CH) = HSE-Stat "Total Hours Worked" Cumulative (the contractor safe-hours counter restarts after an accident; the CWAR keeps the cumulative).
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
@@ -54,6 +54,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-005 Actual Manpower: 89 → 62
 - RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
 - JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
+- JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
 - DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
@@ -95,7 +96,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | JDH3-02-009 | CQ962 | Physical Actual % | 59.34% | 59.67% | WPR.xlsx → DB!AG4 |
 | JDH3-02-009 | AY962 | Forecast / IHO Date | 19-Mar-2028 | 15-Mar-2028 | WPR.xlsx → DB!T4 |
 | JDH3-02-009 | CG962 | Total Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
-| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 130,820 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
 | JDH3-02-009 | CI962 | Safety Score | 83.00% | 79.00% | WPR.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | JDH3-02-009 | CD962 | Plan Manpower | 170 | 1,972 | WPR.xlsx → Weekly Progress Report!T90 (under "Total Plan") |
 | JDH3-02-009 | AL962 | Value of Invoices Submitted | 280,450,762.43 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |

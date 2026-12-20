@@ -163,11 +163,13 @@ def read_wpr(f):
         cu = hdr.index('cumulative') if 'cumulative' in hdr else 6
         lab = ' '.join(str(h[1]).split()).lower() if len(h) > 1 and h[1] else ''
         if lab == 'total hours worked' and cu < len(h) and num(h[cu]) and h[cu] > 0:
-            # CG and CH = cumulative Total Hours Worked: DB!EU4 can be year-to-date only, and the
-            # contractor's safe-hours counter (DB!EV4) restarts after an accident; the CWAR keeps the cumulative
-            for k in ('EU', 'EV'):
-                if d.get(k) != h[cu] and num(d.get(k)): ref[k + '_was'] = f'{ref.get(k)} = {d[k]:,.0f}'
-                d[k] = h[cu]; ref[k] = f'{hs[0]}!{CL(cu+1)}4 (Total Hours Worked, Cumulative)'
+            # CG = cumulative Total Hours Worked (DB!EU4 can be year-to-date only)
+            dbu = d.get('EU'); d['EU'] = h[cu]; ref['EU'] = f'{hs[0]}!{CL(cu+1)}4 (Total Hours Worked, Cumulative)'
+            # CH = safe manhours DB!EV4 when it is below the DB's own total DB!EU4: the safe-hours counter
+            # restarted after an accident (taken as is, even if lower). Otherwise CH = the cumulative total.
+            if num(d.get('EV')) and num(dbu) and 0 < d['EV'] < dbu:
+                d['RESET'] = True; ref['EV'] = ref.get('EV', 'DB!EV4') + f' (safe manhours since the last accident; DB!EU4 total = {dbu:,.0f})'
+            else: d['EV'] = h[cu]; ref['EV'] = ref['EU']
         else:
             if len(h) > 5 and num(h[5]) and d.get('EU') is None: d['EU'] = h[5]; ref['EU'] = f'{hs[0]}!F4'
             if len(h) > 6 and num(h[6]) and d.get('EV') is None: d['EV'] = h[6]; ref['EV'] = f'{hs[0]}!G4'
@@ -360,7 +362,9 @@ def main(base, root, calw, curw, rdate, out):
             if c in ('CE','CF','CL','AE') and num(nv) and abs(nv - round(nv)) > 0.01:  # head counts are whole numbers
                 W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {nv:,.2f} is not a whole number, so it is not a head count')
                 notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {nv:,.2f} is not a whole number; not changed'); continue
-            if c in ('CL','AE','CG','CH') and num(old) and num(nv) and nv < old:  # running totals never go down
+            if c == 'CH' and cur.get('RESET') and num(nv):  # safe-hours counter restarted after an accident
+                notes.append(f'{pid} Safe Manhours: {fmt(c, old)} → {fmt(c, nv)}, below the total manhours: the safe-hours counter restarted after an accident')
+            elif c in ('CL','AE','CG','CH') and num(old) and num(nv) and nv < old:  # running totals never go down
                 W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {fmt(c, nv)} is lower than the base CWAR {fmt(c, old)}, and this is a running total')
                 notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {fmt(c, nv)} is lower than CWAR {fmt(c, old)}; not changed'); continue
             W(pid, c, f'{fn} → {at(k)}')
@@ -570,7 +574,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
          '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".',
-         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total and safe manhours (CG, CH) = HSE-Stat "Total Hours Worked" Cumulative (the contractor safe-hours counter restarts after an accident; the CWAR keeps the cumulative).',
+         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).',
          f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
