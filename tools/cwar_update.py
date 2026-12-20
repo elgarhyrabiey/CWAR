@@ -28,10 +28,12 @@ NAMES = {'BF':'Original Baseline Plan %','BG':'Revised Plan %','BH':'Actual %','
          'CP':'Revised Physical Plan %','CQ':'Physical Actual %','AY':'Forecast / IHO Date','CG':'Total Manhours',
          'CH':'Safe Manhours','CI':'Safety Score','CK':'Quality Score','CL':'Quality NCRs','CE':'Actual Manpower',
          'CF':'Saudi Manpower','CD':'Plan Manpower','AL':'Value of Invoices Submitted',
-         'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date'}
+         'AE':'Count of Invoices Submitted','AD':'Total FIR Approved Value','AG':'Count of Invoices Approved','AH':'Count of Invoices Paid','AJ':'Date Last Invoice Paid','AM':'Value of Invoices Approved','AN':'Value of Invoices Paid','AK':'Value of Last Invoice Paid','AF':'Last Invoice Period','BC':'Data Date','CJ':'Safety NCRs'}
 # AK = Gross Value of invoice number AH in the WPR Invoice Log
 LABELLED = [('AD','FIRV')]
 PCT = {'BF','BG','BH','CO','CP','CQ','CI','CK'}
+# cumulative columns: a value lower than last week is taken from the source but flagged as not normal
+CUMUL = {'AD','AE','AG','AH','AL','AM','AN','BF','BG','BH','CO','CP','CQ','CG','CH','CJ','CL'}
 TRUST_WPR = os.environ.get('CWAR_CALIBRATE') != '1'  # take every mapped WPR value (no last-week check)
 num = lambda v: isinstance(v,(int,float)) and not isinstance(v,bool)
 
@@ -373,9 +375,6 @@ def main(base, root, calw, curw, rdate, out):
                 notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {nv:,.2f} is not a whole number; not changed'); continue
             if c == 'CH' and cur.get('RESET') and num(nv):  # safe-hours counter restarted after an accident
                 notes.append(f'{pid} Safe Manhours: {fmt(c, old)} → {fmt(c, nv)}, below the total manhours: the safe-hours counter restarted after an accident')
-            elif c in ('CL','AE','CG','CH') and num(old) and num(nv) and nv < old:  # running totals never go down
-                W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {fmt(c, nv)} is lower than the base CWAR {fmt(c, old)}, and this is a running total')
-                notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {fmt(c, nv)} is lower than CWAR {fmt(c, old)}; not changed'); continue
             W(pid, c, f'{fn} → {at(k)}')
             if old == nv or (num(old) and num(nv) and abs(old-nv) < 1e-6): continue
             if isinstance(old, datetime.datetime) and isinstance(nv, datetime.datetime) and old.date()==nv.date(): continue
@@ -393,9 +392,6 @@ def main(base, root, calw, curw, rdate, out):
             if not num(nv) or nv <= 0: W(pid, c, f'kept from base CWAR: no FIR value found in {fn} (FIR Summary / FIR Value (Todate) / Submitted Invoices)')
             else: W(pid, c, f'{fn} → {R.get(k, "?")}')
             if num(nv) and nv > 0 and not (num(old) and abs(old-nv) < 1):
-                if c == 'AD' and num(old) and nv < old and not TRUST_WPR:
-                    notes.append(f'{pid} AD: WPR FIR value {nv:,.2f} is lower than CWAR {old:,.2f}; not changed')
-                    W(pid, c, f'kept from base CWAR: {fn} {R.get(k, "?")} = {nv:,.2f} is lower than the base CWAR {old:,.2f} (AD is never lowered)'); continue
                 plan.append(dict(p=p, id=pid, row=i+1, col=c, old=old, new=nv, src=f'{fn} → {R.get(k, "?")}'))
         if any(x['id']==pid for x in plan):
             dd = cur.get('A')
@@ -422,9 +418,6 @@ def main(base, root, calw, curw, rdate, out):
                 else:
                     if not num(nv) or nv <= 0: W(pid, c, f'kept from base CWAR: {src} Master Data {k} is empty/0 for {pid}'); continue
                     if num(old) and abs(old-nv) < 1: continue
-                    if num(old) and nv < old:
-                        notes.append(f'{pid} {c}: financial file value {nv:,.2f} is lower than CWAR {old:,.2f}; not changed')
-                        W(pid, c, f'kept from base CWAR: {src} Master Data {k} = {nv:,.2f} is lower than the base CWAR {old:,.2f} (never lowered)'); continue
                     if c == 'AG': nv = int(nv)
                 plan.append(dict(p=p, id=pid, row=i+1, col=c, old=r[CI(c)-1], new=nv, src=why[(pid, c)]))
         notes.append(f'Finance (AJ, AM, AN) from {src}.')
@@ -501,6 +494,11 @@ def main(base, root, calw, curw, rdate, out):
         else: W(pid, 'AK', f'kept from base CWAR: invoice #{fah} (AH) is not in the {wsrc} Invoice Log')
     else:
         if not pf: notes.append('No PORTFOLIO_FINANCIAL_PERFORMANCE file found: AG, AJ, AM, AN not changed.')
+    for x in plan:  # a cumulative value lower than last week: taken, but flagged as not normal
+        o, n = x['old'], x['new']
+        if x['col'] in CUMUL and num(o) and num(n) and n < o - (1e-6 if x['col'] in PCT else 0.5):
+            x['low'] = True; flag = f' ⚠ LOWER than last week ({fmt(x["col"], o)} → {fmt(x["col"], n)}): not normal, please check'
+            x['src'] += flag; why[(x['id'], x['col'])] = why.get((x['id'], x['col']), '') + flag
     write(base, out, plan, b, rd)
     report(out, plan, notes, skipped, base, calw, curw, rd)
     srcs = {}
@@ -584,7 +582,8 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
          '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".',
          '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).',
-         f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.\n',
+         f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.',
+         '- A cumulative value lower than last week is taken from the source file and listed under "Lower than last week (not normal)".\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:
@@ -595,10 +594,14 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
         ac = f"{fmt('BH',g['BH']['old'])} → {fmt('BH',g['BH']['new'])}" if 'BH' in g else 'unchanged'
         L.append(f"| {xs[0]['p']} | {pid} | {xs[0]['src'].split(' (')[0]} | {pl} | {ac} |")
     L += ['\n## Not updated\n', '| # | ID | Reason |', '|---|---|---|'] + [f'| {p} | {i} | {r} |' for p,i,r in skipped]
+    low = [x for x in plan if x.get('low')]
+    L += ['\n## Lower than last week (not normal)\n']
+    L += ['Cumulative values that went down. The new value from the source file is in the CWAR; please check it with the contractor.\n',
+          '| ID | Cell | Field | Last week | This week | Source |', '|---|---|---|---|---|---|']
+    L += [f"| {x['id']} | {x['col']}{x['row']} | {NAMES[x['col']]} | {fmt(x['col'],x['old'])} | {fmt(x['col'],x['new'])} | {x['src'].split(' ⚠')[0]} |" for x in low] or ['| — | | none | | | |']
     L += ['\n## Points to check\n']
     for x in plan:
         o, n = x['old'], x['new']
-        if x['col'] in ('BH','CQ') and num(o) and num(n) and n < o: L.append(f"- {x['id']} {NAMES[x['col']]} went down: {fmt(x['col'],o)} → {fmt(x['col'],n)}")
         if x['col']=='AY' and isinstance(o,datetime.datetime) and abs((n-o).days) > 30: L.append(f"- {x['id']} forecast moved {(n-o).days} days: {fmt('AY',o)} → {fmt('AY',n)}")
         if x['col'] in ('CE','CF') and num(o) and o and abs(n-o)/o > 0.3: L.append(f"- {x['id']} {NAMES[x['col']]}: {o} → {n}")
     L += [f'- {n}' for n in notes]

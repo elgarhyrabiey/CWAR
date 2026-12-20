@@ -7,6 +7,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 - Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
+- A cumulative value lower than last week is taken from the source file and listed under "Lower than last week (not normal)".
 
 ## Summary
 
@@ -42,12 +43,30 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 04 | JDH3-02-008 | Substantial Complete: no weekly update |
 | 20 | JDH3-02-011 | Substantial Complete: no weekly update |
 
+## Lower than last week (not normal)
+
+Cumulative values that went down. The new value from the source file is in the CWAR; please check it with the contractor.
+
+| ID | Cell | Field | Last week | This week | Source |
+|---|---|---|---|---|---|
+| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 130,820 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
+| JDH3-02-009 | AD962 | Total FIR Approved Value | 304,899,123.89 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| DAM3-02-007 | CG835 | Total Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-02-007 | CH835 | Safe Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-02-007 | CL835 | Quality NCRs | 47 | 38 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| TAB1-02-003 | CL969 | Quality NCRs | 13 | 12 | WPR 14-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| DAM3-02-008 | BH839 | Actual % | 78.75% | 76.63% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V4 |
+| DAM3-02-008 | CP839 | Revised Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 |
+| DAM3-02-008 | CQ839 | Physical Actual % | 77.95% | 77.18% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X4 |
+| DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) |
+| DAMT-02-001 | CL869 | Quality NCRs | 45 | 28 | DAMT-01-002_WPR44_15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| MLTX-02-004 | AD1103 | Total FIR Approved Value | 8,931,779.01 | 6,741,120.00 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| JDH3-02-009 | AN962 | Value of Invoices Paid | 268,959,842.42 | 268,959,840.19 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-009, column Value_of_Invoice_Paid |
+
 ## Points to check
 
 - SUD1-02-011 forecast moved -94 days: 14-Dec-2027 → 11-Sep-2027
 - JDH1-02-003 forecast moved 163 days: 18-Nov-2027 → 29-Apr-2028
-- DAM3-02-008 Actual % went down: 78.75% → 76.63%
-- DAM3-02-008 Physical Actual % went down: 77.95% → 77.18%
 - MKH2-02-003 forecast moved -44 days: 16-Jun-2027 → 03-May-2027
 - MLTX-02-004 Actual Manpower: 35 → 50
 - MLTX-02-004 Saudi Manpower: 4 → 8
@@ -56,14 +75,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
-- DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Safe Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
-- TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
 - DAM3-05-011: no W11 WPR to verify the mapping; values taken from the W12 file as reported (DAM3-05-11_WPR43_2026-12-15.xlsx)
-- DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
-- JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
 - DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
@@ -95,13 +108,13 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | JDH3-02-009 | CQ962 | Physical Actual % | 59.34% | 59.67% | WPR.xlsx → DB!AG4 |
 | JDH3-02-009 | AY962 | Forecast / IHO Date | 19-Mar-2028 | 15-Mar-2028 | WPR.xlsx → DB!T4 |
 | JDH3-02-009 | CG962 | Total Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
-| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 130,820 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
+| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 130,820 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) ⚠ LOWER than last week (2,174,956 → 130,820): not normal, please check |
 | JDH3-02-009 | CI962 | Safety Score | 83.00% | 79.00% | WPR.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | JDH3-02-009 | CD962 | Plan Manpower | 170 | 1,972 | WPR.xlsx → Weekly Progress Report!T90 (under "Total Plan") |
 | JDH3-02-009 | AL962 | Value of Invoices Submitted | 280,450,762.43 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
 | JDH3-02-009 | BF962 | Original Baseline Plan % | 59.69% | 60.02% | WPR.xlsx → DB!AD4 (same as BG) |
 | JDH3-02-009 | CO962 | Original Physical Plan % | 56.40% | 56.74% | WPR.xlsx → DB!AF4 (same as CP) |
-| JDH3-02-009 | AD962 | Total FIR Approved Value | 304,899,123.89 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| JDH3-02-009 | AD962 | Total FIR Approved Value | 304,899,123.89 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) ⚠ LOWER than last week (304,899,123.89 → 289,631,541.35): not normal, please check |
 | JDH3-02-009 | BC962 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | KHJ1-02-007 | BG621 | Revised Plan % | 40.80% | 41.46% | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AD4 |
 | KHJ1-02-007 | BH621 | Actual % | 40.66% | 41.31% | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AE4 |
@@ -121,6 +134,9 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAM3-02-007 | BH835 | Actual % | 78.83% | 79.42% | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AE4 |
 | DAM3-02-007 | CP835 | Revised Physical Plan % | 91.69% | 92.19% | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AF4 |
 | DAM3-02-007 | CQ835 | Physical Actual % | 83.36% | 84.17% | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AG4 |
+| DAM3-02-007 | CG835 | Total Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) ⚠ LOWER than last week (472,588 → 323,260): not normal, please check |
+| DAM3-02-007 | CH835 | Safe Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) ⚠ LOWER than last week (472,588 → 323,260): not normal, please check |
+| DAM3-02-007 | CL835 | Quality NCRs | 47 | 38 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) ⚠ LOWER than last week (47 → 38): not normal, please check |
 | DAM3-02-007 | CF835 | Saudi Manpower | 107 | 118 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!CX4 |
 | DAM3-02-007 | AE835 | Count of Invoices Submitted | 21 | 22 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!CD4 |
 | DAM3-02-007 | AF835 | Last Invoice Period | 30-Sep-2026 | 15-Oct-2026 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!CN4 |
@@ -175,19 +191,20 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | TAB1-02-003 | CG969 | Total Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | TAB1-02-003 | CH969 | Safe Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | TAB1-02-003 | CI969 | Safety Score | 94.57% | 90.22% | WPR 14-12-2026.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
+| TAB1-02-003 | CL969 | Quality NCRs | 13 | 12 | WPR 14-12-2026.xlsx → Quality-Stat!C5 (NCR issued) ⚠ LOWER than last week (13 → 12): not normal, please check |
 | TAB1-02-003 | CE969 | Actual Manpower | 451 | 413 | WPR 14-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | TAB1-02-003 | CO969 | Original Physical Plan % | 41.74% | 42.86% | WPR 14-12-2026.xlsx → DB!AF4 (same as CP) |
 | TAB1-02-003 | AD969 | Total FIR Approved Value | 64,080,626.41 | 65,468,584.28 | WPR 14-12-2026.xlsx → Weekly Progress Report!S6 (FIR Value (Todate)) |
 | TAB1-02-003 | BC969 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | DAM3-02-008 | BG839 | Revised Plan % | 92.54% | 92.96% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V3 |
-| DAM3-02-008 | BH839 | Actual % | 78.75% | 76.63% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V4 |
-| DAM3-02-008 | CP839 | Revised Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 |
-| DAM3-02-008 | CQ839 | Physical Actual % | 77.95% | 77.18% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X4 |
+| DAM3-02-008 | BH839 | Actual % | 78.75% | 76.63% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V4 ⚠ LOWER than last week (78.75% → 76.63%): not normal, please check |
+| DAM3-02-008 | CP839 | Revised Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 ⚠ LOWER than last week (97.17% → 96.07%): not normal, please check |
+| DAM3-02-008 | CQ839 | Physical Actual % | 77.95% | 77.18% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X4 ⚠ LOWER than last week (77.95% → 77.18%): not normal, please check |
 | DAM3-02-008 | CG839 | Total Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DAM3-02-008 | CH839 | Safe Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DAM3-02-008 | AL839 | Value of Invoices Submitted | 68,456,866.38 | 68,456,866.26 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
 | DAM3-02-008 | BF839 | Original Baseline Plan % | 92.54% | 92.96% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V3 (same as BG) |
-| DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) |
+| DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) ⚠ LOWER than last week (97.17% → 96.07%): not normal, please check |
 | DAM3-02-008 | AD839 | Total FIR Approved Value | 68,456,866.38 | 93,352,558.51 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → FIR Summary!H3 (under "Total FIR Amount") |
 | DAM3-02-008 | BC839 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | DAM3-05-011 | BG870 | Revised Plan % | 86.71% | 88.96% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AD4 |
@@ -220,6 +237,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAMT-02-001 | AY869 | Forecast / IHO Date | 15-Jul-2027 | 22-Jul-2027 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!T4 |
 | DAMT-02-001 | CG869 | Total Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DAMT-02-001 | CH869 | Safe Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAMT-02-001 | CL869 | Quality NCRs | 45 | 28 | DAMT-01-002_WPR44_15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) ⚠ LOWER than last week (45 → 28): not normal, please check |
 | DAMT-02-001 | CE869 | Actual Manpower | 132 | 121 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | DAMT-02-001 | CF869 | Saudi Manpower | 27 | 25 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CX4 |
 | DAMT-02-001 | AE869 | Count of Invoices Submitted | 4 | 14 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CD4 |
@@ -293,7 +311,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-02-004 | CF1103 | Saudi Manpower | 4 | 8 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → DB!CX4 |
 | MLTX-02-004 | BF1103 | Original Baseline Plan % | 75.26% | 82.57% | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → DB!AD4 (same as BG) |
 | MLTX-02-004 | CO1103 | Original Physical Plan % | 77.19% | 82.45% | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → DB!AF4 (same as CP) |
-| MLTX-02-004 | AD1103 | Total FIR Approved Value | 8,931,779.01 | 6,741,120.00 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| MLTX-02-004 | AD1103 | Total FIR Approved Value | 8,931,779.01 | 6,741,120.00 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) ⚠ LOWER than last week (8,931,779.01 → 6,741,120.00): not normal, please check |
 | MLTX-02-004 | BC1103 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | MLTX-02-005 | BG872 | Revised Plan % | 71.53% | 84.98% | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AD4 |
 | MLTX-02-005 | BH872 | Actual % | 49.41% | 50.43% | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AE4 |
@@ -312,6 +330,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-02-005 | CO872 | Original Physical Plan % | 78.07% | 86.06% | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AF4 (same as CP) |
 | MLTX-02-005 | AD872 | Total FIR Approved Value | 8,276,456.35 | 8,475,541.67 | MLTX-02-005_WPR33-15-12-26.xlsx → FIR Summary!I3 (under "Total FIR Amount") |
 | MLTX-02-005 | BC872 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
+| JDH3-02-009 | AN962 | Value of Invoices Paid | 268,959,842.42 | 268,959,840.19 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-009, column Value_of_Invoice_Paid ⚠ LOWER than last week (268,959,842.42 → 268,959,840.19): not normal, please check |
 | SUD1-02-011 | AM598 | Value of Invoices Approved | 34,697,865.12 | 41,934,424.68 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = SUD1-02-011, column Executed_Work_Value |
 | SUD1-02-011 | AN598 | Value of Invoices Paid | 24,575,402.47 | 34,697,865.08 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = SUD1-02-011, column Value_of_Invoice_Paid |
 | SUD1-02-011 | AJ598 | Date Last Invoice Paid | 26-Oct-2026 | 08-Dec-2026 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = SUD1-02-011, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |

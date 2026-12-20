@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R06.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R06.xlsx) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R07.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R07.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
 | Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
 
@@ -13,7 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 629 match (89.6%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 626 match (89.2%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
@@ -25,6 +25,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
 - Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
+- A cumulative value lower than last week is taken from the source file and listed under "Lower than last week (not normal)".
 
 ## Summary
 
@@ -60,12 +61,30 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 04 | JDH3-02-008 | Substantial Complete: no weekly update |
 | 20 | JDH3-02-011 | Substantial Complete: no weekly update |
 
+## Lower than last week (not normal)
+
+Cumulative values that went down. The new value from the source file is in the CWAR; please check it with the contractor.
+
+| ID | Cell | Field | Last week | This week | Source |
+|---|---|---|---|---|---|
+| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 130,820 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
+| JDH3-02-009 | AD962 | Total FIR Approved Value | 304,899,123.89 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| DAM3-02-007 | CG835 | Total Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-02-007 | CH835 | Safe Manhours | 472,588 | 323,260 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-02-007 | CL835 | Quality NCRs | 47 | 38 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| TAB1-02-003 | CL969 | Quality NCRs | 13 | 12 | WPR 14-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| DAM3-02-008 | BH839 | Actual % | 78.75% | 76.63% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V4 |
+| DAM3-02-008 | CP839 | Revised Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 |
+| DAM3-02-008 | CQ839 | Physical Actual % | 77.95% | 77.18% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X4 |
+| DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) |
+| DAMT-02-001 | CL869 | Quality NCRs | 45 | 28 | DAMT-01-002_WPR44_15-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| MLTX-02-004 | AD1103 | Total FIR Approved Value | 8,931,779.01 | 6,741,120.00 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
+| JDH3-02-009 | AN962 | Value of Invoices Paid | 268,959,842.42 | 268,959,840.19 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-009, column Value_of_Invoice_Paid |
+
 ## Points to check
 
 - SUD1-02-011 forecast moved -94 days: 14-Dec-2027 → 11-Sep-2027
 - JDH1-02-003 forecast moved 163 days: 18-Nov-2027 → 29-Apr-2028
-- DAM3-02-008 Actual % went down: 78.75% → 76.63%
-- DAM3-02-008 Physical Actual % went down: 77.95% → 77.18%
 - MKH2-02-003 forecast moved -44 days: 16-Jun-2027 → 03-May-2027
 - MLTX-02-004 Actual Manpower: 35 → 50
 - MLTX-02-004 Saudi Manpower: 4 → 8
@@ -74,14 +93,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
-- DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Safe Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
-- TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
 - DAM3-05-011: no W11 WPR to verify the mapping; values taken from the W12 file as reported (DAM3-05-11_WPR43_2026-12-15.xlsx)
-- DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
-- JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
 - DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
