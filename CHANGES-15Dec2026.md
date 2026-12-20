@@ -5,7 +5,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
-- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned).
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total and safe manhours (CG, CH) = HSE-Stat "Total Hours Worked" Cumulative (the contractor safe-hours counter restarts after an accident; the CWAR keeps the cumulative).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
@@ -54,18 +54,15 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-005 Actual Manpower: 89 → 62
 - RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
 - JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
-- JDH3-02-009 Safe Manhours: WPR DB!EV4 = 130,820 is lower than CWAR 2,174,956; not changed
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
-- DAM3-02-007 Total Manhours: WPR DB!EU4 = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Safe Manhours: WPR DB!EV4 = 323,260 is lower than CWAR 472,588; not changed
+- DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
+- DAM3-02-007 Safe Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
 - DAM3-02-007 Quality NCRs: WPR DB!BD4 = 38 is lower than CWAR 47; not changed
 - DAM2-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (Dammam 2_Report_SAJCO Project 15-12-2026.pptx)
 - TAB1-02-003 Quality NCRs: WPR DB!BD4 = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
 - DAMT-02-001 Quality NCRs: WPR DB!BD4 = 28 is lower than CWAR 45; not changed
-- MLTX-02-004 Total Manhours: WPR DB!EU4 = 132,050 is lower than CWAR 164,710; not changed
-- MLTX-02-004 Safe Manhours: WPR DB!EV4 = 132,050 is lower than CWAR 164,710; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
@@ -81,8 +78,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | RDH4-02-002 | BH547 | Actual % | 28.12% | 28.82% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!AE4 |
 | RDH4-02-002 | CP547 | Revised Physical Plan % | 34.56% | 35.54% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!AF4 |
 | RDH4-02-002 | CQ547 | Physical Actual % | 34.88% | 35.65% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!AG4 |
-| RDH4-02-002 | CG547 | Total Manhours | 622,260 | 640,140 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!EU4 |
-| RDH4-02-002 | CH547 | Safe Manhours | 622,260 | 640,140 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!EV4 |
+| RDH4-02-002 | CG547 | Total Manhours | 622,260 | 640,140 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| RDH4-02-002 | CH547 | Safe Manhours | 622,260 | 640,140 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | RDH4-02-002 | CI547 | Safety Score | 68.00% | 60.00% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | RDH4-02-002 | CE547 | Actual Manpower | 299 | 298 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | RDH4-02-002 | CF547 | Saudi Manpower | 154 | 153 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!CX4 |
@@ -97,7 +94,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | JDH3-02-009 | CP962 | Revised Physical Plan % | 56.40% | 56.74% | WPR.xlsx → DB!AF4 |
 | JDH3-02-009 | CQ962 | Physical Actual % | 59.34% | 59.67% | WPR.xlsx → DB!AG4 |
 | JDH3-02-009 | AY962 | Forecast / IHO Date | 19-Mar-2028 | 15-Mar-2028 | WPR.xlsx → DB!T4 |
-| JDH3-02-009 | CG962 | Total Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → DB!EU4 |
+| JDH3-02-009 | CG962 | Total Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| JDH3-02-009 | CH962 | Safe Manhours | 2,174,956 | 2,191,696 | WPR.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | JDH3-02-009 | CI962 | Safety Score | 83.00% | 79.00% | WPR.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | JDH3-02-009 | CD962 | Plan Manpower | 170 | 1,972 | WPR.xlsx → Weekly Progress Report!T90 (under "Total Plan") |
 | JDH3-02-009 | AL962 | Value of Invoices Submitted | 280,450,762.43 | 289,631,541.35 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
@@ -110,8 +108,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | KHJ1-02-007 | CP621 | Revised Physical Plan % | 53.75% | 54.36% | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AF4 |
 | KHJ1-02-007 | CQ621 | Physical Actual % | 54.01% | 54.68% | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AG4 |
 | KHJ1-02-007 | AY621 | Forecast / IHO Date | 02-Dec-2027 | 30-Nov-2027 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!T4 |
-| KHJ1-02-007 | CG621 | Total Manhours | 1,362,575 | 1,403,015 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!EU4 |
-| KHJ1-02-007 | CH621 | Safe Manhours | 1,362,575 | 1,403,015 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!EV4 |
+| KHJ1-02-007 | CG621 | Total Manhours | 1,362,575 | 1,403,015 | KHJ1-02-007_WPR53_2026-12-14.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| KHJ1-02-007 | CH621 | Safe Manhours | 1,362,575 | 1,403,015 | KHJ1-02-007_WPR53_2026-12-14.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | KHJ1-02-007 | CI621 | Safety Score | 92.00% | 90.00% | KHJ1-02-007_WPR53_2026-12-14.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | KHJ1-02-007 | CK621 | Quality Score | 92.90% | 93.05% | KHJ1-02-007_WPR53_2026-12-14.xlsx → Weekly Progress Report!Z3 (next to "Quality Score") |
 | KHJ1-02-007 | CD621 | Plan Manpower | 321 | 299 | KHJ1-02-007_WPR53_2026-12-14.xlsx → Weekly Progress Report!T83 (under "Total Plan") |
@@ -142,8 +140,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | SUD1-02-011 | CP598 | Revised Physical Plan % | 53.71% | 55.32% | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AF4 |
 | SUD1-02-011 | CQ598 | Physical Actual % | 58.19% | 61.26% | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AG4 |
 | SUD1-02-011 | AY598 | Forecast / IHO Date | 14-Dec-2027 | 11-Sep-2027 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!T4 |
-| SUD1-02-011 | CG598 | Total Manhours | 1,115,426 | 1,136,906 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!EU4 |
-| SUD1-02-011 | CH598 | Safe Manhours | 1,115,426 | 1,136,906 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!EV4 |
+| SUD1-02-011 | CG598 | Total Manhours | 1,115,426 | 1,136,906 | SUD1-02-011 WPR 37-14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| SUD1-02-011 | CH598 | Safe Manhours | 1,115,426 | 1,136,906 | SUD1-02-011 WPR 37-14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | SUD1-02-011 | CK598 | Quality Score | 91.00% | 97.90% | SUD1-02-011 WPR 37-14-12-2026.xlsx → Weekly Progress Report!Z3 (next to "Quality Score") |
 | SUD1-02-011 | CF598 | Saudi Manpower | 332 | 261 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!CX4 |
 | SUD1-02-011 | AL598 | Value of Invoices Submitted | 34,697,865.12 | 41,934,424.62 | SUD1-02-011 WPR 37-14-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
@@ -158,7 +156,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | JDH1-02-003 | CP964 | Revised Physical Plan % | 54.76% | 59.24% | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!X3 |
 | JDH1-02-003 | CQ964 | Physical Actual % | 81.03% | 83.24% | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!X4 |
 | JDH1-02-003 | AY964 | Forecast / IHO Date | 18-Nov-2027 | 29-Apr-2028 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!L5 (Forecast Completion) |
-| JDH1-02-003 | CH964 | Safe Manhours | 568,690 | 585,586 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → HSE-Stat !G4 |
+| JDH1-02-003 | CG964 | Total Manhours | 568,690 | 585,586 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → HSE-Stat !G4 (Total Hours Worked, Cumulative) |
+| JDH1-02-003 | CH964 | Safe Manhours | 568,690 | 585,586 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → HSE-Stat !G4 (Total Hours Worked, Cumulative) |
 | JDH1-02-003 | BF964 | Original Baseline Plan % | 62.88% | 63.87% | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 (same as BG) |
 | JDH1-02-003 | CO964 | Original Physical Plan % | 54.76% | 59.24% | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!X3 (same as CP) |
 | JDH1-02-003 | AD964 | Total FIR Approved Value | 63,431,784.67 | 64,341,412.09 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!S6 (FIR Value (Todate)) |
@@ -168,8 +167,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | TAB1-02-003 | CP969 | Revised Physical Plan % | 41.74% | 42.86% | WPR 14-12-2026.xlsx → DB!AF4 |
 | TAB1-02-003 | CQ969 | Physical Actual % | 60.26% | 61.78% | WPR 14-12-2026.xlsx → DB!AG4 |
 | TAB1-02-003 | AY969 | Forecast / IHO Date | 25-Oct-2027 | 16-Oct-2027 | WPR 14-12-2026.xlsx → DB!T4 |
-| TAB1-02-003 | CG969 | Total Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → DB!EU4 |
-| TAB1-02-003 | CH969 | Safe Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → DB!EV4 |
+| TAB1-02-003 | CG969 | Total Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| TAB1-02-003 | CH969 | Safe Manhours | 435,854 | 447,434 | WPR 14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | TAB1-02-003 | CI969 | Safety Score | 94.57% | 90.22% | WPR 14-12-2026.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | TAB1-02-003 | CE969 | Actual Manpower | 451 | 413 | WPR 14-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | TAB1-02-003 | CO969 | Original Physical Plan % | 41.74% | 42.86% | WPR 14-12-2026.xlsx → DB!AF4 (same as CP) |
@@ -179,8 +178,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAM3-02-008 | BH839 | Actual % | 78.75% | 76.63% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V4 |
 | DAM3-02-008 | CP839 | Revised Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 |
 | DAM3-02-008 | CQ839 | Physical Actual % | 77.95% | 77.18% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X4 |
-| DAM3-02-008 | CG839 | Total Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!F4 |
-| DAM3-02-008 | CH839 | Safe Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!G4 |
+| DAM3-02-008 | CG839 | Total Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-02-008 | CH839 | Safe Manhours | 1,678,896 | 1,702,776 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DAM3-02-008 | AL839 | Value of Invoices Submitted | 68,456,866.38 | 68,456,866.26 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
 | DAM3-02-008 | BF839 | Original Baseline Plan % | 92.54% | 92.96% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V3 (same as BG) |
 | DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) |
@@ -191,8 +190,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DHRT-02-001 | CP871 | Revised Physical Plan % | 60.12% | 63.24% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AF4 |
 | DHRT-02-001 | CQ871 | Physical Actual % | 28.09% | 28.84% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AG4 |
 | DHRT-02-001 | AY871 | Forecast / IHO Date | 13-Jun-2027 | 06-Jun-2027 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!T4 |
-| DHRT-02-001 | CG871 | Total Manhours | 157,530 | 160,530 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!EU4 |
-| DHRT-02-001 | CH871 | Safe Manhours | 157,530 | 160,530 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!EV4 |
+| DHRT-02-001 | CG871 | Total Manhours | 157,530 | 160,530 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DHRT-02-001 | CH871 | Safe Manhours | 157,530 | 160,530 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DHRT-02-001 | CD871 | Plan Manpower | 128 | 151 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → Weekly Progress Report!T82 (under "Total Plan") |
 | DHRT-02-001 | BF871 | Original Baseline Plan % | 55.29% | 60.47% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AD4 (same as BG) |
 | DHRT-02-001 | CO871 | Original Physical Plan % | 60.12% | 63.24% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AF4 (same as CP) |
@@ -202,8 +201,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAMT-02-001 | CP869 | Revised Physical Plan % | 70.54% | 73.38% | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!AF4 |
 | DAMT-02-001 | CQ869 | Physical Actual % | 43.40% | 43.72% | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!AG4 |
 | DAMT-02-001 | AY869 | Forecast / IHO Date | 15-Jul-2027 | 22-Jul-2027 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!T4 |
-| DAMT-02-001 | CG869 | Total Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!EU4 |
-| DAMT-02-001 | CH869 | Safe Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!EV4 |
+| DAMT-02-001 | CG869 | Total Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAMT-02-001 | CH869 | Safe Manhours | 299,204 | 318,884 | DAMT-01-002_WPR44_15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | DAMT-02-001 | CE869 | Actual Manpower | 132 | 121 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | DAMT-02-001 | CF869 | Saudi Manpower | 27 | 25 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CX4 |
 | DAMT-02-001 | AE869 | Count of Invoices Submitted | 4 | 14 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CD4 |
@@ -215,8 +214,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MKH2-02-003 | CP1102 | Revised Physical Plan % | 61.58% | 63.41% | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!AF4 |
 | MKH2-02-003 | CQ1102 | Physical Actual % | 92.73% | 94.31% | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!AG4 |
 | MKH2-02-003 | AY1102 | Forecast / IHO Date | 16-Jun-2027 | 03-May-2027 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!T4 |
-| MKH2-02-003 | CG1102 | Total Manhours | 228,580 | 233,140 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!EU4 |
-| MKH2-02-003 | CH1102 | Safe Manhours | 228,580 | 233,140 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!EV4 |
+| MKH2-02-003 | CG1102 | Total Manhours | 228,580 | 233,140 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| MKH2-02-003 | CH1102 | Safe Manhours | 228,580 | 233,140 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MKH2-02-003 | CL1102 | Quality NCRs | 2 | 3 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!BD4 |
 | MKH2-02-003 | CE1102 | Actual Manpower | 144 | 152 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | MKH2-02-003 | CF1102 | Saudi Manpower | 57 | 65 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!CX4 |
@@ -230,8 +229,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MKH2-02-004 | CP1105 | Revised Physical Plan % | 61.41% | 65.81% | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!AF4 |
 | MKH2-02-004 | CQ1105 | Physical Actual % | 69.36% | 72.60% | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!AG4 |
 | MKH2-02-004 | AY1105 | Forecast / IHO Date | 26-Oct-2027 | 02-Nov-2027 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!T4 |
-| MKH2-02-004 | CG1105 | Total Manhours | 57,821 | 60,797 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!EU4 |
-| MKH2-02-004 | CH1105 | Safe Manhours | 57,821 | 60,797 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!EV4 |
+| MKH2-02-004 | CG1105 | Total Manhours | 57,821 | 60,797 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| MKH2-02-004 | CH1105 | Safe Manhours | 57,821 | 60,797 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MKH2-02-004 | CL1105 | Quality NCRs | 1 | 4 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!BD4 |
 | MKH2-02-004 | AL1105 | Value of Invoices Submitted | 8,268,182.58 | 10,330,796.93 | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → Weekly Progress Report!R4 (next to "Submitted Invoices (Gross Value)") |
 | MKH2-02-004 | BF1105 | Original Baseline Plan % | 47.84% | 51.92% | 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx → DB!AD4 (same as BG) |
@@ -243,8 +242,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | SUD1-05-018 | CP625 | Revised Physical Plan % | 49.81% | 51.99% | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!AF4 |
 | SUD1-05-018 | CQ625 | Physical Actual % | 35.53% | 37.52% | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!AG4 |
 | SUD1-05-018 | AY625 | Forecast / IHO Date | 12-Jan-2028 | 06-Jan-2028 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!T4 |
-| SUD1-05-018 | CG625 | Total Manhours | 111,830 | 115,850 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!EU4 |
-| SUD1-05-018 | CH625 | Safe Manhours | 111,830 | 115,850 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!EV4 |
+| SUD1-05-018 | CG625 | Total Manhours | 111,830 | 115,850 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| SUD1-05-018 | CH625 | Safe Manhours | 111,830 | 115,850 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | SUD1-05-018 | CE625 | Actual Manpower | 67 | 86 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | SUD1-05-018 | CD625 | Plan Manpower | 263 | 295 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → Weekly Progress Report!T82 (under "Total Plan") |
 | SUD1-05-018 | AL625 | Value of Invoices Submitted | 4,289,045.57 | 5,476,443.04 | SUD1-05-018 WPR 28 -14-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
@@ -259,8 +258,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-02-003 | CP616 | Revised Physical Plan % | 97.17% | 99.68% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!X3 |
 | MLTX-02-003 | CQ616 | Physical Actual % | 88.16% | 89.17% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!X4 |
 | MLTX-02-003 | AY616 | Forecast / IHO Date | 29-Mar-2027 | 07-Apr-2027 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!L5 (Forecast Completion) |
-| MLTX-02-003 | CG616 | Total Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!F4 |
-| MLTX-02-003 | CH616 | Safe Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!G4 |
+| MLTX-02-003 | CG616 | Total Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| MLTX-02-003 | CH616 | Safe Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MLTX-02-003 | CI616 | Safety Score | 94.80% | 90.60% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | MLTX-02-003 | BF616 | Original Baseline Plan % | 95.80% | 98.30% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!V3 (same as BG) |
 | MLTX-02-003 | CO616 | Original Physical Plan % | 97.17% | 99.68% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!X3 (same as CP) |
@@ -283,8 +282,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-02-005 | CP872 | Revised Physical Plan % | 78.07% | 86.06% | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AF4 |
 | MLTX-02-005 | CQ872 | Physical Actual % | 68.53% | 69.76% | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AG4 |
 | MLTX-02-005 | AY872 | Forecast / IHO Date | 12-Apr-2027 | 19-Apr-2027 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!T4 |
-| MLTX-02-005 | CG872 | Total Manhours | 55,661 | 56,620 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!EU4 |
-| MLTX-02-005 | CH872 | Safe Manhours | 55,661 | 56,620 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!EV4 |
+| MLTX-02-005 | CG872 | Total Manhours | 55,661 | 56,620 | MLTX-02-005_WPR33-15-12-26.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| MLTX-02-005 | CH872 | Safe Manhours | 55,661 | 56,620 | MLTX-02-005_WPR33-15-12-26.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MLTX-02-005 | CI872 | Safety Score | 87.54% | 88.04% | MLTX-02-005_WPR33-15-12-26.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | MLTX-02-005 | CE872 | Actual Manpower | 89 | 62 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!CS4 + DB!CV4 |
 | MLTX-02-005 | CF872 | Saudi Manpower | 14 | 10 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!CX4 |

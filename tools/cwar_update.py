@@ -157,9 +157,20 @@ def read_wpr(f):
         d['FIRV'] = d['AA']; ref['FIRV'] = ref.get('AA', '?') + ' = Submitted Invoices (AD can not be lower than invoiced value)'
     hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
     if hs:
-        h = list(wb[hs[0]].iter_rows(min_row=4, max_row=4, max_col=8, values_only=True))[0]
-        if num(h[5]) and d.get('EU') is None: d['EU'] = h[5]; ref['EU'] = f'{hs[0]}!F4'
-        if num(h[6]) and d.get('EV') is None: d['EV'] = h[6]; ref['EV'] = f'{hs[0]}!G4'
+        hh = [list(x) for x in wb[hs[0]].iter_rows(min_row=1, max_row=6, max_col=10, values_only=True)]
+        h = hh[3] if len(hh) > 3 else []
+        hdr = [' '.join(str(x).split()).lower() if x is not None else '' for x in (hh[2] if len(hh) > 2 else [])]
+        cu = hdr.index('cumulative') if 'cumulative' in hdr else 6
+        lab = ' '.join(str(h[1]).split()).lower() if len(h) > 1 and h[1] else ''
+        if lab == 'total hours worked' and cu < len(h) and num(h[cu]) and h[cu] > 0:
+            # CG and CH = cumulative Total Hours Worked: DB!EU4 can be year-to-date only, and the
+            # contractor's safe-hours counter (DB!EV4) restarts after an accident; the CWAR keeps the cumulative
+            for k in ('EU', 'EV'):
+                if d.get(k) != h[cu] and num(d.get(k)): ref[k + '_was'] = f'{ref.get(k)} = {d[k]:,.0f}'
+                d[k] = h[cu]; ref[k] = f'{hs[0]}!{CL(cu+1)}4 (Total Hours Worked, Cumulative)'
+        else:
+            if len(h) > 5 and num(h[5]) and d.get('EU') is None: d['EU'] = h[5]; ref['EU'] = f'{hs[0]}!F4'
+            if len(h) > 6 and num(h[6]) and d.get('EV') is None: d['EV'] = h[6]; ref['EV'] = f'{hs[0]}!G4'
     return d if all(num(d.get(k)) for k in ('AD','AE')) else None
 
 def find_wpr(root, p, week):
@@ -559,7 +570,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
          '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".',
-         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned).',
+         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total and safe manhours (CG, CH) = HSE-Stat "Total Hours Worked" Cumulative (the contractor safe-hours counter restarts after an accident; the CWAR keeps the cumulative).',
          f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
