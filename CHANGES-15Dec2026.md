@@ -5,7 +5,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
-- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
@@ -16,7 +16,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 02 | JDH3-02-009 | WPR.xlsx → DB!AD4 | 59.69% → 60.02% | 62.70% → 63.03% |
 | 03 | KHJ1-02-007 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AD4 | 40.80% → 41.46% | 40.66% → 41.31% |
 | 05 | DAM3-02-007 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AD4 | 99.64% → 99.94% | 78.83% → 79.42% |
-| 06 | DAM2-02-009 | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 9 S-curve "Cumm. Weekly - Acceleration Plan%" at 15/12/2026 | 96.85% → 98.38% | unchanged |
+| 06 | DAM2-02-009 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AD4 | 96.85% → 98.38% | 65.89% → 67.07% |
 | 07 | SUD1-02-011 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AD4 | 67.51% → 70.43% | 62.28% → 66.88% |
 | 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 | 62.88% → 63.87% | 85.11% → 86.00% |
 | 09 | TAB1-02-003 | WPR 14-12-2026.xlsx → DB!AD4 | 41.25% → 41.96% | 54.37% → 55.60% |
@@ -52,18 +52,16 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-004 Actual Manpower: 35 → 50
 - MLTX-02-004 Saudi Manpower: 4 → 8
 - MLTX-02-005 Actual Manpower: 89 → 62
-- RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
 - JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
 - JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
 - DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
 - DAM3-02-007 Safe Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Quality NCRs: WPR DB!BD4 = 38 is lower than CWAR 47; not changed
-- DAM2-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (Dammam 2_Report_SAJCO Project 15-12-2026.pptx)
-- TAB1-02-003 Quality NCRs: WPR DB!BD4 = 12 is lower than CWAR 13; not changed
+- DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
+- TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
-- DAMT-02-001 Quality NCRs: WPR DB!BD4 = 28 is lower than CWAR 45; not changed
+- DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
@@ -84,7 +82,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | RDH4-02-002 | CI547 | Safety Score | 68.00% | 60.00% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | RDH4-02-002 | CE547 | Actual Manpower | 299 | 298 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!CS4 + DB!CV4 |
 | RDH4-02-002 | CF547 | Saudi Manpower | 154 | 153 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!CX4 |
-| RDH4-02-002 | CD547 | Plan Manpower | 440 | 44 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Weekly Progress Report!T82 (under "Total Plan") |
+| RDH4-02-002 | CD547 | Plan Manpower | 440 | 155 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Weekly Progress Report!T82 (under "Total Plan") |
 | RDH4-02-002 | AF547 | Last Invoice Period | 31-Oct-2026 | 30-Nov-2026 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!CN4 |
 | RDH4-02-002 | BF547 | Original Baseline Plan % | 27.88% | 28.50% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!AD4 (same as BG) |
 | RDH4-02-002 | CO547 | Original Physical Plan % | 34.56% | 35.54% | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → DB!AF4 (same as CP) |
@@ -128,13 +126,18 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAM3-02-007 | BF835 | Original Baseline Plan % | 99.64% | 99.94% | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AD4 (same as BG) |
 | DAM3-02-007 | CO835 | Original Physical Plan % | 91.69% | 92.19% | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AF4 (same as CP) |
 | DAM3-02-007 | BC835 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
-| DAM2-02-009 | BG838 | Revised Plan % | 96.85% | 98.38% | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 9 S-curve "Cumm. Weekly - Acceleration Plan%" at 15/12/2026 |
-| DAM2-02-009 | CP838 | Revised Physical Plan % | 97.90% | 99.68% | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 4 chart "Planned / Earned": Planned |
-| DAM2-02-009 | CQ838 | Physical Actual % | 77.94% | 80.76% | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 4 chart "Planned / Earned": Earned |
-| DAM2-02-009 | AF838 | Last Invoice Period | 31-Oct-2026 | 21-Nov-2026 | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 5 text "مستخلص 09من تاريخ 23 يونية حتى21 نوفمبر" |
-| DAM2-02-009 | BF838 | Original Baseline Plan % | 96.85% | 98.38% | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 9 S-curve "Cumm. Weekly - Acceleration Plan%" at 15/12/2026 (same as BG) |
-| DAM2-02-009 | CO838 | Original Physical Plan % | 97.90% | 99.68% | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 4 chart "Planned / Earned": Planned (same as CP) |
-| DAM2-02-009 | AD838 | Total FIR Approved Value | 105,246,990.56 | 108,202,008.90 | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 4 chart "اجمالي ما تم صرفه" + slide 5 "23,468,840 SAR" (اجمالي الاعمال المنفذة فعليا و التي لم تصرف) |
+| DAM2-02-009 | BG838 | Revised Plan % | 96.85% | 98.38% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AD4 |
+| DAM2-02-009 | BH838 | Actual % | 65.89% | 67.07% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AE4 |
+| DAM2-02-009 | CP838 | Revised Physical Plan % | 97.90% | 99.68% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AF4 |
+| DAM2-02-009 | CQ838 | Physical Actual % | 77.94% | 80.76% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AG4 |
+| DAM2-02-009 | AY838 | Forecast / IHO Date | 27-Mar-2027 | 10-Mar-2027 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!T4 |
+| DAM2-02-009 | CL838 | Quality NCRs | 53 | 64 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → Quality-Stat!C5 (NCR issued) |
+| DAM2-02-009 | CE838 | Actual Manpower | 631 | 632 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!CS4 + DB!CV4 |
+| DAM2-02-009 | CD838 | Plan Manpower | 624 | 626 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → Weekly Progress Report!T84 (under "Total Plan") |
+| DAM2-02-009 | AF838 | Last Invoice Period | 31-Oct-2026 | 21-Nov-2026 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!CN4 |
+| DAM2-02-009 | BF838 | Original Baseline Plan % | 96.85% | 98.38% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AD4 (same as BG) |
+| DAM2-02-009 | CO838 | Original Physical Plan % | 97.90% | 99.68% | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AF4 (same as CP) |
+| DAM2-02-009 | AD838 | Total FIR Approved Value | 105,246,990.56 | 108,202,008.51 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → FIR Summary!I3 (under "Total FIR Amount") |
 | DAM2-02-009 | BC838 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | SUD1-02-011 | BG598 | Revised Plan % | 67.51% | 70.43% | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AD4 |
 | SUD1-02-011 | BH598 | Actual % | 62.28% | 66.88% | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AE4 |
@@ -262,6 +265,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-02-003 | CG616 | Total Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MLTX-02-003 | CH616 | Safe Manhours | 175,190 | 185,630 | MLTX-02-003-WPR 2026-Dec-13.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | MLTX-02-003 | CI616 | Safety Score | 94.80% | 90.60% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
+| MLTX-02-003 | CL616 | Quality NCRs | 32 | 35 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Quality-Stat!C5 (NCR issued) |
 | MLTX-02-003 | BF616 | Original Baseline Plan % | 95.80% | 98.30% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!V3 (same as BG) |
 | MLTX-02-003 | CO616 | Original Physical Plan % | 97.17% | 99.68% | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!X3 (same as CP) |
 | MLTX-02-003 | AD616 | Total FIR Approved Value | 7,170,261.68 | 8,478,419.83 | MLTX-02-003-WPR 2026-Dec-13.xlsx → FIR Summary!I3 (under "Total FIR Amount") |
@@ -347,6 +351,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | MLTX-07-006 | AK963 | Value of Last Invoice Paid | 6,379,716.68 | 6,074,716.67 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value − Value_of_Invoice_Paid |
 | MLTX-07-006 | BC963 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | JDH3-02-009 | AK962 | Value of Last Invoice Paid | 5,033,041.45 | 5,033,039.24 | WPR.xlsx → Invoice Log!F26: Gross Value of invoice #18 (invoice number = AH 18) |
+| DAM2-02-009 | AK838 | Value of Last Invoice Paid | 12,998,014.00 | 12,727,534.48 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → Invoice Log!F15: Gross Value of invoice #7 (invoice number = AH 7) |
 | SUD1-02-011 | AG598 | Count of Invoices Approved | 5 | 6 | SUD1-02-011 WPR 37-14-12-2026.xlsx → Invoice Log (Gross Value, column F): invoices 1..6 add up to AM = 41,934,424.68 |
 | SUD1-02-011 | AH598 | Count of Invoices Paid | 4 | 5 | SUD1-02-011 WPR 37-14-12-2026.xlsx → Invoice Log (Gross Value, column F): invoices 1..5 add up to AN = 34,697,865.08 |
 | SUD1-02-011 | AK598 | Value of Last Invoice Paid | 7,801,589.09 | 10,122,462.60 | SUD1-02-011 WPR 37-14-12-2026.xlsx → Invoice Log!F13: Gross Value of invoice #5 (invoice number = AH 5) |

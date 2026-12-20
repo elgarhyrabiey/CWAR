@@ -155,6 +155,15 @@ def read_wpr(f):
     # approved FIR value can't be below the invoiced (submitted gross) value: use the larger
     if num(d.get('AA')) and d['AA'] > 0 and (not num(d.get('FIRV')) or d['FIRV'] < d['AA']):
         d['FIRV'] = d['AA']; ref['FIRV'] = ref.get('AA', '?') + ' = Submitted Invoices (AD can not be lower than invoiced value)'
+    qs = [n for n in wb.sheetnames if n.strip().lower() == 'quality-stat']
+    if qs:  # CL: NCRs issued (cumulative) in Quality-Stat, column C of the NCR row; DB!BD4 can be stale (DAM2-02-009: 4 vs 64)
+        for ri, r in enumerate(wb[qs[0]].iter_rows(min_row=1, max_row=12, max_col=6, values_only=True)):
+            t = ' '.join(str(r[0]).split()).lower() if r and r[0] else ''
+            if t.startswith('non confor') and '(ncr)' in t:
+                x = r[2] if len(r) > 2 else None
+                if num(x) and x > 0 and not (num(d.get('BD')) and d['BD'] > x):
+                    d['BD'] = x; ref['BD'] = f'{qs[0].strip()}!C{ri+1} (NCR issued)'
+                break
     hs = [n for n in wb.sheetnames if n.strip() == 'HSE-Stat']
     if hs:
         hh = [list(x) for x in wb[hs[0]].iter_rows(min_row=1, max_row=6, max_col=10, values_only=True)]
@@ -574,7 +583,7 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
          '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".',
-         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).',
+         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).',
          f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []

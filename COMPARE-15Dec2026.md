@@ -1,8 +1,8 @@
 # CWAR comparison — automated vs manual
 
-- Automated: **CWAR-15Dec2026-R04.xlsx** (report date 15-Dec-2026)
+- Automated: **CWAR-15Dec2026-R05.xlsx** (report date 15-Dec-2026)
 - Manual: **CWAR-15Dec2026-manual.xlsx** (report date 15-Dec-2026)
-- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **621 match (88.5%)**, **81 differ**.
+- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **623 match (88.7%)**, **79 differ**.
 - Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.
 
 ## By column
@@ -15,17 +15,17 @@
 | AG | Count of Invoices Approved | 5 / 26 |
 | AH | Count of Invoices Paid | 4 / 26 |
 | AJ | Date Last Invoice Paid | 1 / 26 |
-| AK | Value of Last Invoice Paid | 6 / 26 |
+| AK | Value of Last Invoice Paid | 7 / 26 |
 | AL | Value of Invoices Submitted | 3 / 26 |
 | AM | Value of Invoices Approved | 1 / 26 |
 | AN | Value of Invoices Paid | 1 / 26 |
-| AY | Forecast / IHO Date | 2 / 26 |
+| AY | Forecast / IHO Date | 1 / 26 |
 | BC | Data Date | 5 / 26 |
 | BF | Original Baseline Plan (%) | 4 / 26 |
 | BG | Revised/Recovery Plan (%) | 3 / 26 |
-| BH | Actual (%) | 4 / 26 |
+| BH | Actual (%) | 3 / 26 |
 | CD | Plan Manpower at Site | 3 / 26 |
-| CE | Actual Total Manpower at Site | 3 / 26 |
+| CE | Actual Total Manpower at Site | 2 / 26 |
 | CG | Total Manhours Worked | 1 / 26 |
 | CH | Safe Manhours | 2 / 26 |
 | CI | Safety Score | 1 / 26 |
@@ -42,7 +42,8 @@ Every difference with **where the automated value comes from** (file → sheet!c
 
 | # | Project | Col | Field | Automated | Manual | Where the automated value comes from |
 |---|---|---|---|---|---|---|
-| 01 | RDH4-02-002 | CL | Quality NCRs Issued (Nos.) | 80 | 64 | kept from CWAR-08Dec2026-manual.xlsx: RDH4-02-002-WPR #54 - 14-12-2026.xlsx DB!BD4 = 64 is lower than the base CWAR 80, and this is a running total |
+| 01 | RDH4-02-002 | CD | Plan Manpower at Site | 155 | 44 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Weekly Progress Report!T82 (under "Total Plan") |
+| 01 | RDH4-02-002 | CL | Quality NCRs Issued (Nos.) | 80 | 64 | RDH4-02-002-WPR #54 - 14-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
 | 02 | JDH3-02-009 | AD | Total FIR Approved Value (SAR) | 289,631,541.35 | 311,611,960.19 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
 | 02 | JDH3-02-009 | AL | Value of Invoices Submitted | 289,631,541.35 | 280,450,762.43 | WPR.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
 | 02 | JDH3-02-009 | AY | Forecast / IHO Date | 15-Mar-2028 | 21-Mar-2028 | WPR.xlsx → DB!T4 |
@@ -52,11 +53,7 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 02 | JDH3-02-009 | CH | Safe Manhours | 130,820 | 2,191,696 | WPR.xlsx → DB!EV4 (safe manhours since the last accident; DB!EU4 total = 2,191,696) |
 | 02 | JDH3-02-009 | CJ | Safety NCRs Issued (Nos.) | 147 | 159 | kept from CWAR-08Dec2026-manual.xlsx: not in the contractor WPR: the script never changes it (manual column) |
 | 05 | DAM3-02-007 | AE | Count of Invoices Submitted | 22 | 21 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!CD4 |
-| 06 | DAM2-02-009 | AY | Forecast / IHO Date | 27-Mar-2027 | 10-Mar-2027 | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |
-| 06 | DAM2-02-009 | BH | Actual (%) | 65.89% | 67.07% | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |
-| 06 | DAM2-02-009 | CD | Plan Manpower at Site | 624 | 626 | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |
-| 06 | DAM2-02-009 | CE | Actual Total Manpower at Site | 631 | 632 | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |
-| 06 | DAM2-02-009 | CL | Quality NCRs Issued (Nos.) | 53 | 64 | kept from CWAR-08Dec2026-manual.xlsx: this column was not read from the WPR for this project |
+| 06 | DAM2-02-009 | AK | Value of Last Invoice Paid | 12,727,534.48 | 12,998,014 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → Invoice Log!F15: Gross Value of invoice #7 (invoice number = AH 7) |
 | 07 | SUD1-02-011 | AD | Total FIR Approved Value (SAR) | 41,934,424.62 | 42,452,507.98 | SUD1-02-011 WPR 37-14-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
 | 07 | SUD1-02-011 | CK | Quality Score | 97.90% | 91.00% | SUD1-02-011 WPR 37-14-12-2026.xlsx → Weekly Progress Report!Z3 (next to "Quality Score") |
 | 08 | JDH1-02-003 | CL | Quality NCRs Issued (Nos.) | 19 | 20 | kept from CWAR-08Dec2026-manual.xlsx: 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx has no value at DB!BD4 |
@@ -75,7 +72,7 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 11 | DAM3-05-011 | CP | Revised Physical  Plan % | 90.24% | 92.22% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
 | 11 | DAM3-05-011 | CQ | Physical Actual % | 92.26% | 92.79% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
 | 13 | DAMT-02-001 | AE | Count of Invoices Submitted | 14 | 4 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CD4 |
-| 13 | DAMT-02-001 | CL | Quality NCRs Issued (Nos.) | 45 | 28 | kept from CWAR-08Dec2026-manual.xlsx: DAMT-01-002_WPR44_15-12-2026.xlsx DB!BD4 = 28 is lower than the base CWAR 45, and this is a running total |
+| 13 | DAMT-02-001 | CL | Quality NCRs Issued (Nos.) | 45 | 28 | kept from CWAR-08Dec2026-manual.xlsx: DAMT-01-002_WPR44_15-12-2026.xlsx Quality-Stat!C5 (NCR issued) = 28 is lower than the base CWAR 45, and this is a running total |
 | 14 | MKH2-02-003 | AE | Count of Invoices Submitted | 8 | 9 | kept from CWAR-08Dec2026-manual.xlsx: 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx DB!CD4 is 0 |
 | 14 | MKH2-02-003 | AH | Count of Invoices Paid | 7 | 6 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → Invoice Log (Gross Value, column F): invoices 1..7 add up to AN = 29,797,667.10 |
 | 15 | MKH2-02-004 | AE | Count of Invoices Submitted | 4 | 5 | kept from CWAR-08Dec2026-manual.xlsx: 00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx DB!CD4 is 0 |
@@ -89,6 +86,7 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 17 | MLTX-02-003 | AG | Count of Invoices Approved | 4 | 5 | kept from CWAR-08Dec2026-manual.xlsx: no running total of the MLTX-02-003-WPR 2026-Dec-13.xlsx Invoice Log (Gross Value, column F) equals AM = 8,478,857.97 (totals: 1: 2,317,493, 2: 3,357,105, 3: 4,244,771, 4: 5,680,164, 5: 7,170,262, 6: 14,340,523) |
 | 17 | MLTX-02-003 | AK | Value of Last Invoice Paid | 887,665.44 | 1,039,611.99 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Invoice Log!F11: Gross Value of invoice #3 (invoice number = AH 3) |
 | 17 | MLTX-02-003 | AL | Value of Invoices Submitted | 7,170,261.68 | 8,478,857.97 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!S4 (next to "Submitted Invoices (Gross Value)") |
+| 17 | MLTX-02-003 | CL | Quality NCRs Issued (Nos.) | 35 | 32 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Quality-Stat!C5 (NCR issued) |
 | 18 | MLTX-02-004 | AD | Total FIR Approved Value (SAR) | 6,741,120.00 | 9,061,012.82 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) |
 | 19 | MLTX-02-005 | CG | Total Manhours Worked | 56,620 | 55,661 | MLTX-02-005_WPR33-15-12-26.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | 19 | MLTX-02-005 | CH | Safe Manhours | 56,620 | 55,661 | MLTX-02-005_WPR33-15-12-26.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |

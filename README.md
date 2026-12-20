@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R04.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R04.xlsx) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R05.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R05.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
 | Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
 
@@ -13,7 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 621 match (88.5%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 623 match (88.7%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
@@ -23,7 +23,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
-- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower).
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned). Total manhours (CG) = HSE-Stat "Total Hours Worked" Cumulative; safe manhours (CH) = DB!EV4, which restarts after an accident (then it is taken even if lower). Quality NCRs (CL) = Quality-Stat NCR issued (or DB!BD4 if larger).
 - Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
@@ -34,7 +34,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 02 | JDH3-02-009 | WPR.xlsx → DB!AD4 | 59.69% → 60.02% | 62.70% → 63.03% |
 | 03 | KHJ1-02-007 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AD4 | 40.80% → 41.46% | 40.66% → 41.31% |
 | 05 | DAM3-02-007 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AD4 | 99.64% → 99.94% | 78.83% → 79.42% |
-| 06 | DAM2-02-009 | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 9 S-curve "Cumm. Weekly - Acceleration Plan%" at 15/12/2026 | 96.85% → 98.38% | unchanged |
+| 06 | DAM2-02-009 | 1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx → DB!AD4 | 96.85% → 98.38% | 65.89% → 67.07% |
 | 07 | SUD1-02-011 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AD4 | 67.51% → 70.43% | 62.28% → 66.88% |
 | 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 | 62.88% → 63.87% | 85.11% → 86.00% |
 | 09 | TAB1-02-003 | WPR 14-12-2026.xlsx → DB!AD4 | 41.25% → 41.96% | 54.37% → 55.60% |
@@ -70,18 +70,16 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-004 Actual Manpower: 35 → 50
 - MLTX-02-004 Saudi Manpower: 4 → 8
 - MLTX-02-005 Actual Manpower: 89 → 62
-- RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
 - JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
 - JDH3-02-009 Safe Manhours: 2,174,956 → 130,820, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
 - DAM3-02-007 Total Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
 - DAM3-02-007 Safe Manhours: WPR HSE-Stat!G4 (Total Hours Worked, Cumulative) = 323,260 is lower than CWAR 472,588; not changed
-- DAM3-02-007 Quality NCRs: WPR DB!BD4 = 38 is lower than CWAR 47; not changed
-- DAM2-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (Dammam 2_Report_SAJCO Project 15-12-2026.pptx)
-- TAB1-02-003 Quality NCRs: WPR DB!BD4 = 12 is lower than CWAR 13; not changed
+- DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
+- TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
-- DAMT-02-001 Quality NCRs: WPR DB!BD4 = 28 is lower than CWAR 45; not changed
+- DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
