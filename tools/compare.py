@@ -59,19 +59,21 @@ def main(auto, manual, out, sources=None):
     sources = sources or auto[:-5] + '.sources.json'
     S = json.load(open(sources, encoding='utf8')) if os.path.exists(sources) else {}
     name = lambda c: str(hdr[CI(c)-1] or c).replace('\n', ' ').strip()
-    diffs = []; total = 0; per_col = {c: [0, 0] for c in COLS}
+    diffs = []; rows = []; total = 0; per_col = {c: [0, 0] for c in COLS}
     projects = list(IDS.items()) + [('S', q) for q in S if q != '_base' and q not in IDS.values()]
     for p, pid in projects:
         if pid not in A or pid not in M: continue
         for c in COLS:
             a, m = A[pid][CI(c)-1], M[pid][CI(c)-1]; total += 1; per_col[c][1] += 1
-            if not same(c, a, m): diffs.append((p, pid, c, a, m)); per_col[c][0] += 1
+            sm = same(c, a, m); rows.append((p, pid, c, a, m, sm))
+            if not sm: diffs.append((p, pid, c, a, m)); per_col[c][0] += 1
     ok = total - len(diffs)
     L = [f'# CWAR comparison — automated vs manual\n',
          f'- Automated: **{os.path.basename(auto)}** (report date {fmt("BC", ad)})',
          f'- Manual: **{os.path.basename(manual)}** (report date {fmt("BC", md)})',
          f'- Checked {total} cells (27 weekly columns × {total//len(COLS)} projects; S = supervision contract from the financial file): **{ok} match ({ok/total*100:.1f}%)**, **{len(diffs)} differ**.',
-         '- Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.\n',
+         '- Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.',
+         f'- Excel: **{os.path.basename(out)[:-3]}.xlsx**, sheets Summary (by column and by project), Differences, and All cells (every checked cell, ✓ / ✗); values lower than last week are marked ⚠.\n',
          '## By column\n', '| Col | Field | Differ / checked |', '|---|---|---|']
     L += [f'| {c} | {name(c)} | {d} / {n} |' for c, (d, n) in per_col.items() if d]
     if not any(d for d, n in per_col.values()): L.append('| — | all columns match | — |')
@@ -79,17 +81,92 @@ def main(auto, manual, out, sources=None):
           '| # | Project | Col | Field | Automated | Manual | Where the automated value comes from |', '|---|---|---|---|---|---|---|']
     L += [f'| {p} | {pid} | {c} | {name(c)} | {fmt(c,a)} | {fmt(c,m)} | {source(S, pid, c).replace("|", "/")} |' for p, pid, c, a, m in diffs]
     open(out, 'w', encoding='utf8').write('\n'.join(L) + '\n')
-    wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Differences'
-    ws.append(['#', 'Project', 'Col', 'Field', 'Automated', 'Manual', 'Where the automated value comes from', 'Your comment'])
-    for p, pid, c, a, m in diffs: ws.append([p, pid, c, name(c), fmt(c, a), fmt(c, m), source(S, pid, c), ''])
-    from openpyxl.styles import Font, Alignment, PatternFill
-    for cell in ws[1]: cell.font = Font(bold=True, color='FFFFFF'); cell.fill = PatternFill('solid', fgColor='1F4E78')
-    for col, w in zip('ABCDEFGH', (5, 14, 6, 30, 18, 18, 90, 40)): ws.column_dimensions[col].width = w
-    for row in ws.iter_rows(min_row=2):
-        for cell in row: cell.alignment = Alignment(wrap_text=True, vertical='top')
-    ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
-    wb.save(out[:-3] + '.xlsx')
+    write_xlsx(out[:-3] + '.xlsx', auto, manual, ad, md, rows, per_col, name, S, ok, total)
     print(f'{ok}/{total} match, {len(diffs)} differ')
+
+DATES = ('AF','AJ','AY','BC')
+COUNTS = ('AE','AG','AH','CD','CE','CF','CG','CH','CJ','CL')
+
+def typed(c, v):
+    """The cell value as Excel should hold it (date, number) and its number format."""
+    if v in (None, ''): return None, None
+    if c in DATES:
+        d = todate(v)
+        return (datetime.datetime(d.year, d.month, d.day), 'dd-mmm-yyyy') if d else (str(v), None)
+    if num(v):
+        if c in PCT: return v, '0.00%'
+        if c in COUNTS: return v, '#,##0'
+        return v, '#,##0.00'
+    return str(v), None
+
+def write_xlsx(path, auto, manual, ad, md, rows, per_col, name, S, ok, total):
+    from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
+    from openpyxl.formatting.rule import FormulaRule
+    BLUE, RED, GREEN, AMBER = '1F4E78', 'F8CBAD', 'C6EFCE', 'FFE699'
+    hfont = Font(bold=True, color='FFFFFF'); hfill = PatternFill('solid', fgColor=BLUE)
+    thin = Side(style='thin', color='BFBFBF'); box = Border(left=thin, right=thin, top=thin, bottom=thin)
+    def header(ws, r, vals):
+        for j, v in enumerate(vals, 1):
+            x = ws.cell(r, j, v); x.font = hfont; x.fill = hfill; x.alignment = Alignment(wrap_text=True, vertical='center'); x.border = box
+    def widths(ws, ws_w):
+        for j, w in enumerate(ws_w, 1): ws.column_dimensions[openpyxl.utils.get_column_letter(j)].width = w
+    wb = openpyxl.Workbook()
+    # Summary
+    sm = wb.active; sm.title = 'Summary'
+    sm['A1'] = 'CWAR comparison — automated vs manual'; sm['A1'].font = Font(bold=True, size=14, color=BLUE)
+    info = [('Automated CWAR', os.path.basename(auto)), ('Manual CWAR', os.path.basename(manual)),
+            ('Report date (automated)', typed('BC', ad)[0]), ('Report date (manual)', typed('BC', md)[0]),
+            ('Cells checked', total), ('Match', ok), ('Differ', total - ok), ('Match %', ok / total if total else 0),
+            ('Tolerance', '0.05 percentage points for %, 1 SAR for amounts, same day for dates')]
+    for i, (k, v) in enumerate(info, 3):
+        sm.cell(i, 1, k).font = Font(bold=True); x = sm.cell(i, 2, v)
+        x.alignment = Alignment(horizontal='left')
+        if isinstance(v, datetime.datetime): x.number_format = 'dd-mmm-yyyy'
+        if k == 'Match %': x.number_format = '0.0%'; x.font = Font(bold=True, size=12, color=BLUE)
+    r0 = len(info) + 5
+    sm.cell(r0 - 1, 1, 'By column').font = Font(bold=True, size=12, color=BLUE)
+    header(sm, r0, ['Col', 'Field', 'Checked', 'Match', 'Differ', 'Match %'])
+    for i, (c, (d, n)) in enumerate(per_col.items(), r0 + 1):
+        for j, v in enumerate([c, name(c), n, n - d, d, (n - d) / n if n else 0], 1):
+            x = sm.cell(i, j, v); x.border = box
+        sm.cell(i, 6).number_format = '0.0%'
+        if d: sm.cell(i, 5).fill = PatternFill('solid', fgColor=RED)
+    r1 = r0 + len(per_col) + 3
+    sm.cell(r1 - 1, 1, 'By project').font = Font(bold=True, size=12, color=BLUE)
+    header(sm, r1, ['#', 'Project', 'Checked', 'Match', 'Differ', 'Match %'])
+    proj = {}
+    for p, pid, c, a, m, ok_ in rows:
+        q = proj.setdefault(pid, [p, 0, 0]); q[1] += 1; q[2] += 0 if ok_ else 1
+    for i, (pid, (p, n, d)) in enumerate(proj.items(), r1 + 1):
+        for j, v in enumerate([p, pid, n, n - d, d, (n - d) / n if n else 0], 1):
+            x = sm.cell(i, j, v); x.border = box
+        sm.cell(i, 6).number_format = '0.0%'
+        if d: sm.cell(i, 5).fill = PatternFill('solid', fgColor=RED)
+    widths(sm, (26, 40, 10, 10, 10, 10)); sm.sheet_view.showGridLines = False
+    # Differences and All cells
+    def table(ws, items, all_cells):
+        cols = ['#', 'Project', 'Col', 'Field', 'Automated', 'Manual', 'Automated − Manual'] + (['Same?'] if all_cells else []) + \
+               ['Lower than last week', 'Where the automated value comes from', 'Your comment']
+        header(ws, 1, cols); ws.row_dimensions[1].height = 30
+        for i, (p, pid, c, a, m, ok_) in enumerate(items, 2):
+            ta, fa = typed(c, a); tm, fm = typed(c, m)
+            src = source(S, pid, c); low = '⚠ yes' if '⚠ LOWER' in src else ''
+            dif = ta - tm if num(ta) and num(tm) else None
+            vals = [p, pid, c, name(c), ta, tm, dif] + (['✓' if ok_ else '✗'] if all_cells else []) + [low, src.split(' ⚠')[0], '']
+            for j, v in enumerate(vals, 1):
+                x = ws.cell(i, j, v); x.border = box; x.alignment = Alignment(vertical='top', wrap_text=j >= len(vals) - 1)
+            for j, f in ((5, fa), (6, fm), (7, fa if c not in DATES else None)):
+                if f: ws.cell(i, j).number_format = f
+            if low:
+                for j in range(1, len(vals) + 1): ws.cell(i, j).fill = PatternFill('solid', fgColor=AMBER)
+            if all_cells:
+                ws.cell(i, 8).fill = PatternFill('solid', fgColor=GREEN if ok_ else RED); ws.cell(i, 8).alignment = Alignment(horizontal='center', vertical='top')
+        widths(ws, (5, 14, 6, 30, 17, 17, 16) + ((8,) if all_cells else ()) + (12, 80, 36))
+        ws.freeze_panes = 'E2'; ws.auto_filter.ref = ws.dimensions
+    table(wb.create_sheet('Differences'), [x for x in rows if not x[5]], False)
+    table(wb.create_sheet('All cells'), rows, True)
+    wb.active = 1
+    wb.save(path)
 
 if __name__ == '__main__':
     main(*sys.argv[1:5])

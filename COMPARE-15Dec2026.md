@@ -4,6 +4,7 @@
 - Manual: **CWAR-15Dec2026-manual.xlsx** (report date 15-Dec-2026)
 - Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **626 match (89.2%)**, **76 differ**.
 - Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.
+- Excel: **COMPARE-15Dec2026.xlsx**, sheets Summary (by column and by project), Differences, and All cells (every checked cell, ✓ / ✗); values lower than last week are marked ⚠.
 
 ## By column
 

@@ -1,51 +1,11 @@
-# Comparison — automated vs your manual CWAR, 08-Dec-2026
+# CWAR comparison — automated vs manual
 
-- **Automated:** CWAR-08Dec2026-R01.xlsx, built by the script from CWAR-24Nov2026 (the 01-Dec CWAR is not in the folders), the W11 contractor reports, and PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.
-- **Manual:** your CWAR-08Dec2026-R00.xlsx.
-- **Every difference** below says where the automated value comes from (file → sheet!cell), or why the script kept the old value.
-- **Excel version:** [COMPARE-08Dec2026.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/COMPARE-08Dec2026.xlsx), with an empty "Your comment" column for your notes.
+- Automated: **CWAR-08Dec2026-R01.xlsx** (report date 08-Dec-2026)
+- Manual: **CWAR-08Dec2026-manual.xlsx** (report date 08-Dec-2026)
+- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **571 match (81.3%)**, **131 differ**.
+- Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.
+- Excel: **COMPARE-08Dec2026.xlsx**, sheets Summary (by column and by project), Differences, and All cells (every checked cell, ✓ / ✗); values lower than last week are marked ⚠.
 
-## Findings
-
-**Result: 571 of 702 cells match (81.3%)**: 20 construction projects (438 of 540) plus 6 supervision contracts (133 of 162). Counts are compared exactly. The 102 construction differences, grouped by cause:
-
-| Cause | Cells | What it means |
-|---|---|---|
-| No readable report: JDH3-02-009 (.rar only), JDH3-02-008 (no folder) | 25 | Old values kept; nothing can be read |
-| DAM3-05-011: only a PowerPoint, no WPR Excel | 16 | Only physical % can be read |
-| The report cell is empty (DB sheet) | 14 | JDH1, DAM3-02-008, SUD1-02-011, MLTX-02-003: their DB sheet has blanks |
-| The report value is lower than the base CWAR | 8 | Running totals and AD are not lowered |
-| Invoice Log counts and last invoice (AG/AH/AK) | 8 | See each row; the AK comment shows the exact invoice cell |
-| Finance file | 2 | DAM3-02-008 AM, JDH3-02-011 AJ |
-| **The script took a report cell, but you have another value** | **27** | **Please tell me where your value comes from** (mostly CD plan manpower, forecast AY, scores) |
-
-
-**Supervision contracts (rows marked "S"): every weekly field comes from the financial file**
-
-The rows are those where CWAR column D = Supervision and the project is in PORTFOLIO FINANCIAL PERFORMANCE → Master Data: MLTX-01-100, ORG1-06-005, ORG1-06-006, MLTX-01-113, WAS1-02-002S and MLTX-07-006.
-
-| CWAR | From the financial file |
-|---|---|
-| AD, AL, AM | Executed_Work_Value |
-| AN | Value_of_Invoice_Paid |
-| AJ | Date_Last_Invoice_Paid |
-| AE, AG | Last_invoice |
-| AH | Last_invoice − 1 |
-| AK | Executed_Work_Value − Value_of_Invoice_Paid |
-| BF BG BH CO CP CQ | Financial_Progress_% |
-| BC | report date |
-
-- **ORG1-06-005 and MLTX-01-113 match yours in every cell.**
-- **ORG1-06-006 and MLTX-07-006:** only AK differs. The file gives 1,083,603.33 and 6,074,716.67; you have 1,126,420 and 6,379,716.68.
-- **WAS1-02-002S:** the file says 30 invoices and 59.36%; you have 29 and 57.27%. Your AK (470,000) matches the file, so you may have used an older finance file for the rest.
-- **MLTX-01-100:** your 08-Dec values are the same as on 24-Nov (not updated). The file has 27,302,483.16 executed, 26 invoices and 45.50%.
-
-**Script changes made from this comparison**
-- **Report values are now taken every time.** Before, a value was skipped when last week's report didn't match the old CWAR. That check wrongly blocked correct values, such as DHRT safety 88.89%, MLTX-02-004 manpower 35/4, MLTX-02-005 forecast 12-Apr-2027 and KHJ1 submitted invoices.
-- **Running totals (quality NCRs, manhours, invoice count) never go down.** This stops wrong cells, such as DAM2 quality NCRs dropping from 53 to 4.
-- **AD (FIR value) now follows the report even when it is lower.** This fixed DAM3-02-007 (53,718,394.58).
-
----
 ## By column
 
 | Col | Field | Differ / checked |
