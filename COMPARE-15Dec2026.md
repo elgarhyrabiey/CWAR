@@ -1,8 +1,8 @@
 # CWAR comparison — automated vs manual
 
-- Automated: **CWAR-15Dec2026-R05.xlsx** (report date 15-Dec-2026)
+- Automated: **CWAR-15Dec2026-R06.xlsx** (report date 15-Dec-2026)
 - Manual: **CWAR-15Dec2026-manual.xlsx** (report date 15-Dec-2026)
-- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **623 match (88.7%)**, **79 differ**.
+- Checked 702 cells (27 weekly columns × 26 projects; S = supervision contract from the financial file): **629 match (89.6%)**, **73 differ**.
 - Tolerance: 0.05 percentage points for %, 1 SAR for amounts, same day for dates.
 
 ## By column
@@ -11,7 +11,7 @@
 |---|---|---|
 | AD | Total FIR Approved Value (SAR) | 4 / 26 |
 | AE | Count of Invoices Submitted | 6 / 26 |
-| AF | Last "Invoice Period" Date | 4 / 26 |
+| AF | Last "Invoice Period" Date | 3 / 26 |
 | AG | Count of Invoices Approved | 5 / 26 |
 | AH | Count of Invoices Paid | 4 / 26 |
 | AJ | Date Last Invoice Paid | 1 / 26 |
@@ -20,21 +20,21 @@
 | AM | Value of Invoices Approved | 1 / 26 |
 | AN | Value of Invoices Paid | 1 / 26 |
 | AY | Forecast / IHO Date | 1 / 26 |
-| BC | Data Date | 5 / 26 |
-| BF | Original Baseline Plan (%) | 4 / 26 |
-| BG | Revised/Recovery Plan (%) | 3 / 26 |
-| BH | Actual (%) | 3 / 26 |
+| BC | Data Date | 4 / 26 |
+| BF | Original Baseline Plan (%) | 3 / 26 |
+| BG | Revised/Recovery Plan (%) | 2 / 26 |
+| BH | Actual (%) | 2 / 26 |
 | CD | Plan Manpower at Site | 3 / 26 |
 | CE | Actual Total Manpower at Site | 2 / 26 |
-| CG | Total Manhours Worked | 1 / 26 |
-| CH | Safe Manhours | 2 / 26 |
+| CG | Total Manhours Worked | 2 / 26 |
+| CH | Safe Manhours | 3 / 26 |
 | CI | Safety Score | 1 / 26 |
 | CJ | Safety NCRs Issued (Nos.) | 1 / 26 |
 | CK | Quality Score | 1 / 26 |
 | CL | Quality NCRs Issued (Nos.) | 4 / 26 |
-| CO | Original Physical  Plan % | 4 / 26 |
-| CP | Revised Physical  Plan % | 4 / 26 |
-| CQ | Physical Actual % | 4 / 26 |
+| CO | Original Physical  Plan % | 3 / 26 |
+| CP | Revised Physical  Plan % | 3 / 26 |
+| CQ | Physical Actual % | 3 / 26 |
 
 ## Differences
 
@@ -63,14 +63,8 @@ Every difference with **where the automated value comes from** (file → sheet!c
 | 10 | DAM3-02-008 | AF | Last "Invoice Period" Date | 30-Sep-2026 | 31-Oct-2026 | kept from CWAR-08Dec2026-manual.xlsx: 00.DAM3-02-008-WPR 12-15-202601.xlsx has no value at DB!CN4 |
 | 10 | DAM3-02-008 | AG | Count of Invoices Approved | 14 | 15 | kept from CWAR-08Dec2026-manual.xlsx: no running total of the 00.DAM3-02-008-WPR 12-15-202601.xlsx Invoice Log (Gross Value, column F) equals AM = 68,456,866.38 (totals: 1: 23,377,608, 2: 24,714,990, 3: 27,462,570, 4: 33,719,944, 5: 38,917,954, 6: 43,991,719, 7: 48,805,707, 8: 57,208,983, 9: 61,047,922, 10: 66,243,255, 11: 73,215,213, 12: 79,543,167, 13: 84,027,454, 14: 86,644,559, 15: 88,518,738, 16: 91,834,474, 17: 183,668,948) |
 | 10 | DAM3-02-008 | AK | Value of Last Invoice Paid | 2,617,105.42 | 2,969,162.27 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Invoice Log!F22: Gross Value of invoice #14 (invoice number = AH 14) |
-| 11 | DAM3-05-011 | AF | Last "Invoice Period" Date | 15-Nov-2026 | 30-Nov-2026 | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | BC | Data Date | 08-Dec-2026 | 15-Dec-2026 | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | BF | Original Baseline Plan (%) | 86.71% | 88.96% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | BG | Revised/Recovery Plan (%) | 86.71% | 88.96% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | BH | Actual (%) | 91.52% | 92.41% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | CO | Original Physical  Plan % | 90.24% | 92.22% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | CP | Revised Physical  Plan % | 90.24% | 92.22% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
-| 11 | DAM3-05-011 | CQ | Physical Actual % | 92.26% | 92.79% | kept from CWAR-08Dec2026-manual.xlsx: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the W12 folder |
+| 11 | DAM3-05-011 | CG | Total Manhours Worked | 397,710 | 383,490 | DAM3-05-11_WPR43_2026-12-15.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| 11 | DAM3-05-011 | CH | Safe Manhours | 397,710 | 383,490 | DAM3-05-11_WPR43_2026-12-15.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
 | 13 | DAMT-02-001 | AE | Count of Invoices Submitted | 14 | 4 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!CD4 |
 | 13 | DAMT-02-001 | CL | Quality NCRs Issued (Nos.) | 45 | 28 | kept from CWAR-08Dec2026-manual.xlsx: DAMT-01-002_WPR44_15-12-2026.xlsx Quality-Stat!C5 (NCR issued) = 28 is lower than the base CWAR 45, and this is a running total |
 | 14 | MKH2-02-003 | AE | Count of Invoices Submitted | 8 | 9 | kept from CWAR-08Dec2026-manual.xlsx: 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx DB!CD4 is 0 |

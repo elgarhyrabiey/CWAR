@@ -21,6 +21,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 | 62.88% → 63.87% | 85.11% → 86.00% |
 | 09 | TAB1-02-003 | WPR 14-12-2026.xlsx → DB!AD4 | 41.25% → 41.96% | 54.37% → 55.60% |
 | 10 | DAM3-02-008 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V3 | 92.54% → 92.96% | 78.75% → 76.63% |
+| 11 | DAM3-05-011 | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AD4 | 86.71% → 88.96% | 91.52% → 92.41% |
 | 12 | DHRT-02-001 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AD4 | 55.29% → 60.47% | 30.69% → 31.92% |
 | 13 | DAMT-02-001 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!AD4 | 61.60% → 66.66% | 43.74% → 44.31% |
 | 14 | MKH2-02-003 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!AD4 | 65.56% → 67.17% | 91.47% → 93.85% |
@@ -39,7 +40,6 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | # | ID | Reason |
 |---|---|---|
 | 04 | JDH3-02-008 | Substantial Complete: no weekly update |
-| 11 | DAM3-05-011 | no readable WPR in W12 |
 | 20 | JDH3-02-011 | Substantial Complete: no weekly update |
 
 ## Points to check
@@ -61,6 +61,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
 - TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
+- DAM3-05-011: no W11 WPR to verify the mapping; values taken from the W12 file as reported (DAM3-05-11_WPR43_2026-12-15.xlsx)
 - DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
@@ -189,6 +190,18 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | DAM3-02-008 | CO839 | Original Physical Plan % | 97.17% | 96.07% | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!X3 (same as CP) |
 | DAM3-02-008 | AD839 | Total FIR Approved Value | 68,456,866.38 | 93,352,558.51 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → FIR Summary!H3 (under "Total FIR Amount") |
 | DAM3-02-008 | BC839 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
+| DAM3-05-011 | BG870 | Revised Plan % | 86.71% | 88.96% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AD4 |
+| DAM3-05-011 | BH870 | Actual % | 91.52% | 92.41% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AE4 |
+| DAM3-05-011 | CP870 | Revised Physical Plan % | 90.24% | 92.22% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AF4 |
+| DAM3-05-011 | CQ870 | Physical Actual % | 92.26% | 92.79% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AG4 |
+| DAM3-05-011 | CG870 | Total Manhours | 383,490 | 397,710 | DAM3-05-11_WPR43_2026-12-15.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-05-011 | CH870 | Safe Manhours | 383,490 | 397,710 | DAM3-05-11_WPR43_2026-12-15.xlsx → HSE-Stat!G4 (Total Hours Worked, Cumulative) |
+| DAM3-05-011 | CK870 | Quality Score | 93.20% | 93.22% | DAM3-05-11_WPR43_2026-12-15.xlsx → Weekly Progress Report!Z3 (next to "Quality Score") |
+| DAM3-05-011 | AL870 | Value of Invoices Submitted | 64,384,708.65 | 64,384,708.54 | DAM3-05-11_WPR43_2026-12-15.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
+| DAM3-05-011 | AF870 | Last Invoice Period | 15-Nov-2026 | 30-Nov-2026 | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!CN4 |
+| DAM3-05-011 | BF870 | Original Baseline Plan % | 86.71% | 88.96% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AD4 (same as BG) |
+| DAM3-05-011 | CO870 | Original Physical Plan % | 90.24% | 92.22% | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AF4 (same as CP) |
+| DAM3-05-011 | BC870 | Data Date | 08-Dec-2026 | 15-Dec-2026 | CWAR report date |
 | DHRT-02-001 | BG871 | Revised Plan % | 55.29% | 60.47% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AD4 |
 | DHRT-02-001 | BH871 | Actual % | 30.69% | 31.92% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AE4 |
 | DHRT-02-001 | CP871 | Revised Physical Plan % | 60.12% | 63.24% | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AF4 |

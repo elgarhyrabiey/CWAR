@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R05.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R05.xlsx) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R06.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R06.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
 | Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
 
@@ -13,7 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 623 match (88.7%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 629 match (89.6%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
@@ -39,6 +39,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 | 62.88% → 63.87% | 85.11% → 86.00% |
 | 09 | TAB1-02-003 | WPR 14-12-2026.xlsx → DB!AD4 | 41.25% → 41.96% | 54.37% → 55.60% |
 | 10 | DAM3-02-008 | 00.DAM3-02-008-WPR 12-15-202601.xlsx → Weekly Progress Report!V3 | 92.54% → 92.96% | 78.75% → 76.63% |
+| 11 | DAM3-05-011 | DAM3-05-11_WPR43_2026-12-15.xlsx → DB!AD4 | 86.71% → 88.96% | 91.52% → 92.41% |
 | 12 | DHRT-02-001 | DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx → DB!AD4 | 55.29% → 60.47% | 30.69% → 31.92% |
 | 13 | DAMT-02-001 | DAMT-01-002_WPR44_15-12-2026.xlsx → DB!AD4 | 61.60% → 66.66% | 43.74% → 44.31% |
 | 14 | MKH2-02-003 | 00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx → DB!AD4 | 65.56% → 67.17% | 91.47% → 93.85% |
@@ -57,7 +58,6 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | # | ID | Reason |
 |---|---|---|
 | 04 | JDH3-02-008 | Substantial Complete: no weekly update |
-| 11 | DAM3-05-011 | no readable WPR in W12 |
 | 20 | JDH3-02-011 | Substantial Complete: no weekly update |
 
 ## Points to check
@@ -79,6 +79,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - DAM3-02-007 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 38 is lower than CWAR 47; not changed
 - TAB1-02-003 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
+- DAM3-05-011: no W11 WPR to verify the mapping; values taken from the W12 file as reported (DAM3-05-11_WPR43_2026-12-15.xlsx)
 - DAMT-02-001 Quality NCRs: WPR Quality-Stat!C5 (NCR issued) = 28 is lower than CWAR 45; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
