@@ -18,6 +18,8 @@ IDS = {'01':'RDH4-02-002','02':'JDH3-02-009','03':'KHJ1-02-007','04':'JDH3-02-00
        '06':'DAM2-02-009','07':'SUD1-02-011','08':'JDH1-02-003','09':'TAB1-02-003','10':'DAM3-02-008',
        '11':'DAM3-05-011','12':'DHRT-02-001','13':'DAMT-02-001','14':'MKH2-02-003','15':'MKH2-02-004',
        '16':'SUD1-05-018','17':'MLTX-02-003','18':'MLTX-02-004','19':'MLTX-02-005','20':'JDH3-02-011'}
+# Substantially complete: no more weekly updates; every cell stays as in the base CWAR
+COMPLETE = {'JDH3-02-008', 'JDH3-02-011'}
 # CWAR column <- source key. Core progress always applied; others only when calibrated.
 CORE = [('BG','AD'),('BH','AE'),('CP','AF'),('CQ','AG')]
 OPT  = [('AY','T'),('CG','EU'),('CH','EV'),('CI','AI'),('CK','AH'),('CL','BD'),('CE','CSCV'),
@@ -93,6 +95,17 @@ def read_wpr(f):
                 if isinstance(v, str) and v.strip().lower().startswith('fir value'):
                     n = [(x, k) for k, x in enumerate(r[j+1:j+4], start=j+1) if num(x)]
                     if n: d['FIRV'] = n[0][0]; ref['FIRV'] = f'{WP}!{CL(n[0][1]+1)}{ri+1} (FIR Value (Todate))'
+    if nm:  # CD: 'Total Plan' head count (management + non-management) in the Resources at Site block
+        WP = nm[0]
+        rr = [list(x) for x in wb[WP].iter_rows(min_row=1, max_row=160, max_col=60, values_only=True)]
+        for ri, r in enumerate(rr):
+            js = [j for j, v in enumerate(r) if isinstance(v, str) and ' '.join(v.split()).lower() == 'total plan']
+            if not js: continue
+            j = js[0]
+            for k in (1, 2):
+                x = rr[ri+k][j] if ri+k < len(rr) and j < len(rr[ri+k]) else None
+                if num(x) and x > 0: d['CU'] = x; ref['CU'] = f'{WP}!{CL(j+1)}{ri+k+1} (under "Total Plan")'; break
+            break
     il = [n for n in wb.sheetnames if n.strip().lower().startswith('invoice log')]
     if il:  # AK: gross value of the last invoice that has a 'Date Paid'
         rr = [list(x) for x in wb[il[0]].iter_rows(min_row=1, max_row=200, max_col=40, values_only=True)]
@@ -150,7 +163,7 @@ def read_wpr(f):
     return d if all(num(d.get(k)) for k in ('AD','AE')) else None
 
 def find_wpr(root, p, week):
-    for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/All Files/*.xls[xm]')):
+    for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/All Files/**/*.xls[xm]', recursive=True)):
         u = os.path.basename(f).upper()
         if any(s in u for s in ('PROCUREMENT','RISK','_RI_','RI-REGISTER','LOG','TRACK','SUBMITTAL','FIR','QUANTIT')): continue
         n = sheetnames(f)
@@ -168,6 +181,60 @@ def pptx_physical(root, p, week):
         # MKH2-02-004 tracking sheet: overall progress (actual first, then plan)
         m = re.search(r'([\d.]+) ?% \| نسبة إنجاز المشروع الفعلية \| ([\d.]+) ?% \| نسبة تقدم المشروع المخططة', t)
         if m: return f, {'AD': round(float(m.group(2))/100, 4), 'AE': round(float(m.group(1))/100, 4), '_ref': {'AD': 'PowerPoint tracking sheet: نسبة تقدم المشروع المخططة', 'AE': 'PowerPoint tracking sheet: نسبة إنجاز المشروع الفعلية'}}
+    return None, None
+
+AR_MONTHS = {'يناير':1,'فبراير':2,'مارس':3,'ابريل':4,'أبريل':4,'إبريل':4,'مايو':5,'يونيو':6,'يونية':6,'يوليو':7,'يولية':7,
+             'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12}
+
+def pptx_deck(root, p, week, rd):
+    """Contractor progress PowerPoint (e.g. the DAM2-02-009 SAJCO report) when there is no WPR Excel:
+    physical plan / earned from the 'Planned / Earned' chart, revised plan % from the cumulative
+    S-curve at the report date, last invoice period and FIR value from the financial slide."""
+    fs = [f for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/All Files/**/*.pptx', recursive=True))
+          if not any(s in os.path.basename(f).upper() for s in ('PROCUREMENT', 'RISK', 'LOOKAHEAD'))]
+    vals = lambda x: re.findall(r'<c:v>([^<]*)</c:v>', x)
+    pts = lambda x: {int(i): v for i, v in re.findall(r'<c:pt idx="(\d+)"[^>]*>\s*<c:v>([^<]*)</c:v>', x)}
+    def part(tag, x):
+        m = re.search(rf'<c:{tag}>(.*?)</c:{tag}>', x, re.S); return m.group(1) if m else ''
+    for f in fs:
+        try: z = zipfile.ZipFile(f)
+        except Exception: continue
+        d, ref = {}, {}
+        slides = sorted((n for n in z.namelist() if re.match(r'ppt/slides/slide\d+\.xml$', n)), key=lambda n: int(re.findall(r'\d+', n)[0]))
+        for sl in slides:
+            no = re.findall(r'\d+', sl)[0]
+            rel = f'ppt/slides/_rels/slide{no}.xml.rels'
+            charts = re.findall(r'Target="\.\./charts/(chart\d+\.xml)"', z.read(rel).decode('utf8', 'ignore')) if rel in z.namelist() else []
+            for ch in charts:
+                x = z.read(f'ppt/charts/{ch}').decode('utf8', 'ignore')
+                for ser in re.findall(r'<c:ser>(.*?)</c:ser>', x, re.S):
+                    name = ' '.join(vals(part('tx', ser))).strip(); pc, pv = pts(part('cat', ser)), pts(part('val', ser))
+                    ix = [i for i in sorted(pc) if i in pv]  # points that have both a category and a value
+                    cat = [pc[i].strip() for i in ix]; v = [pv[i] for i in ix]; lc = [c.lower() for c in cat]
+                    if not v: continue
+                    if 'planned' in lc and 'earned' in lc and 'AF' not in d:
+                        d['AF'], d['AG'] = float(v[lc.index('planned')]), float(v[lc.index('earned')])
+                        ref['AF'], ref['AG'] = (f'slide {no} chart "Planned / Earned": {c}' for c in ('Planned', 'Earned'))
+                    n = name.lower()
+                    if 'cumm' in n and '%' in n and 'baseline' not in n and 'AD' not in d and rd.strftime('%d/%m/%Y') in cat:
+                        w = rd.strftime('%d/%m/%Y'); d['AD'] = float(v[cat.index(w)]); ref['AD'] = f'slide {no} S-curve "{name}" at {w}'
+                    if 'اجمالي ما تم صرفه' in cat and 'paid' not in d:
+                        d['paid'] = float(v[cat.index('اجمالي ما تم صرفه')]); ref['paid'] = f'slide {no} chart "اجمالي ما تم صرفه"'
+            t = z.read(sl).decode('utf8', 'ignore')
+            paras = [' '.join(''.join(re.findall(r'<a:t>([^<]*)</a:t>', q)).split()) for q in re.findall(r'<a:p>.*?</a:p>', t, re.S)]
+            paras = [q for q in paras if q]
+            for k, q in enumerate(paras):
+                m = re.search(r'مستخلص.*?حتى\s*(\d{1,2})\s*(\S+)', q)
+                if m and m.group(2) in AR_MONTHS and 'CN' not in d:
+                    mo = AR_MONTHS[m.group(2)]; y = rd.year if mo <= rd.month else rd.year - 1
+                    d['CN'] = datetime.datetime(y, mo, int(m.group(1))); ref['CN'] = f'slide {no} text "{m.group(0)}"'
+                if 'التي لم تصرف' in q and k > 0 and 'unpaid' not in d:
+                    u = re.match(r'([\d,]+(?:\.\d+)?)\s*SAR$', paras[k-1])
+                    if u: d['unpaid'] = float(u.group(1).replace(',', '')); ref['unpaid'] = f'slide {no} "{paras[k-1]}" ({q})'
+        if 'paid' in d and 'unpaid' in d:  # FIR value = works paid + works executed and not yet paid
+            d['FIRV'] = round(d['paid'] + d['unpaid'], 2); ref['FIRV'] = f"{ref['paid']} + {ref['unpaid']}"
+        if any(k in d for k in ('AD', 'AF')):
+            d['_ref'] = ref; return f, d
     return None, None
 
 def find_pfp(root, extra_dirs=(), week=None):
@@ -239,18 +306,26 @@ def main(base, root, calw, curw, rdate, out):
     for p, pid in IDS.items():
         if pid not in rowi: skipped.append((p,pid,'not in CWAR')); continue
         i = rowi[pid]; r = b[i]; cw = lambda c: r[CI(c)-1]
+        if pid in COMPLETE:
+            skipped.append((p,pid,'Substantial Complete: no weekly update'))
+            W(pid, '*', 'kept from base CWAR: project is Substantial Complete, no weekly update'); continue
         f, cur = find_wpr(root, p, curw); cf, cal = find_wpr(root, p, calw)
         fields = CORE + OPT
         if not cur:
             f, cur = pptx_physical(root, p, curw); cf, cal = pptx_physical(root, p, calw)
-            fields = [('CP','AF'),('CQ','AG')] if cur and 'AF' in cur else [('BG','AD'),('BH','AE')]
+            df, deck = pptx_deck(root, p, curw, rd)
+            if deck and not cur: f, cur, cal = df, deck, None
+            elif deck:  # MD regex values first, the deck charts fill the rest
+                for k, v in deck.items():
+                    if k != '_ref' and k not in cur: cur[k] = v; cur['_ref'][k] = deck['_ref'][k]
+            fields = [(c, k) for c, k in CORE + [('AF','CN')] if cur and k in cur]
         if not cur:
             skipped.append((p,pid,f'no readable WPR in {curw}'))
-            W(pid, '*', f'kept from base CWAR: no readable WPR (Excel with DB / Weekly Progress Report sheet) in the {curw} folder'); continue
+            W(pid, '*', f'kept from base CWAR: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the {curw} folder'); continue
         wprs[pid] = (cur, os.path.basename(f))
         fn = os.path.basename(f); R = cur.get('_ref', {}); CR = (cal or {}).get('_ref', {})
         at = lambda k: R.get(k, f'DB!{k}4')
-        if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping; values taken from the {curw} WPR as reported')
+        if cal is None: notes.append(f'{pid}: no {calw} WPR to verify the mapping; values taken from the {curw} file as reported ({os.path.basename(f)})')
         for c, k in fields:
             nv = cur.get(k)
             if not (num(nv) or isinstance(nv, datetime.datetime)):
@@ -310,7 +385,7 @@ def main(base, root, calw, curw, rdate, out):
     if pf:
         P = read_pfp(pf); src = os.path.basename(pf)
         for p, pid in IDS.items():
-            if pid not in rowi or pid not in P: continue
+            if pid not in rowi or pid not in P or pid in COMPLETE: continue
             i = rowi[pid]; r = b[i]; q = P[pid]
             for c, k in (('AM','Executed_Work_Value'), ('AN','Value_of_Invoice_Paid'), ('AJ','Date_Last_Invoice_Paid')):
                 old = r[CI(c)-1]; nv = q.get(k)
@@ -483,7 +558,9 @@ def report(out, plan, notes, skipped, base, calw, curw, rd):
          f'Base: **{os.path.basename(base)}**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `{curw}`; mapping checked against `{calw}`.\n',
          f'- CWAR!B4 report date -> {rd:%d-%b-%Y}. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).',
          '- Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.',
-         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".\n',
+         '- Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".',
+         '- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned).',
+         f'- Substantial Complete, not updated: {", ".join(sorted(COMPLETE))}.\n',
          '## Summary\n', '| # | ID | Source | Plan % | Actual % |', '|---|---|---|---|---|']
     ids = []
     for x in plan:

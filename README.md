@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R01.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R01.xlsx) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R02.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R02.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
 | Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
 
@@ -13,7 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 602 match (85.8%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 620 match (88.3%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
@@ -23,6 +23,8 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - CWAR!B4 report date -> 15-Dec-2026. Hidden `old` sheet rolled to the base values of BG/BH (Weekly Delta).
 - Input cells only; formulas, charts, pivots and slicers untouched; Excel recalculates on open.
 - Finance: AM/AN/AJ from the Portfolio Financial Performance file (Master Data); supervision contracts (column D = Supervision) take every weekly field from that file; AG/AH by matching AM/AN to the WPR Invoice Log running total; AK = Gross Value of invoice number AH in the Invoice Log; AD from the WPR "FIR Value (Todate)".
+- Projects with no WPR Excel: progress from the contractor PowerPoint (Planned / Earned chart, cumulative S-curve at the report date, invoice period and FIR value on the financial slide). Plan manpower (CD) = WPR "Total Plan" (manual + non-manual planned).
+- Substantial Complete, not updated: JDH3-02-008, JDH3-02-011.
 
 ## Summary
 
@@ -32,6 +34,7 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 02 | JDH3-02-009 | WPR.xlsx → DB!AD4 | 59.69% → 60.02% | 62.70% → 63.03% |
 | 03 | KHJ1-02-007 | KHJ1-02-007_WPR53_2026-12-14.xlsx → DB!AD4 | 40.80% → 41.46% | 40.66% → 41.31% |
 | 05 | DAM3-02-007 | 00.DAM3-02-007-WPR-101-15-12-2026.xlsx → DB!AD4 | 99.64% → 99.94% | 78.83% → 79.42% |
+| 06 | DAM2-02-009 | Dammam 2_Report_SAJCO Project 15-12-2026.pptx → slide 9 S-curve "Cumm. Weekly - Acceleration Plan%" at 15/12/2026 | 96.85% → 98.38% | unchanged |
 | 07 | SUD1-02-011 | SUD1-02-011 WPR 37-14-12-2026.xlsx → DB!AD4 | 67.51% → 70.43% | 62.28% → 66.88% |
 | 08 | JDH1-02-003 | 00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx → Weekly Progress Report!V3 | 62.88% → 63.87% | 85.11% → 86.00% |
 | 09 | TAB1-02-003 | WPR 14-12-2026.xlsx → DB!AD4 | 41.25% → 41.96% | 54.37% → 55.60% |
@@ -44,7 +47,6 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 17 | MLTX-02-003 | MLTX-02-003-WPR 2026-Dec-13.xlsx → Weekly Progress Report!V3 | 95.80% → 98.30% | 74.38% → 74.76% |
 | 18 | MLTX-02-004 | 00. MLTX-02-004-WPR-33-15-12-2026.xlsx → DB!AD4 | 75.26% → 82.57% | 49.29% → 53.35% |
 | 19 | MLTX-02-005 | MLTX-02-005_WPR33-15-12-26.xlsx → DB!AD4 | 71.53% → 84.98% | 49.41% → 50.43% |
-| 20 | JDH3-02-011 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = JDH3-02-011, column Executed_Work_Value | unchanged | unchanged |
 | S | MLTX-01-100 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value | 39.17% → 45.50% | 39.17% → 45.50% |
 | S | ORG1-06-006 | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid | unchanged | unchanged |
 | S | WAS1-02-002S | PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Last_invoice | 57.27% → 59.36% | 57.27% → 59.36% |
@@ -54,10 +56,9 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 
 | # | ID | Reason |
 |---|---|---|
-| 04 | JDH3-02-008 | no readable WPR in W12 |
-| 06 | DAM2-02-009 | no readable WPR in W12 |
+| 04 | JDH3-02-008 | Substantial Complete: no weekly update |
 | 11 | DAM3-05-011 | no readable WPR in W12 |
-| 20 | JDH3-02-011 | no readable WPR in W12 |
+| 20 | JDH3-02-011 | Substantial Complete: no weekly update |
 
 ## Points to check
 
@@ -70,20 +71,20 @@ Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 - MLTX-02-004 Saudi Manpower: 4 → 8
 - MLTX-02-005 Actual Manpower: 89 → 62
 - RDH4-02-002 Quality NCRs: WPR DB!BD4 = 64 is lower than CWAR 80; not changed
-- JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 WPR as reported
+- JDH3-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (WPR.xlsx)
 - JDH3-02-009 Safe Manhours: WPR DB!EV4 = 130,820 is lower than CWAR 2,174,956; not changed
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 2,858.16 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 145.50 is not a whole number; not changed
 - DAM3-02-007 Total Manhours: WPR DB!EU4 = 323,260 is lower than CWAR 472,588; not changed
 - DAM3-02-007 Safe Manhours: WPR DB!EV4 = 323,260 is lower than CWAR 472,588; not changed
 - DAM3-02-007 Quality NCRs: WPR DB!BD4 = 38 is lower than CWAR 47; not changed
+- DAM2-02-009: no W11 WPR to verify the mapping; values taken from the W12 file as reported (Dammam 2_Report_SAJCO Project 15-12-2026.pptx)
 - TAB1-02-003 Quality NCRs: WPR DB!BD4 = 12 is lower than CWAR 13; not changed
 - TAB1-02-003 BF kept (tracked separately from BG)
 - DAMT-02-001 Quality NCRs: WPR DB!BD4 = 28 is lower than CWAR 45; not changed
 - MLTX-02-004 Total Manhours: WPR DB!EU4 = 132,050 is lower than CWAR 164,710; not changed
 - MLTX-02-004 Safe Manhours: WPR DB!EV4 = 132,050 is lower than CWAR 164,710; not changed
 - JDH3-02-009 AN: financial file value 268,959,840.19 is lower than CWAR 268,959,842.42; not changed
-- JDH3-02-011 AN: financial file value 12,870,359.16 is lower than CWAR 12,873,508.30; not changed
 - Finance (AJ, AM, AN) from PORTFOLIO FINANCIAL PERFORMANCE 17-12-2026.xlsx.
 - DAM3-02-008 AG: invoice values in the WPR Invoice Log do not add up to the approved value; not changed
 - DAM3-02-008 AH: invoice values in the WPR Invoice Log do not add up to the paid value; not changed
