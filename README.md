@@ -13,6 +13,7 @@ Updated every Thursday from the contractor weekly reports in [engmostafa2982-sud
 ## Automated vs manual CWAR (trial)
 
 - [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
+- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 602 match (85.8%)
 - [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
 
 ## Report 15-Dec-2026
