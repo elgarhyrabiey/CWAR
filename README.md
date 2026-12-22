@@ -1,20 +1,26 @@
 # CWAR — Weekly Report
 
-**Latest: 15-Dec-2026**
+**Latest: 15-Dec-2026** — folder [W12 - 17-Dec-2026](W12%20-%2017-Dec-2026)
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-15Dec2026-R07.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/CWAR-15Dec2026-R07.xlsx) |
-| CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](CWAR-sheet-15Dec2026.csv) |
-| Every changed cell | [CHANGES-15Dec2026.md](CHANGES-15Dec2026.md) |
+| Workbook (Excel) | [Download CWAR-15Dec2026-R07.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W12%20-%2017-Dec-2026/CWAR-15Dec2026-R07.xlsx) |
+| CWAR sheet (table view) | [CWAR-sheet-15Dec2026.csv](W12%20-%2017-Dec-2026/CWAR-sheet-15Dec2026.csv) |
+| Every changed cell | [CHANGES-15Dec2026.md](W12%20-%2017-Dec-2026/CHANGES-15Dec2026.md) |
 
 Updated every Thursday from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-).
 
-## Automated vs manual CWAR (trial)
+## Weekly folders
 
-- [COMPARE-08Dec2026.md](COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%)
-- [COMPARE-15Dec2026.md](COMPARE-15Dec2026.md) — 626 match (89.2%)
-- [COMPARE-trial-24Nov2026.md](COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%)
+One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automated CWAR of that week, its CHANGES and CSV, and the comparison with the manual CWAR of the same date. Earlier revisions of a week are in its `old revisions` folder. Weekly run: `python3 tools/run_week.py BASE.xlsx PROJECTS_ROOT CALIB_WEEK CUR_WEEK REPORT_DATE`.
+
+| Week | Automated CWAR | Automated vs manual |
+|---|---|---|
+| [W14 - 31-Dec-2026](W14%20-%2031-Dec-2026) | — | — |
+| [W13 - 24-Dec-2026](W13%20-%2024-Dec-2026) | — | — |
+| [W12 - 17-Dec-2026](W12%20-%2017-Dec-2026) | [CWAR-15Dec2026-R07.xlsx](W12%20-%2017-Dec-2026/CWAR-15Dec2026-R07.xlsx) | [COMPARE-15Dec2026.md](W12%20-%2017-Dec-2026/COMPARE-15Dec2026.md) — 626 match (89.2%) |
+| [W11 - 10-Dec-2026](W11%20-%2010-Dec-2026) | [CWAR-08Dec2026-R01.xlsx](W11%20-%2010-Dec-2026/CWAR-08Dec2026-R01.xlsx) | [COMPARE-08Dec2026.md](W11%20-%2010-Dec-2026/COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%) |
+| [W09 - 26-Nov-2026](W09%20-%2026-Nov-2026) | — | [COMPARE-trial-24Nov2026.md](W09%20-%2026-Nov-2026/COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%) |
 
 ## Report 15-Dec-2026
 

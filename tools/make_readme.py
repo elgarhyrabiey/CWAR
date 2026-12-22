@@ -1,33 +1,51 @@
-"""Rebuild README.md so the repo front page shows the latest CWAR report.
+"""Rebuild README.md so the repo front page shows the latest CWAR report and every weekly folder.
 usage: python3 tools/make_readme.py DDMonYYYY   (run from the repo root, e.g. 15Dec2026)"""
-import sys, datetime
+import sys, os, re, glob, datetime
+from urllib.parse import quote
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import weeks
+
+R = weeks.ROOT
 tag = sys.argv[1]; d = datetime.datetime.strptime(tag, '%d%b%Y').strftime('%d-%b-%Y')
-t = open(f'CHANGES-{tag}.md', encoding='utf8').read()
+wk = weeks.folder(tag); u = lambda p: quote(p)  # links: spaces in folder names
+t = open(os.path.join(R, wk, f'CHANGES-{tag}.md'), encoding='utf8').read()
 body = t.split('## All cell changes')[0].split('\n', 1)[1].strip()
-import glob as _gg, os as _oo
-_w = sorted(_gg.glob(_oo.path.join(_oo.path.dirname(_oo.path.abspath(__file__)), '..', f'CWAR-{tag}-R*.xlsx')))
-wbk = _oo.path.basename(_w[-1]) if _w else f'CWAR-{tag}-R00.xlsx'
+wb = weeks.latest(tag); wbk = os.path.basename(wb) if wb else f'CWAR-{tag}-R00.xlsx'
 
-import glob as _g, os as _o, re as _re
-_fs = sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'COMPARE-*.md')))
-cmp = ''
-if _fs:
-    cmp = '## Automated vs manual CWAR (trial)\n\n' + ''.join(
-        f'- [{_o.path.basename(f)}]({_o.path.basename(f)})' + (lambda m: f' — {m.group(1) or m.group(2)}' if m else '')(_re.search(r'\*\*Result: ([^*]+)\*\*|\*\*(\d+ match[^*]*)\*\*', open(f).read())) + '\n' for f in _fs) + '\n'
+def result(md):
+    m = re.search(r'\*\*Result: ([^*]+)\*\*|\*\*(\d+ match[^*]*)\*\*', open(md, encoding='utf8').read())
+    return (m.group(1) or m.group(2)) if m else ''
 
-open('README.md', 'w', encoding='utf8').write(f"""# CWAR — Weekly Report
+rows = []
+for w in reversed(weeks.week_folders()):
+    p = os.path.join(R, w)
+    cw = sorted(glob.glob(os.path.join(p, 'CWAR-*-R*.xlsx')))
+    cm = sorted(glob.glob(os.path.join(p, 'COMPARE-*.md')))
+    a = ' · '.join(f'[{os.path.basename(f)}]({u(w + "/" + os.path.basename(f))})' for f in cw) or '—'
+    c = ' · '.join(f'[{os.path.basename(f)}]({u(w + "/" + os.path.basename(f))})' + (f' — {result(f)}' if result(f) else '') for f in cm) or '—'
+    rows.append(f'| [{w}]({u(w)}) | {a} | {c} |')
 
-**Latest: {d}**
+open(os.path.join(R, 'README.md'), 'w', encoding='utf8').write(f"""# CWAR — Weekly Report
+
+**Latest: {d}** — folder [{wk}]({u(wk)})
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download {wbk}](https://github.com/elgarhyrabiey/CWAR/raw/main/{wbk}) |
-| CWAR sheet (table view) | [CWAR-sheet-{tag}.csv](CWAR-sheet-{tag}.csv) |
-| Every changed cell | [CHANGES-{tag}.md](CHANGES-{tag}.md) |
+| Workbook (Excel) | [Download {wbk}](https://github.com/elgarhyrabiey/CWAR/raw/main/{u(wk + '/' + wbk)}) |
+| CWAR sheet (table view) | [CWAR-sheet-{tag}.csv]({u(wk + '/CWAR-sheet-' + tag + '.csv')}) |
+| Every changed cell | [CHANGES-{tag}.md]({u(wk + '/CHANGES-' + tag + '.md')}) |
 
 Updated every Thursday from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-).
 
-{cmp}## Report {d}
+## Weekly folders
+
+One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automated CWAR of that week, its CHANGES and CSV, and the comparison with the manual CWAR of the same date. Earlier revisions of a week are in its `{weeks.OLD}` folder. Weekly run: `python3 tools/run_week.py BASE.xlsx PROJECTS_ROOT CALIB_WEEK CUR_WEEK REPORT_DATE`.
+
+| Week | Automated CWAR | Automated vs manual |
+|---|---|---|
+{chr(10).join(rows)}
+
+## Report {d}
 
 {body}
 """)
