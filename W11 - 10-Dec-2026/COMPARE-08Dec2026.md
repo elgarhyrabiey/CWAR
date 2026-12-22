@@ -1,6 +1,6 @@
 # Comparison — automated vs your manual CWAR, 08-Dec-2026
 
-- **Automated:** CWAR-08Dec2026-R01.xlsx, built by the script from CWAR-24Nov2026 (the 01-Dec CWAR is not in the folders), the W11 contractor reports, and PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.
+- **Automated:** CWAR-08Dec2026-automatic-R01.xlsx, built by the script from CWAR-24Nov2026 (the 01-Dec CWAR is not in the folders), the W11 contractor reports, and PORTFOLIO_FINANCIAL_PERFORMANCE_10-12-2026.
 - **Manual:** your CWAR-08Dec2026-R00.xlsx.
 - **Every difference** below says where the automated value comes from (file → sheet!cell), or why the script kept the old value.
 - **Excel version:** [COMPARE-08Dec2026.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W11%20-%2010-Dec-2026/COMPARE-08Dec2026.xlsx), with an empty "Your comment" column for your notes.

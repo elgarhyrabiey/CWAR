@@ -10,7 +10,7 @@ tag = sys.argv[1]; d = datetime.datetime.strptime(tag, '%d%b%Y').strftime('%d-%b
 wk = weeks.folder(tag); u = lambda p: quote(p)  # links: spaces in folder names
 t = open(os.path.join(R, wk, f'CHANGES-{tag}.md'), encoding='utf8').read()
 body = t.split('## All cell changes')[0].split('\n', 1)[1].strip()
-wb = weeks.latest(tag); wbk = os.path.basename(wb) if wb else f'CWAR-{tag}-R00.xlsx'
+wb = weeks.latest(tag); wbk = os.path.basename(wb) if wb else weeks.name(tag, 0)
 
 def result(md):
     m = re.search(r'\*\*Result: ([^*]+)\*\*|\*\*(\d+ match[^*]*)\*\*', open(md, encoding='utf8').read())
@@ -19,7 +19,7 @@ def result(md):
 rows = []
 for w in reversed(weeks.week_folders()):
     p = os.path.join(R, w)
-    cw = sorted(glob.glob(os.path.join(p, 'CWAR-*-R*.xlsx')))
+    cw = sorted(f for f in glob.glob(os.path.join(p, 'CWAR-*.xlsx')) if weeks.NAME.match(os.path.basename(f)))
     cm = sorted(glob.glob(os.path.join(p, 'COMPARE-*.md')))
     a = ' · '.join(f'[{os.path.basename(f)}]({u(w + "/" + os.path.basename(f))})' for f in cw) or '—'
     c = ' · '.join(f'[{os.path.basename(f)}]({u(w + "/" + os.path.basename(f))})' + (f' — {result(f)}' if result(f) else '') for f in cm) or '—'

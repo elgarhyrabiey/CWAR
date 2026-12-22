@@ -3,7 +3,7 @@
 usage: python3 tools/run_week.py BASE.xlsx PROJECTS_ROOT CALIB_WEEK CUR_WEEK REPORT_DATE
   e.g. python3 tools/run_week.py manual/CWAR-15Dec2026-manual.xlsx ../projects- W12 W13 2026-12-22
 Writes, in the week folder:
-  CWAR-<DDMonYYYY>-R<nn>.xlsx (+ .sources.json)   the automated CWAR (next revision of that date)
+  CWAR-<DDMonYYYY>-automatic-R<nn>.xlsx (+ .sources.json)   the automated CWAR (next revision of that date)
   CHANGES-<DDMonYYYY>.md, CWAR-sheet-<DDMonYYYY>.csv
   COMPARE-<DDMonYYYY>.md / .xlsx                  when manual/CWAR-<DDMonYYYY>-manual.xlsx exists
 Earlier revisions of the same date move to "<week folder>/old revisions/". README.md is rebuilt.
@@ -17,8 +17,8 @@ def main(base, root, calw, curw, rdate):
     here = os.path.dirname(os.path.abspath(__file__)); repo = weeks.ROOT
     d = os.path.join(repo, weeks.folder(rd)); os.makedirs(d, exist_ok=True)
     rev = weeks.next_rev(tag)
-    prev = [f for f in glob.glob(os.path.join(d, f'CWAR-{tag}-R*')) if f.endswith(('.xlsx', '.sources.json'))]
-    out = os.path.join(d, f'CWAR-{tag}-R{rev:02d}.xlsx')
+    prev = [f for f in glob.glob(os.path.join(d, f'CWAR-{tag}-*R*')) if f.endswith(('.xlsx', '.sources.json'))]
+    out = os.path.join(d, weeks.name(tag, rev))
     subprocess.run([sys.executable, os.path.join(here, 'cwar_update.py'), base, root, calw, curw, rdate, out], check=True)
     os.replace(out[:-5] + '.changes.md', os.path.join(d, f'CHANGES-{tag}.md'))
     os.replace(out[:-5] + '.csv', os.path.join(d, f'CWAR-sheet-{tag}.csv'))
