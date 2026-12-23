@@ -1,0 +1,216 @@
+[
+ {
+  "p": "03",
+  "id": "KHJ1-02-007",
+  "files": [
+   "KHJ1-02-007_Update_21-12-2026_Review.xlsx",
+   "KHJ1-02-007_WPR_vs_Schedule_21-12-2026.xlsx",
+   "KHJ1-02-007_WPR_email_21-12-2026.md",
+   "KHJ1-02-007_مراجعة_التقرير_الأسبوعي_21-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "03-kharj-industrial-city-infrastructure-networks/3-Baseline/All Files/ICKM01-22.Oct.2026-4.xer",
+   "prev_xer": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W12 - 17-Dec-2026/All Files/KHJ1-02-007_WPR53_2026-12-14.xer",
+   "cur_xer": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W13 - 24-Dec-2026/All Files/KHJ1-02-007_WPR53_2026-12-21.xer",
+   "prev_wpr": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W12 - 17-Dec-2026/All Files/KHJ1-02-007_WPR53_2026-12-14.xlsx",
+   "cur_wpr": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W13 - 24-Dec-2026/All Files/KHJ1-02-007_WPR54_2026-12-21.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-14",
+    "dd_cur": "2026-12-21",
+    "finish_prev": "2027-11-30",
+    "finish_cur": "2027-11-29",
+    "contract_finish": "2027-12-02",
+    "delay_prev": -2,
+    "delay_cur": -3,
+    "earned_prev": 30.85,
+    "earned_cur": 31.96,
+    "planned_cur": 41.95,
+    "neg_float": 631,
+    "min_float": -151.4
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 6,
+    "links_deleted": 3,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 352,
+    "oos": 715,
+    "oos_prev": 703,
+    "act_ne_earned": 383
+   }
+  },
+  "wpr": {
+   "checked": 19,
+   "mismatch": 5,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "07",
+  "id": "SUD1-02-011",
+  "files": [
+   "SUD1-02-011_Update_21-12-2026_Review.xlsx",
+   "SUD1-02-011_WPR_vs_Schedule_21-12-2026.xlsx",
+   "SUD1-02-011_WPR_email_21-12-2026.md",
+   "SUD1-02-011_مراجعة_التقرير_الأسبوعي_21-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "07-sudair-industrial-city-infrastructure-phase3/3-Baseline/All Files/Sudair 2 Pat2 = Infra Latest Baseline Approved..xer",
+   "prev_xer": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-02-011 UPS-Level 5-14-12-26.xer",
+   "cur_xer": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W13 - 24-Dec-2026/All Files/SUD1-02-011 UPS-Level 5-21-12-26.xer",
+   "prev_wpr": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-02-011 WPR 37-14-12-2026.xlsx",
+   "cur_wpr": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W13 - 24-Dec-2026/All Files/SUD1-02-011 WPR 38-21-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-14",
+    "dd_cur": "2026-12-21",
+    "finish_prev": "2027-09-11",
+    "finish_cur": "2027-09-18",
+    "contract_finish": "2027-07-05",
+    "delay_prev": 68,
+    "delay_cur": 75,
+    "earned_prev": 66.88,
+    "earned_cur": 67.79,
+    "planned_cur": 73.32,
+    "neg_float": 245,
+    "min_float": -76.0
+   },
+   "struct": {
+    "od": 1,
+    "links_added": 860,
+    "links_deleted": 1420,
+    "cstr": 0,
+    "rsrc_budget": 1766
+   },
+   "progress": {
+    "no_progress": 312,
+    "oos": 0,
+    "oos_prev": 0,
+    "act_ne_earned": 563
+   }
+  },
+  "wpr": {
+   "checked": 18,
+   "mismatch": 6,
+   "not_updated": [
+    "Procurement"
+   ]
+  }
+ },
+ {
+  "p": "16",
+  "id": "SUD1-05-018",
+  "files": [
+   "SUD1-05-018_Update_21-12-2026_Review.xlsx",
+   "SUD1-05-018_WPR_vs_Schedule_21-12-2026.xlsx",
+   "SUD1-05-018_WPR_email_21-12-2026.md",
+   "SUD1-05-018_مراجعة_التقرير_الأسبوعي_21-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "16-sudair-sar-passenger-station/3-Baseline/All Files/SUD1-05-018 - Sudair SAR Railway Baseline 7.26.26.xer",
+   "prev_xer": "16-sudair-sar-passenger-station/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-05-018-14-12-26.xer",
+   "cur_xer": "16-sudair-sar-passenger-station/4-Weekly update/W13 - 24-Dec-2026/All Files/SUD1-05-018-21-12-26.xer",
+   "prev_wpr": "16-sudair-sar-passenger-station/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-05-018 WPR 28 -14-12-2026.xlsx",
+   "cur_wpr": "16-sudair-sar-passenger-station/4-Weekly update/W13 - 24-Dec-2026/All Files/SUD1-05-018 WPR 29 -21-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-14",
+    "dd_cur": "2026-12-21",
+    "finish_prev": "2028-01-06",
+    "finish_cur": "2028-01-13",
+    "contract_finish": "2027-08-06",
+    "delay_prev": 153,
+    "delay_cur": 160,
+    "earned_prev": 29.04,
+    "earned_cur": 29.6,
+    "planned_cur": 55.67,
+    "neg_float": 314,
+    "min_float": -138.0
+   },
+   "struct": {
+    "od": 147,
+    "links_added": 533,
+    "links_deleted": 915,
+    "cstr": 0,
+    "rsrc_budget": 2767
+   },
+   "progress": {
+    "no_progress": 57,
+    "oos": 0,
+    "oos_prev": 1,
+    "act_ne_earned": 105
+   }
+  },
+  "wpr": {
+   "checked": 18,
+   "mismatch": 3,
+   "not_updated": [
+    "Procurement"
+   ]
+  }
+ },
+ {
+  "p": "18",
+  "id": "MLTX-02-004",
+  "files": [
+   "MLTX-02-004_Update_22-12-2026_Review.xlsx",
+   "MLTX-02-004_WPR_vs_Schedule_22-12-2026.xlsx",
+   "MLTX-02-004_WPR_email_22-12-2026.md",
+   "MLTX-02-004_مراجعة_التقرير_الأسبوعي_22-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "18-stadiums-initiative-western-region/3-Baseline/All Files/1.MLTX-02-004 - B1.xer",
+   "prev_xer": "18-stadiums-initiative-western-region/4-Weekly update/W12 - 17-Dec-2026/All Files/2. MLTX-02-004-UPS-33-15-12-2026.xer",
+   "cur_xer": "18-stadiums-initiative-western-region/4-Weekly update/W13 - 24-Dec-2026/All Files/2. MLTX-02-004-UPS-34-22-12-2026.xer",
+   "prev_wpr": "18-stadiums-initiative-western-region/4-Weekly update/W12 - 17-Dec-2026/All Files/00. MLTX-02-004-WPR-33-15-12-2026.xlsx",
+   "cur_wpr": "18-stadiums-initiative-western-region/4-Weekly update/W13 - 24-Dec-2026/All Files/00. MLTX-02-004-WPR-34-22-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-15",
+    "dd_cur": "2026-12-22",
+    "finish_prev": "2027-05-29",
+    "finish_cur": "2027-06-05",
+    "contract_finish": "2027-01-25",
+    "delay_prev": 124,
+    "delay_cur": 131,
+    "earned_prev": 53.35,
+    "earned_cur": 57.67,
+    "planned_cur": 88.79,
+    "neg_float": 168,
+    "min_float": -105.0
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 124,
+    "links_deleted": 536,
+    "cstr": 0,
+    "rsrc_budget": 2
+   },
+   "progress": {
+    "no_progress": 3,
+    "oos": 0,
+    "oos_prev": 0,
+    "act_ne_earned": 0
+   }
+  },
+  "wpr": {
+   "checked": 22,
+   "mismatch": 7,
+   "not_updated": [
+    "Procurement"
+   ]
+  }
+ }
+]
