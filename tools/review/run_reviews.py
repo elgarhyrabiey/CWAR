@@ -10,8 +10,10 @@ import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile, tracebac
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import cwar_update as CU  # IDS, COMPLETE, find_wpr
+import publish_md as PM
+from urllib.parse import quote
 
 PY = [sys.executable, '-I']
 RECALC = next((p for p in ('/mnt/skills/public/xlsx/scripts/recalc.py',) + tuple(glob.glob('/root/.claude/skills/synced/*/xlsx/scripts/recalc.py')) if os.path.exists(p)), None)
@@ -104,8 +106,11 @@ def run_project(root, p, pw, cw, outroot, tmp):
         if r.returncode == 0:
             res['files'].append(os.path.basename(f)); n = pages(f, tmp)
             if n != 1: res['notes'].append(f'one-page review prints on {n} pages')
+            pdf = os.path.join(tmp, os.path.splitext(os.path.basename(f))[0] + '.pdf')
+            if os.path.exists(pdf): shutil.move(pdf, os.path.splitext(f)[0] + '.pdf'); res['files'].append(os.path.basename(os.path.splitext(f)[0] + '.pdf'))
         else:
             res['notes'].append('one-page review failed: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:160])
+    PM.project(REPO, out, res, p6, wp, os.path.basename(outroot))
     return res
 
 AR_ST = lambda r: 'مرفوض' if r.get('p6') and (sum(r['p6']['struct'].values()) or r['p6']['progress']['oos']) else 'بملاحظات' if r.get('wpr', {}).get('mismatch') else 'مقبول' if r.get('files') else '—'
@@ -117,13 +122,16 @@ def readme(outroot, cw, pw, results):
          '- `<ID>_Update_<date>_Review.xlsx`: P6 update vs previous update vs approved baseline (p6-weekly-update-review).',
          '- `<ID>_WPR_vs_Schedule_<date>.xlsx` and `<ID>_WPR_email_<date>.md`: the WPR checked against the P6 update and itself (wpr-vs-schedule-check).',
          '- `<ID>_مراجعة_التقرير_الأسبوعي_<date>.xlsx`: one A4 page for the MODON PM (wpr-one-page-review).', '',
-         '| # | Project | Data date | Finish | Delay (days) | Earned / planned % | OD / links +/- | OOS (prev → cur) | WPR mismatches | Sheets not updated | Notes |',
-         '|---|---|---|---|---|---|---|---|---|---|---|']
+         'Click a project to see its review on GitHub; PDF / Excel open or download directly.', '',
+         '| # | Project | One page (PDF) | Download Excel | Data date | Finish | Delay (days) | Earned / planned % | OD / links +/- | OOS (prev → cur) | WPR mismatches | Sheets not updated | Notes |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in results:
         p6, wp = r.get('p6'), r.get('wpr')
         st = p6['status'] if p6 else {}
         L.append('| ' + ' | '.join(str(x) for x in (
             r['p'], f"[{r['id']}](<{r['p']}-{r['id']}/>)" if r.get('files') else r['id'],
+            ' '.join(f"[PDF]({PM.raw(REPO, os.path.join(outroot, r['p'] + '-' + r['id'], x))})" for x in r.get('files', []) if x.endswith('.pdf')) or '—',
+            ' '.join(f"[{'one page' if 'مراجعة' in x else 'P6' if '_Update_' in x else 'WPR'}]({PM.raw(REPO, os.path.join(outroot, r['p'] + '-' + r['id'], x))})" for x in r.get('files', []) if x.endswith('.xlsx')) or '—',
             st.get('dd_cur', '—'), st.get('finish_cur', '—'), st.get('delay_cur', '—'),
             f"{st['earned_cur']} / {st['planned_cur']}" if p6 else '—',
             f"{p6['struct']['od']} / +{p6['struct']['links_added']} -{p6['struct']['links_deleted']}" if p6 else '—',
@@ -134,6 +142,7 @@ def readme(outroot, cw, pw, results):
     L += ['', 'Rerun: `python3 tools/review/run_reviews.py <PROJECTS- clone> ' + f'{pw} {cw}`', '']
     open(os.path.join(outroot, 'README.md'), 'w', encoding='utf-8').write('\n'.join(L))
     json.dump(results, open(os.path.join(outroot, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    PM.root(REPO)
 
 def main():
     ap = argparse.ArgumentParser()
