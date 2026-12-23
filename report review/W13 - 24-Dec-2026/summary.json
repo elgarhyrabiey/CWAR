@@ -26,8 +26,8 @@
     "contract_finish": "2027-12-02",
     "delay_prev": -2,
     "delay_cur": -3,
-    "earned_prev": 30.85,
-    "earned_cur": 31.96,
+    "earned_prev": 41.31,
+    "earned_cur": 41.93,
     "planned_cur": 41.95,
     "neg_float": 631,
     "min_float": -151.4
@@ -43,12 +43,12 @@
     "no_progress": 352,
     "oos": 715,
     "oos_prev": 703,
-    "act_ne_earned": 383
+    "act_ne_earned": 0
    }
   },
   "wpr": {
-   "checked": 19,
-   "mismatch": 5,
+   "checked": 18,
+   "mismatch": 3,
    "not_updated": []
   }
  },

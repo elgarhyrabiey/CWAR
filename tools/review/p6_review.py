@@ -34,6 +34,20 @@ def load(path):
     rs = {r['rsrc_id']: r for r in t['RSRC']['rows']}
     A = {(id2[r['task_id']], rs.get(r['rsrc_id'], {}).get('rsrc_short_name')): dict(r, rname=rs.get(r['rsrc_id'], {}).get('rsrc_name'))
          for r in t['TASKRSRC']['rows'] if r['task_id'] in id2}
+    # activity % complete as P6 uses it: by the activity's percent complete type (physical, duration or units),
+    # not always the physical % field (unused, often 0, on duration-type activities)
+    ua, ur = collections.defaultdict(float), collections.defaultdict(float)
+    for (c, _), x in A.items():
+        ua[c] += float(x.get('act_reg_qty') or 0) + float(x.get('act_ot_qty') or 0); ur[c] += float(x.get('remain_qty') or 0)
+    for c, r in T.items():
+        r['pct_phys'] = r['pct']
+        if r['status_code'] == 'TK_Complete': r['pct'] = 100.0
+        elif r['status_code'] == 'TK_NotStart' and r.get('complete_pct_type') != 'CP_Phys': r['pct'] = 0.0
+        elif r.get('complete_pct_type') == 'CP_Drtn':
+            o = float(r['target_drtn_hr_cnt'] or 0)
+            r['pct'] = max(0.0, min(100.0, 100 * (1 - float(r['remain_drtn_hr_cnt'] or 0) / o))) if o else 0.0
+        elif r.get('complete_pct_type') == 'CP_Units':
+            r['pct'] = 100 * ua[c] / (ua[c] + ur[c]) if ua[c] + ur[c] else 0.0
     P = t['PROJECT']['rows'][0]
     return dict(T=T, R=R, A=A, dd=P['last_recalc_date'], fin=P['scd_end_date'], plan_end=P['plan_end_date'],
                 name=P['proj_short_name'], cal={c['clndr_name']: (c.get('day_hr_cnt'), frozenset(re.findall(r'\(d\|(\d+)\)', c.get('clndr_data') or ''))) for c in cal.values()},
