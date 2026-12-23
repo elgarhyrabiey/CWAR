@@ -70,12 +70,14 @@ def root(repo):
     L = ['# Report review – المراجعة الأسبوعية للتقارير', '',
          'مراجعة أسبوعية لتحديث Primavera P6 والتقرير الأسبوعي لكل مشروع مقارنة بالجدول الأساسي المعتمد والأسبوع السابق.', '',
          'افتح الأسبوع ثم المشروع: كل مشروع له صفحة تعرض المراجعة وروابط تنزيل الملفات.', '',
-         '| الأسبوع | عدد المشاريع | تنزيل الصفحة الواحدة (PDF) لكل المشاريع |', '|---|---|---|']
+         '| الأسبوع | أهم الملاحظات (PDF) | عدد المشاريع | تنزيل الصفحة الواحدة (PDF) لكل المشاريع |', '|---|---|---|---|']
     for wk in sorted((d for d in os.listdir(top) if os.path.isdir(os.path.join(top, d))), reverse=True):
         projs = sorted(d for d in os.listdir(os.path.join(top, wk)) if os.path.isdir(os.path.join(top, wk, d)))
         links = []
         for p in projs:
             pdf = glob.glob(os.path.join(top, wk, p, '*.pdf'))
             if pdf: links.append(f'[{p[:2]}]({raw(repo, pdf[0])})')
-        L.append(f'| [{wk}](<{quote(wk)}/>) | {len(projs)} | {" ".join(links) or "—"} |')
+        hl = glob.glob(os.path.join(top, wk, 'أهم_الملاحظات_*.pdf'))
+        hlt = f'[عرض]({view(repo, hl[0])}) / [تنزيل]({raw(repo, hl[0])})' if hl else '—'
+        L.append(f'| [{wk}](<{quote(wk)}/>) | {hlt} | {len(projs)} | {" ".join(links) or "—"} |')
     open(os.path.join(top, 'README.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')

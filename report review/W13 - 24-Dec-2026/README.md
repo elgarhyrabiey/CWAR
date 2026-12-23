@@ -8,6 +8,8 @@ Each project folder has:
 - `<ID>_WPR_vs_Schedule_<date>.xlsx` and `<ID>_WPR_email_<date>.md`: the WPR checked against the P6 update and itself (wpr-vs-schedule-check).
 - `<ID>_مراجعة_التقرير_الأسبوعي_<date>.xlsx`: one A4 page for the MODON PM (wpr-one-page-review).
 
+**أهم الملاحظات (PDF):** [عرض](https://github.com/elgarhyrabiey/CWAR/blob/main/report%20review/W13%20-%2024-Dec-2026/%D8%A3%D9%87%D9%85_%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA_W13.pdf) | [تنزيل](https://github.com/elgarhyrabiey/CWAR/raw/main/report%20review/W13%20-%2024-Dec-2026/%D8%A3%D9%87%D9%85_%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA_W13.pdf)
+
 Click a project to see its review on GitHub; PDF / Excel open or download directly.
 
 | # | Project | One page (PDF) | Download Excel | Data date | Finish | Delay (days) | Earned / planned % | OD / links +/- | OOS (prev → cur) | WPR mismatches | Sheets not updated | Notes |

@@ -41,6 +41,7 @@
    },
    "progress": {
     "no_progress": 352,
+    "active_both": 367,
     "oos": 715,
     "oos_prev": 703,
     "act_ne_earned": 0
@@ -50,7 +51,35 @@
    "checked": 18,
    "mismatch": 3,
    "not_updated": []
-  }
+  },
+  "key": [
+   [
+    "h",
+    "تعديلات غير معتمدة على الجدول الأساسي: إضافة <bdi class=\"n\" dir=\"ltr\">6</bdi> وحذف <bdi class=\"n\" dir=\"ltr\">3</bdi> علاقة منطقية"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">715</bdi> حالة تنفيذ خارج التسلسل (الأسبوع السابق <bdi class=\"n\" dir=\"ltr\">703</bdi>)"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">631</bdi> نشاطا بفائض زمني سالب، أقل فائض <bdi class=\"n\" dir=\"ltr\">-151</bdi> يوما"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">464</bdi> نشاطا تواريخها غير ناتجة عن العلاقات المنطقية، وتاريخ الانتهاء غير موثوق"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">352</bdi> نشاطا جاريا من <bdi class=\"n\" dir=\"ltr\">367</bdi> بدون تقدم ولم تتغير مدتها المتبقية"
+   ],
+   [
+    "m",
+    "إحصائيات الأنشطة في التقرير غير مطابقة للجدول الزمني: أنشطة لم تبدأ <bdi class=\"n\" dir=\"ltr\">1503</bdi> مقابل <bdi class=\"n\" dir=\"ltr\">1484</bdi>، أنشطة جارية <bdi class=\"n\" dir=\"ltr\">379</bdi> مقابل <bdi class=\"n\" dir=\"ltr\">383</bdi>، أنشطة مكتملة <bdi class=\"n\" dir=\"ltr\">3995</bdi> مقابل <bdi class=\"n\" dir=\"ltr\">4010</bdi>"
+   ]
+  ],
+  "verdict": "مرفوض",
+  "pname": "Development Industrial City-Alkharj"
  },
  {
   "p": "07",
@@ -94,6 +123,7 @@
    },
    "progress": {
     "no_progress": 312,
+    "active_both": 401,
     "oos": 0,
     "oos_prev": 0,
     "act_ne_earned": 563
@@ -105,7 +135,47 @@
    "not_updated": [
     "Procurement"
    ]
-  }
+  },
+  "key": [
+   [
+    "h",
+    "تأخير <bdi class=\"n\" dir=\"ltr\">75</bdi> يوما عن تاريخ الانتهاء التعاقدي <bdi class=\"n\" dir=\"ltr\">05-07-2027</bdi>، وتاريخ الانتهاء المتوقع <bdi class=\"n\" dir=\"ltr\">18-09-2027</bdi>، بزيادة <bdi class=\"n\" dir=\"ltr\">7</bdi> يوما عن الأسبوع السابق"
+   ],
+   [
+    "h",
+    "تعديلات غير معتمدة على الجدول الأساسي: تعديل المدد الأصلية لعدد <bdi class=\"n\" dir=\"ltr\">1</bdi> نشاطا، إضافة <bdi class=\"n\" dir=\"ltr\">860</bdi> وحذف <bdi class=\"n\" dir=\"ltr\">1420</bdi> علاقة منطقية، تعديل كميات الموارد في <bdi class=\"n\" dir=\"ltr\">1766</bdi> تخصيصا"
+   ],
+   [
+    "h",
+    "<bdi class=\"n\" dir=\"ltr\">4</bdi> معلما في التقرير بتواريخ غير مطابقة للجدول الزمني"
+   ],
+   [
+    "m",
+    "الإنجاز الفعلي <bdi class=\"n\" dir=\"ltr\">67.8%</bdi> مقابل مخطط <bdi class=\"n\" dir=\"ltr\">73.3%</bdi> بانحراف <bdi class=\"n\" dir=\"ltr\">5.5</bdi> نقطة"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">245</bdi> نشاطا بفائض زمني سالب، أقل فائض <bdi class=\"n\" dir=\"ltr\">-76</bdi> يوما"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">312</bdi> نشاطا جاريا من <bdi class=\"n\" dir=\"ltr\">401</bdi> بدون تقدم ولم تتغير مدتها المتبقية"
+   ],
+   [
+    "m",
+    "الساعات الفعلية لا تساوي الساعات المكتسبة في <bdi class=\"n\" dir=\"ltr\">563</bdi> نشاطا"
+   ],
+   [
+    "m",
+    "الإنجاز الفيزيائي المكتسب: نسبة الإنجاز الفيزيائي لا تطابق الجدول الزمني"
+   ],
+   [
+    "m",
+    "ملفات غير محدثة مقارنة بالتقرير السابق: ملف المشتريات"
+   ]
+  ],
+  "verdict": "مرفوض",
+  "pname": "Infrastructure Network Development Project in Sudair City for Industry and Business - Phase Two - Part Two"
  },
  {
   "p": "16",
@@ -149,6 +219,7 @@
    },
    "progress": {
     "no_progress": 57,
+    "active_both": 120,
     "oos": 0,
     "oos_prev": 1,
     "act_ne_earned": 105
@@ -160,7 +231,51 @@
    "not_updated": [
     "Procurement"
    ]
-  }
+  },
+  "key": [
+   [
+    "h",
+    "تأخير <bdi class=\"n\" dir=\"ltr\">160</bdi> يوما عن تاريخ الانتهاء التعاقدي <bdi class=\"n\" dir=\"ltr\">06-08-2027</bdi>، وتاريخ الانتهاء المتوقع <bdi class=\"n\" dir=\"ltr\">13-01-2028</bdi>، بزيادة <bdi class=\"n\" dir=\"ltr\">7</bdi> يوما عن الأسبوع السابق"
+   ],
+   [
+    "h",
+    "الإنجاز الفعلي <bdi class=\"n\" dir=\"ltr\">29.6%</bdi> مقابل مخطط <bdi class=\"n\" dir=\"ltr\">55.7%</bdi> بانحراف <bdi class=\"n\" dir=\"ltr\">26.1</bdi> نقطة"
+   ],
+   [
+    "h",
+    "تعديلات غير معتمدة على الجدول الأساسي: تعديل المدد الأصلية لعدد <bdi class=\"n\" dir=\"ltr\">147</bdi> نشاطا، إضافة <bdi class=\"n\" dir=\"ltr\">533</bdi> وحذف <bdi class=\"n\" dir=\"ltr\">915</bdi> علاقة منطقية، إضافة <bdi class=\"n\" dir=\"ltr\">1</bdi> وحذف <bdi class=\"n\" dir=\"ltr\">1</bdi> نشاط، تغيير تقويم <bdi class=\"n\" dir=\"ltr\">854</bdi> نشاطا، تعديل كميات الموارد في <bdi class=\"n\" dir=\"ltr\">2767</bdi> تخصيصا"
+   ],
+   [
+    "h",
+    "اختفاء حالات التنفيذ خارج التسلسل (من <bdi class=\"n\" dir=\"ltr\">1</bdi> إلى صفر) مع حذف <bdi class=\"n\" dir=\"ltr\">915</bdi> علاقة، أي معالجتها بتعديل العلاقات وليس بتصحيح بيانات التقدم"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">314</bdi> نشاطا بفائض زمني سالب، أقل فائض <bdi class=\"n\" dir=\"ltr\">-138</bdi> يوما"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">57</bdi> نشاطا جاريا من <bdi class=\"n\" dir=\"ltr\">120</bdi> بدون تقدم ولم تتغير مدتها المتبقية"
+   ],
+   [
+    "m",
+    "الساعات الفعلية لا تساوي الساعات المكتسبة في <bdi class=\"n\" dir=\"ltr\">105</bdi> نشاطا"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">1</bdi> معلما في التقرير بتواريخ غير مطابقة للجدول الزمني"
+   ],
+   [
+    "m",
+    "إجمالي العمالة (مخطط / فعلي): العمالة الفعلية أقل من المخطط بنسبة ‎75%‎"
+   ],
+   [
+    "m",
+    "ملفات غير محدثة مقارنة بالتقرير السابق: ملف المشتريات"
+   ]
+  ],
+  "verdict": "مرفوض",
+  "pname": "Construction of a SAR Train Passenger Drop-Off Station in Sudair"
  },
  {
   "p": "18",
@@ -204,6 +319,7 @@
    },
    "progress": {
     "no_progress": 3,
+    "active_both": 6,
     "oos": 0,
     "oos_prev": 0,
     "act_ne_earned": 0
@@ -215,6 +331,54 @@
    "not_updated": [
     "Procurement"
    ]
-  }
+  },
+  "key": [
+   [
+    "h",
+    "تأخير <bdi class=\"n\" dir=\"ltr\">131</bdi> يوما عن تاريخ الانتهاء التعاقدي <bdi class=\"n\" dir=\"ltr\">25-01-2027</bdi>، وتاريخ الانتهاء المتوقع <bdi class=\"n\" dir=\"ltr\">05-06-2027</bdi>، بزيادة <bdi class=\"n\" dir=\"ltr\">7</bdi> يوما عن الأسبوع السابق"
+   ],
+   [
+    "h",
+    "الإنجاز الفعلي <bdi class=\"n\" dir=\"ltr\">57.7%</bdi> مقابل مخطط <bdi class=\"n\" dir=\"ltr\">88.8%</bdi> بانحراف <bdi class=\"n\" dir=\"ltr\">31.1</bdi> نقطة"
+   ],
+   [
+    "h",
+    "تعديلات غير معتمدة على الجدول الأساسي: إضافة <bdi class=\"n\" dir=\"ltr\">124</bdi> وحذف <bdi class=\"n\" dir=\"ltr\">536</bdi> علاقة منطقية، تعديل كميات الموارد في <bdi class=\"n\" dir=\"ltr\">2</bdi> تخصيصا"
+   ],
+   [
+    "h",
+    "التأخير في التقرير <bdi class=\"n\" dir=\"ltr\">-0.3</bdi> يوما بينما الجدول الزمني <bdi class=\"n\" dir=\"ltr\">131</bdi> يوما"
+   ],
+   [
+    "h",
+    "<bdi class=\"n\" dir=\"ltr\">3</bdi> معلما في التقرير بتواريخ غير مطابقة للجدول الزمني"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">168</bdi> نشاطا بفائض زمني سالب، أقل فائض <bdi class=\"n\" dir=\"ltr\">-105</bdi> يوما"
+   ],
+   [
+    "m",
+    "<bdi class=\"n\" dir=\"ltr\">3</bdi> نشاطا جاريا من <bdi class=\"n\" dir=\"ltr\">6</bdi> بدون تقدم ولم تتغير مدتها المتبقية"
+   ],
+   [
+    "m",
+    "إجمالي العمالة (مخطط / فعلي): العمالة الفعلية أقل من المخطط بنسبة ‎56%‎"
+   ],
+   [
+    "m",
+    "أخطاء معادلات في الملف الرئيسي: خلايا بها أخطاء معادلات"
+   ],
+   [
+    "m",
+    "أخطاء معادلات في ملف Kutools_Chart: خلايا بها أخطاء معادلات"
+   ],
+   [
+    "m",
+    "ملفات غير محدثة مقارنة بالتقرير السابق: ملف المشتريات"
+   ]
+  ],
+  "verdict": "مرفوض",
+  "pname": "Playground Initiative for Western Region (Asir - Jazan - Jeddah)"
  }
 ]

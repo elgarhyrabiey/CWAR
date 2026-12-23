@@ -13,6 +13,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import cwar_update as CU  # IDS, COMPLETE, find_wpr
 import publish_md as PM
+import highlights as HL
 from urllib.parse import quote
 
 PY = [sys.executable, '-I']
@@ -77,7 +78,7 @@ def run_project(root, p, pw, cw, outroot, tmp):
             e = recalc(f); res['files'].append(os.path.basename(f))
             if e not in (0, None): res['notes'].append(f'P6 review recalc: {e}')
             res['p6'] = dict(status=p6['status'], struct={k: p6['struct'][k] for k in ('od', 'links_added', 'links_deleted', 'cstr', 'rsrc_budget')},
-                             progress={k: p6['progress'][k] for k in ('no_progress', 'oos', 'oos_prev', 'act_ne_earned')})
+                             progress={k: p6['progress'][k] for k in ('no_progress', 'active_both', 'oos', 'oos_prev', 'act_ne_earned')})
         else:
             res['notes'].append('P6 review failed: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:160])
     else:
@@ -110,6 +111,7 @@ def run_project(root, p, pw, cw, outroot, tmp):
             if os.path.exists(pdf): shutil.move(pdf, os.path.splitext(f)[0] + '.pdf'); res['files'].append(os.path.basename(os.path.splitext(f)[0] + '.pdf'))
         else:
             res['notes'].append('one-page review failed: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:160])
+    res['key'] = HL.points(p6, wp, res); res['verdict'] = HL.verdict(p6, wp); res['pname'] = (wp.get('s') or {}).get('pname') or ''
     PM.project(REPO, out, res, p6, wp, os.path.basename(outroot))
     return res
 
@@ -122,6 +124,7 @@ def readme(outroot, cw, pw, results):
          '- `<ID>_Update_<date>_Review.xlsx`: P6 update vs previous update vs approved baseline (p6-weekly-update-review).',
          '- `<ID>_WPR_vs_Schedule_<date>.xlsx` and `<ID>_WPR_email_<date>.md`: the WPR checked against the P6 update and itself (wpr-vs-schedule-check).',
          '- `<ID>_مراجعة_التقرير_الأسبوعي_<date>.xlsx`: one A4 page for the MODON PM (wpr-one-page-review).', '',
+         f"**أهم الملاحظات (PDF):** [عرض]({PM.view(REPO, os.path.join(outroot, 'أهم_الملاحظات_' + cw + '.pdf'))}) | [تنزيل]({PM.raw(REPO, os.path.join(outroot, 'أهم_الملاحظات_' + cw + '.pdf'))})", '',
          'Click a project to see its review on GitHub; PDF / Excel open or download directly.', '',
          '| # | Project | One page (PDF) | Download Excel | Data date | Finish | Delay (days) | Earned / planned % | OD / links +/- | OOS (prev → cur) | WPR mismatches | Sheets not updated | Notes |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -142,6 +145,8 @@ def readme(outroot, cw, pw, results):
     L += ['', 'Rerun: `python3 tools/review/run_reviews.py <PROJECTS- clone> ' + f'{pw} {cw}`', '']
     open(os.path.join(outroot, 'README.md'), 'w', encoding='utf-8').write('\n'.join(L))
     json.dump(results, open(os.path.join(outroot, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    try: HL.build(outroot)
+    except Exception as e: print('highlights PDF failed:', e)
     PM.root(REPO)
 
 def main():
