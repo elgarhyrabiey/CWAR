@@ -45,6 +45,10 @@ One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automa
 |---|---|---|
 {chr(10).join(rows)}
 
+## Report review
+
+Weekly review of each contractor's P6 update and WPR against the approved baseline and last week, in [report review]({u('report review')}): one folder per week (`report review/W12 - 17-Dec-2026/<NN-ProjectID>/`), each with the P6 update review, the WPR vs schedule check with its contractor email, and the one-page review for the PM. Weekly run: `python3 tools/review/run_reviews.py PROJECTS_ROOT PREV_WEEK CUR_WEEK`.
+
 ## Report {d}
 
 {body}

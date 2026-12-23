@@ -22,6 +22,10 @@ One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automa
 | [W11 - 10-Dec-2026](W11%20-%2010-Dec-2026) | [CWAR-08Dec2026-automatic-R01.xlsx](W11%20-%2010-Dec-2026/CWAR-08Dec2026-automatic-R01.xlsx) | [COMPARE-08Dec2026.md](W11%20-%2010-Dec-2026/COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%) |
 | [W09 - 26-Nov-2026](W09%20-%2026-Nov-2026) | — | [COMPARE-trial-24Nov2026.md](W09%20-%2026-Nov-2026/COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%) |
 
+## Report review
+
+Weekly review of each contractor's P6 update and WPR against the approved baseline and last week, in [report review](report%20review): one folder per week (`report review/W12 - 17-Dec-2026/<NN-ProjectID>/`), each with the P6 update review, the WPR vs schedule check with its contractor email, and the one-page review for the PM. Weekly run: `python3 tools/review/run_reviews.py PROJECTS_ROOT PREV_WEEK CUR_WEEK`.
+
 ## Report 15-Dec-2026
 
 Base: **CWAR-08Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-sudo/PROJECTS- folder `W12`; mapping checked against `W11`.

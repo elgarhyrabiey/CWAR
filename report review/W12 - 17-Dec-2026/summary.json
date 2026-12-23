@@ -1,0 +1,929 @@
+[
+ {
+  "p": "01",
+  "id": "RDH4-02-002",
+  "files": [
+   "RDH4-02-002_WPR_vs_Schedule_W12.xlsx",
+   "RDH4-02-002_WPR_email_W12.md",
+   "RDH4-02-002_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [
+   "P6 review skipped: missing W11 XER, W12 XER"
+  ],
+  "inputs": {
+   "baseline": "01-riyadh-4th-industrial-city-infrastructure-networks/3-Baseline/All Files/RHD4-02-002-RVSD01_REV01-6-27-10.xer",
+   "prev_xer": null,
+   "cur_xer": null,
+   "prev_wpr": "01-riyadh-4th-industrial-city-infrastructure-networks/4-Weekly update/W11 - 10-Dec-2026/All Files/RHD4- WPR#15 2026-12-07.xlsx",
+   "cur_wpr": "01-riyadh-4th-industrial-city-infrastructure-networks/4-Weekly update/W12 - 17-Dec-2026/All Files/RDH4-02-002-WPR #54 - 14-12-2026.xlsx"
+  },
+  "wpr": {
+   "checked": 5,
+   "mismatch": 1,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "02",
+  "id": "JDH3-02-009",
+  "files": [
+   "JDH3-02-009_Update_14-12-2026_Review.xlsx",
+   "JDH3-02-009_WPR_vs_Schedule_14-12-2026.xlsx",
+   "JDH3-02-009_WPR_email_14-12-2026.md",
+   "JDH3-02-009_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [
+   "no W11 WPR: sheet update status not checked"
+  ],
+  "inputs": {
+   "baseline": "009-RVSD03-REV02-1.xer",
+   "prev_xer": "009_wpr84_2026-12-07.xer",
+   "cur_xer": "009_wpr85_2026-12-14.xer",
+   "prev_wpr": null,
+   "cur_wpr": "02-jeddah-3rd-industrial-city-infrastructure/4-Weekly update/W12 - 17-Dec-2026/All Files/WPR.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2028-03-19",
+    "finish_cur": "2028-03-21",
+    "contract_finish": "2028-03-15",
+    "delay_prev": 4,
+    "delay_cur": 6,
+    "earned_prev": 62.7,
+    "earned_cur": 63.03,
+    "planned_cur": 60.51,
+    "neg_float": 0,
+    "min_float": 0
+   },
+   "struct": {
+    "od": 1582,
+    "links_added": 2031,
+    "links_deleted": 1983,
+    "cstr": 0,
+    "rsrc_budget": 566
+   },
+   "progress": {
+    "no_progress": 255,
+    "oos": 0,
+    "oos_prev": 0,
+    "act_ne_earned": 0
+   }
+  },
+  "wpr": {
+   "checked": 16,
+   "mismatch": 8,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "03",
+  "id": "KHJ1-02-007",
+  "files": [
+   "KHJ1-02-007_Update_14-12-2026_Review.xlsx",
+   "KHJ1-02-007_WPR_vs_Schedule_14-12-2026.xlsx",
+   "KHJ1-02-007_WPR_email_14-12-2026.md",
+   "KHJ1-02-007_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "03-kharj-industrial-city-infrastructure-networks/3-Baseline/All Files/ICKM01-22.Oct.2026-4.xer",
+   "prev_xer": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W11 - 10-Dec-2026/All Files/KHJ1-02-007_WPR51_2026-12-07.xer",
+   "cur_xer": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W12 - 17-Dec-2026/All Files/KHJ1-02-007_WPR53_2026-12-14.xer",
+   "prev_wpr": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W11 - 10-Dec-2026/All Files/KHJ1-02-007_WPR52_2026-12-07.xlsx",
+   "cur_wpr": "03-kharj-industrial-city-infrastructure-networks/4-Weekly update/W12 - 17-Dec-2026/All Files/KHJ1-02-007_WPR53_2026-12-14.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2027-11-23",
+    "finish_cur": "2027-11-30",
+    "contract_finish": "2027-12-02",
+    "delay_prev": -9,
+    "delay_cur": -2,
+    "earned_prev": 30.15,
+    "earned_cur": 30.85,
+    "planned_cur": 41.47,
+    "neg_float": 599,
+    "min_float": -145.4
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 6,
+    "links_deleted": 3,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 364,
+    "oos": 703,
+    "oos_prev": 725,
+    "act_ne_earned": 380
+   }
+  },
+  "wpr": {
+   "checked": 19,
+   "mismatch": 4,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "05",
+  "id": "DAM3-02-007",
+  "files": [
+   "DAM3-02-007_Update_15-12-2026_Review.xlsx",
+   "DAM3-02-007_WPR_vs_Schedule_15-12-2026.xlsx",
+   "DAM3-02-007_WPR_email_15-12-2026.md",
+   "DAM3-02-007_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "05-dammam-3rd-industrial-city-phase2-part2-zone-j/3-Baseline/All Files/MOD3-J-2769-BL01-R01-106-Baseline.xer",
+   "prev_xer": "05-dammam-3rd-industrial-city-phase2-part2-zone-j/4-Weekly update/W11 - 10-Dec-2026/All Files/03.DAM3-02-007-UPS Level 5 -08-12-2026.xer",
+   "cur_xer": "05-dammam-3rd-industrial-city-phase2-part2-zone-j/4-Weekly update/W12 - 17-Dec-2026/All Files/03.DAM3-02-007-UPS Level 5 -15-12-2026.xer",
+   "prev_wpr": "05-dammam-3rd-industrial-city-phase2-part2-zone-j/4-Weekly update/W11 - 10-Dec-2026/All Files/00.DAM3-02-007-WPR-100-08-12-2026.xlsx",
+   "cur_wpr": "05-dammam-3rd-industrial-city-phase2-part2-zone-j/4-Weekly update/W12 - 17-Dec-2026/All Files/00.DAM3-02-007-WPR-101-15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-10-17",
+    "finish_cur": "2027-09-22",
+    "contract_finish": "2027-01-12",
+    "delay_prev": 278,
+    "delay_cur": 253,
+    "earned_prev": 78.39,
+    "earned_cur": 79.42,
+    "planned_cur": 99.95,
+    "neg_float": 528,
+    "min_float": -210.0
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 111,
+    "links_deleted": 372,
+    "cstr": 1,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 59,
+    "oos": 0,
+    "oos_prev": 12,
+    "act_ne_earned": 673
+   }
+  },
+  "wpr": {
+   "checked": 20,
+   "mismatch": 13,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "06",
+  "id": "DAM2-02-009",
+  "files": [
+   "DAM2-02-009_Update_15-12-2026_Review.xlsx",
+   "DAM2-02-009_WPR_vs_Schedule_15-12-2026.xlsx",
+   "DAM2-02-009_WPR_email_15-12-2026.md",
+   "DAM2-02-009_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "06-dammam-2nd-industrial-city-logistics-zone-1km2/3-Baseline/All Files/DAM2 -02-09- Recovery.xer",
+   "prev_xer": "06-dammam-2nd-industrial-city-logistics-zone-1km2/4-Weekly update/W11 - 10-Dec-2026/All Files/02. WPR UPD As Dec. 08, 2026.xer",
+   "cur_xer": "06-dammam-2nd-industrial-city-logistics-zone-1km2/4-Weekly update/W12 - 17-Dec-2026/All Files/02. WPR UPD As Dec. 15, 2026.xer",
+   "prev_wpr": "06-dammam-2nd-industrial-city-logistics-zone-1km2/4-Weekly update/W11 - 10-Dec-2026/All Files/1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 08, 2026.xlsx",
+   "cur_wpr": "06-dammam-2nd-industrial-city-logistics-zone-1km2/4-Weekly update/W12 - 17-Dec-2026/All Files/1. DAM2-02-09-SAJ-TS9-1-DCM-WPR Dec. 15, 2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-04-11",
+    "finish_cur": "2027-03-25",
+    "contract_finish": "2027-01-29",
+    "delay_prev": 72,
+    "delay_cur": 55,
+    "earned_prev": 65.88,
+    "earned_cur": 67.52,
+    "planned_cur": 52.4,
+    "neg_float": 0,
+    "min_float": 0
+   },
+   "struct": {
+    "od": 919,
+    "links_added": 2316,
+    "links_deleted": 526,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 428,
+    "oos": 772,
+    "oos_prev": 788,
+    "act_ne_earned": 2
+   }
+  },
+  "wpr": {
+   "checked": 15,
+   "mismatch": 7,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "07",
+  "id": "SUD1-02-011",
+  "files": [
+   "SUD1-02-011_Update_14-12-2026_Review.xlsx",
+   "SUD1-02-011_WPR_vs_Schedule_14-12-2026.xlsx",
+   "SUD1-02-011_WPR_email_14-12-2026.md",
+   "SUD1-02-011_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "07-sudair-industrial-city-infrastructure-phase3/3-Baseline/All Files/Sudair 2 Pat2 = Infra Latest Baseline Approved..xer",
+   "prev_xer": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W11 - 10-Dec-2026/All Files/Sudair 2 Pat2-07-12-26.xer",
+   "cur_xer": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-02-011 UPS-Level 5-14-12-26.xer",
+   "prev_wpr": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W11 - 10-Dec-2026/All Files/SUD1-02-011 WPR 07-12-2026..xlsx",
+   "cur_wpr": "07-sudair-industrial-city-infrastructure-phase3/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-02-011 WPR 37-14-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2027-12-14",
+    "finish_cur": "2027-09-11",
+    "contract_finish": "2027-07-05",
+    "delay_prev": 162,
+    "delay_cur": 68,
+    "earned_prev": 62.28,
+    "earned_cur": 66.88,
+    "planned_cur": 70.12,
+    "neg_float": 229,
+    "min_float": -69.0
+   },
+   "struct": {
+    "od": 1,
+    "links_added": 859,
+    "links_deleted": 1420,
+    "cstr": 0,
+    "rsrc_budget": 1766
+   },
+   "progress": {
+    "no_progress": 118,
+    "oos": 0,
+    "oos_prev": 1249,
+    "act_ne_earned": 544
+   }
+  },
+  "wpr": {
+   "checked": 18,
+   "mismatch": 6,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "08",
+  "id": "JDH1-02-003",
+  "files": [
+   "JDH1-02-003_Update_15-12-2026_Review.xlsx",
+   "JDH1-02-003_WPR_vs_Schedule_15-12-2026.xlsx",
+   "JDH1-02-003_WPR_email_15-12-2026.md",
+   "JDH1-02-003_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "08-jeddah-1st-industrial-city-infrastructure-1km2-x/3-Baseline/All Files/01. JDH1-02-003 -ENJ-Baseline Schedule.xer",
+   "prev_xer": "08-jeddah-1st-industrial-city-infrastructure-1km2-x/4-Weekly update/W11 - 10-Dec-2026/All Files/02. JDH1-02-003 -ENJ-WPR-055-08-12-2026 Update Schedule.xer",
+   "cur_xer": "08-jeddah-1st-industrial-city-infrastructure-1km2-x/4-Weekly update/W12 - 17-Dec-2026/All Files/02. JDH1-02-003 -ENJ-WPR-056-15-12-2026 Update Schedule.xer",
+   "prev_wpr": "08-jeddah-1st-industrial-city-infrastructure-1km2-x/4-Weekly update/W11 - 10-Dec-2026/All Files/00. JDH1-02-003 -ENJ-WPR-055-08-12-2026.xlsx",
+   "cur_wpr": "08-jeddah-1st-industrial-city-infrastructure-1km2-x/4-Weekly update/W12 - 17-Dec-2026/All Files/00. JDH1-02-003 -ENJ-WPR-056-15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2028-04-22",
+    "finish_cur": "2028-04-29",
+    "contract_finish": "2027-11-18",
+    "delay_prev": 156,
+    "delay_cur": 163,
+    "earned_prev": 85.14,
+    "earned_cur": 86.03,
+    "planned_cur": 63.83,
+    "neg_float": 365,
+    "min_float": -138.6
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 6,
+    "links_deleted": 6,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 125,
+    "oos": 334,
+    "oos_prev": 334,
+    "act_ne_earned": 23
+   }
+  },
+  "wpr": {
+   "checked": 22,
+   "mismatch": 8,
+   "not_updated": [
+    "Procurement",
+    "Manpower"
+   ]
+  }
+ },
+ {
+  "p": "09",
+  "id": "TAB1-02-003",
+  "files": [
+   "TAB1-02-003_Update_14-12-2026_Review.xlsx",
+   "TAB1-02-003_WPR_vs_Schedule_14-12-2026.xlsx",
+   "TAB1-02-003_WPR_email_14-12-2026.md",
+   "TAB1-02-003_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "09-tabuk-additional-networks-completion/3-Baseline/All Files/REVICED SCHEDULE REV 02.xer",
+   "prev_xer": "09-tabuk-additional-networks-completion/4-Weekly update/W11 - 10-Dec-2026/All Files/7-12-2026.xer",
+   "cur_xer": "09-tabuk-additional-networks-completion/4-Weekly update/W12 - 17-Dec-2026/All Files/14-12-2026.xer",
+   "prev_wpr": "09-tabuk-additional-networks-completion/4-Weekly update/W11 - 10-Dec-2026/All Files/WPR 7-12-2026.xlsx",
+   "cur_wpr": "09-tabuk-additional-networks-completion/4-Weekly update/W12 - 17-Dec-2026/All Files/WPR 14-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2027-10-25",
+    "finish_cur": "2027-10-16",
+    "contract_finish": "2027-09-03",
+    "delay_prev": 52,
+    "delay_cur": 43,
+    "earned_prev": 54.37,
+    "earned_cur": 55.6,
+    "planned_cur": 41.98,
+    "neg_float": 212,
+    "min_float": -36.7
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 0,
+    "links_deleted": 0,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 170,
+    "oos": 324,
+    "oos_prev": 328,
+    "act_ne_earned": 2
+   }
+  },
+  "wpr": {
+   "checked": 15,
+   "mismatch": 7,
+   "not_updated": [
+    "Manpower"
+   ]
+  }
+ },
+ {
+  "p": "10",
+  "id": "DAM3-02-008",
+  "files": [
+   "DAM3-02-008_Update_12-12-2026_Review.xlsx",
+   "DAM3-02-008_WPR_vs_Schedule_12-12-2026.xlsx",
+   "DAM3-02-008_WPR_email_12-12-2026.md",
+   "DAM3-02-008_مراجعة_التقرير_الأسبوعي_12-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "10-dammam-3rd-industrial-city-phase1-part2/3-Baseline/All Files/MOD-2937-B4- Approve BL.xer",
+   "prev_xer": "10-dammam-3rd-industrial-city-phase1-part2/4-Weekly update/W11 - 10-Dec-2026/All Files/DAM3-02-008-WPR.68 - 2026-06-12.xer",
+   "cur_xer": "10-dammam-3rd-industrial-city-phase1-part2/4-Weekly update/W12 - 17-Dec-2026/All Files/DAM3-02-008-WPR.68 - 2026-14-12.xer",
+   "prev_wpr": "10-dammam-3rd-industrial-city-phase1-part2/4-Weekly update/W11 - 10-Dec-2026/All Files/00.DAM3-02-008-WPR 12-06-2026.xlsx",
+   "cur_wpr": "10-dammam-3rd-industrial-city-phase1-part2/4-Weekly update/W12 - 17-Dec-2026/All Files/00.DAM3-02-008-WPR 12-15-202601.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-05",
+    "dd_cur": "2026-12-12",
+    "finish_prev": "2027-12-01",
+    "finish_cur": "2027-12-02",
+    "contract_finish": "2027-05-18",
+    "delay_prev": 197,
+    "delay_cur": 198,
+    "earned_prev": 39.1,
+    "earned_cur": 39.1,
+    "planned_cur": 92.98,
+    "neg_float": 230,
+    "min_float": -231.0
+   },
+   "struct": {
+    "od": 34,
+    "links_added": 42,
+    "links_deleted": 23,
+    "cstr": 3,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 398,
+    "oos": 0,
+    "oos_prev": 850,
+    "act_ne_earned": 335
+   }
+  },
+  "wpr": {
+   "checked": 18,
+   "mismatch": 12,
+   "not_updated": [
+    "Procurement"
+   ]
+  }
+ },
+ {
+  "p": "11",
+  "id": "DAM3-05-011",
+  "files": [
+   "DAM3-05-011_Update_15-12-2026_Review.xlsx",
+   "DAM3-05-011_WPR_vs_Schedule_15-12-2026.xlsx",
+   "DAM3-05-011_WPR_email_15-12-2026.md",
+   "DAM3-05-011_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [
+   "no W11 WPR: sheet update status not checked"
+  ],
+  "inputs": {
+   "baseline": "11-dammam-3rd-44-ready-built-factories/3-Baseline/All Files/DAM3-05-11 Baseline Schedule.xer",
+   "prev_xer": "11-dammam-3rd-44-ready-built-factories/4-Weekly update/W11 - 10-Dec-2026/All Files/DAM3-05-11_WPR42_2026-12-08.xer",
+   "cur_xer": "11-dammam-3rd-44-ready-built-factories/4-Weekly update/W12 - 17-Dec-2026/All Files/DAM3-05-11_WPR43_2026-12-15.xer",
+   "prev_wpr": null,
+   "cur_wpr": "11-dammam-3rd-44-ready-built-factories/4-Weekly update/W12 - 17-Dec-2026/All Files/DAM3-05-11_WPR43_2026-12-15.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-02-18",
+    "finish_cur": "2027-02-18",
+    "contract_finish": "2027-03-06",
+    "delay_prev": -16,
+    "delay_cur": -16,
+    "earned_prev": 91.56,
+    "earned_cur": 92.41,
+    "planned_cur": 64.46,
+    "neg_float": 0,
+    "min_float": 0
+   },
+   "struct": {
+    "od": 117,
+    "links_added": 1178,
+    "links_deleted": 1157,
+    "cstr": 0,
+    "rsrc_budget": 16
+   },
+   "progress": {
+    "no_progress": 126,
+    "oos": 198,
+    "oos_prev": 222,
+    "act_ne_earned": 0
+   }
+  },
+  "wpr": {
+   "checked": 18,
+   "mismatch": 7,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "12",
+  "id": "DHRT-02-001",
+  "files": [
+   "DHRT-02-001_Update_14-12-2026_Review.xlsx",
+   "DHRT-02-001_WPR_vs_Schedule_14-12-2026.xlsx",
+   "DHRT-02-001_WPR_email_14-12-2026.md",
+   "DHRT-02-001_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "12-dhahran-tech-zones-development/3-Baseline/All Files/DHRT-01-001-BL00.R01-51.xer",
+   "prev_xer": "12-dhahran-tech-zones-development/4-Weekly update/W11 - 10-Dec-2026/All Files/DHRT-01-001-BL00.R01-66up06-12-2026.xer",
+   "cur_xer": "12-dhahran-tech-zones-development/4-Weekly update/W12 - 17-Dec-2026/All Files/DHRT-01-001-BL00.R01-66up14-12-2026.xer",
+   "prev_wpr": "12-dhahran-tech-zones-development/4-Weekly update/W11 - 10-Dec-2026/All Files/DHRT-01-001_WPR_-42- 06-12Rev.2026.1_.xlsx",
+   "cur_wpr": "12-dhahran-tech-zones-development/4-Weekly update/W12 - 17-Dec-2026/All Files/DHRT-01-001_WPR_-43- 14-12Rev.2026.1_.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2027-06-13",
+    "finish_cur": "2027-06-06",
+    "contract_finish": "2027-03-05",
+    "delay_prev": 100,
+    "delay_cur": 93,
+    "earned_prev": 30.69,
+    "earned_cur": 31.92,
+    "planned_cur": 19.19,
+    "neg_float": 591,
+    "min_float": -72.0
+   },
+   "struct": {
+    "od": 139,
+    "links_added": 96,
+    "links_deleted": 1733,
+    "cstr": 0,
+    "rsrc_budget": 3
+   },
+   "progress": {
+    "no_progress": 55,
+    "oos": 8,
+    "oos_prev": 1,
+    "act_ne_earned": 12
+   }
+  },
+  "wpr": {
+   "checked": 19,
+   "mismatch": 8,
+   "not_updated": [
+    "Quality-Stat"
+   ]
+  }
+ },
+ {
+  "p": "13",
+  "id": "DAMT-02-001",
+  "files": [
+   "DAMT-02-001_Update_15-12-2026_Review.xlsx",
+   "DAMT-02-001_WPR_vs_Schedule_15-12-2026.xlsx",
+   "DAMT-02-001_WPR_email_15-12-2026.md",
+   "DAMT-02-001_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "13-dammam-tech-zones-development/3-Baseline/All Files/4.MOD3-3147-RECOVERY-REV0.00-7-9-2026-FINAL (1).xer",
+   "prev_xer": "13-dammam-tech-zones-development/4-Weekly update/W11 - 10-Dec-2026/All Files/MOD3-3147-BL0-R0-6UPDATE 08-12-2026.xer",
+   "cur_xer": "13-dammam-tech-zones-development/4-Weekly update/W12 - 17-Dec-2026/All Files/MOD3-3147-BL0-R0-6UPDATE15-12-2026.xer",
+   "prev_wpr": "13-dammam-tech-zones-development/4-Weekly update/W11 - 10-Dec-2026/All Files/DAMT-01-002_WPR44_08-12-2026.xlsx",
+   "cur_wpr": "13-dammam-tech-zones-development/4-Weekly update/W12 - 17-Dec-2026/All Files/DAMT-01-002_WPR44_15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-01",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-07-08",
+    "finish_cur": "2027-07-22",
+    "contract_finish": "2027-02-23",
+    "delay_prev": 135,
+    "delay_cur": 149,
+    "earned_prev": 43.74,
+    "earned_cur": 44.31,
+    "planned_cur": 66.28,
+    "neg_float": 428,
+    "min_float": -144.0
+   },
+   "struct": {
+    "od": 1,
+    "links_added": 97,
+    "links_deleted": 35,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 43,
+    "oos": 0,
+    "oos_prev": 0,
+    "act_ne_earned": 52
+   }
+  },
+  "wpr": {
+   "checked": 21,
+   "mismatch": 6,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "14",
+  "id": "MKH2-02-003",
+  "files": [
+   "MKH2-02-003_Update_15-12-2026_Review.xlsx",
+   "MKH2-02-003_WPR_vs_Schedule_15-12-2026.xlsx",
+   "MKH2-02-003_WPR_email_15-12-2026.md",
+   "MKH2-02-003_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "14-makkah-2nd-industrial-city-networks-completion/3-Baseline/All Files/1. MKH2-02-003 - Baseline Programme.xer",
+   "prev_xer": "14-makkah-2nd-industrial-city-networks-completion/4-Weekly update/W11 - 10-Dec-2026/All Files/2. MKH2-02-003-ENJ-WPR-043-08-12-2026 UP 40.xer",
+   "cur_xer": "14-makkah-2nd-industrial-city-networks-completion/4-Weekly update/W12 - 17-Dec-2026/All Files/2. MKH2-02-003-ENJ-WPR-044-15-12-2026 UP 41.xer",
+   "prev_wpr": "14-makkah-2nd-industrial-city-networks-completion/4-Weekly update/W11 - 10-Dec-2026/All Files/00. MKH2-02-003-ENJ-WPR-043-08-12-2026.xlsx",
+   "cur_wpr": "14-makkah-2nd-industrial-city-networks-completion/4-Weekly update/W12 - 17-Dec-2026/All Files/00. MKH2-02-003-ENJ-WPR-044-15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-06-16",
+    "finish_cur": "2027-05-03",
+    "contract_finish": "2027-08-14",
+    "delay_prev": -59,
+    "delay_cur": -103,
+    "earned_prev": 91.47,
+    "earned_cur": 93.85,
+    "planned_cur": 67.09,
+    "neg_float": 0,
+    "min_float": 0
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 0,
+    "links_deleted": 0,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 11,
+    "oos": 31,
+    "oos_prev": 34,
+    "act_ne_earned": 19
+   }
+  },
+  "wpr": {
+   "checked": 16,
+   "mismatch": 4,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "15",
+  "id": "MKH2-02-004",
+  "files": [
+   "MKH2-02-004_Update_15-12-2026_Review.xlsx",
+   "MKH2-02-004_WPR_vs_Schedule_15-12-2026.xlsx",
+   "MKH2-02-004_WPR_email_15-12-2026.md",
+   "MKH2-02-004_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "15-makkah-2nd-industrial-city-akishiya-roads/3-Baseline/All Files/1. MKH2-02-004-Baseline Programme.xer",
+   "prev_xer": "15-makkah-2nd-industrial-city-akishiya-roads/4-Weekly update/W11 - 10-Dec-2026/All Files/2. MKH2-02-004-ENJ-WPR-024-08-12-2026 UP 21.xer",
+   "cur_xer": "15-makkah-2nd-industrial-city-akishiya-roads/4-Weekly update/W12 - 17-Dec-2026/All Files/2. MKH2-02-004-ENJ-WPR-025-15-12-2026 UP 22.xer",
+   "prev_wpr": "15-makkah-2nd-industrial-city-akishiya-roads/4-Weekly update/W11 - 10-Dec-2026/All Files/00. MKH2-02-004-ENJ-WPR-024-08-12-2026.xlsx",
+   "cur_wpr": "15-makkah-2nd-industrial-city-akishiya-roads/4-Weekly update/W12 - 17-Dec-2026/All Files/00. MKH2-02-004-ENJ-WPR-025-15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-10-26",
+    "finish_cur": "2027-11-02",
+    "contract_finish": "2027-08-24",
+    "delay_prev": 63,
+    "delay_cur": 70,
+    "earned_prev": 57.86,
+    "earned_cur": 61.46,
+    "planned_cur": 51.77,
+    "neg_float": 99,
+    "min_float": -59.0
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 0,
+    "links_deleted": 0,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 32,
+    "oos": 87,
+    "oos_prev": 74,
+    "act_ne_earned": 38
+   }
+  },
+  "wpr": {
+   "checked": 16,
+   "mismatch": 5,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "16",
+  "id": "SUD1-05-018",
+  "files": [
+   "SUD1-05-018_Update_14-12-2026_Review.xlsx",
+   "SUD1-05-018_WPR_vs_Schedule_14-12-2026.xlsx",
+   "SUD1-05-018_WPR_email_14-12-2026.md",
+   "SUD1-05-018_مراجعة_التقرير_الأسبوعي_14-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "16-sudair-sar-passenger-station/3-Baseline/All Files/SUD1-05-018 - Sudair SAR Railway Baseline 7.26.26.xer",
+   "prev_xer": "16-sudair-sar-passenger-station/4-Weekly update/W11 - 10-Dec-2026/All Files/SUD1-05-018-07-11-26.xer",
+   "cur_xer": "16-sudair-sar-passenger-station/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-05-018-14-12-26.xer",
+   "prev_wpr": "16-sudair-sar-passenger-station/4-Weekly update/W11 - 10-Dec-2026/All Files/SUD1-05-018 WPR 07-12-2026..xlsx",
+   "cur_wpr": "16-sudair-sar-passenger-station/4-Weekly update/W12 - 17-Dec-2026/All Files/SUD1-05-018 WPR 28 -14-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-14",
+    "finish_prev": "2028-01-12",
+    "finish_cur": "2028-01-06",
+    "contract_finish": "2027-08-06",
+    "delay_prev": 159,
+    "delay_cur": 153,
+    "earned_prev": 28.2,
+    "earned_cur": 29.04,
+    "planned_cur": 51.88,
+    "neg_float": 318,
+    "min_float": -132.0
+   },
+   "struct": {
+    "od": 147,
+    "links_added": 531,
+    "links_deleted": 912,
+    "cstr": 0,
+    "rsrc_budget": 2767
+   },
+   "progress": {
+    "no_progress": 38,
+    "oos": 1,
+    "oos_prev": 160,
+    "act_ne_earned": 99
+   }
+  },
+  "wpr": {
+   "checked": 17,
+   "mismatch": 2,
+   "not_updated": []
+  }
+ },
+ {
+  "p": "17",
+  "id": "MLTX-02-003",
+  "files": [
+   "MLTX-02-003_Update_13-12-2026_Review.xlsx",
+   "MLTX-02-003_WPR_vs_Schedule_13-12-2026.xlsx",
+   "MLTX-02-003_WPR_email_13-12-2026.md",
+   "MLTX-02-003_مراجعة_التقرير_الأسبوعي_13-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "17-stadiums-initiative-central-region/3-Baseline/All Files/01.Baseline Schedulel Recovery Schedule.01.xer",
+   "prev_xer": "17-stadiums-initiative-central-region/4-Weekly update/W11 - 10-Dec-2026/All Files/02. MLTX-02-003-UPS Level 5 - 2026-12-06.xer",
+   "cur_xer": "17-stadiums-initiative-central-region/4-Weekly update/W12 - 17-Dec-2026/All Files/02. MLTX-02-003-UPS Level 5 - 2026-12-13.xer",
+   "prev_wpr": "17-stadiums-initiative-central-region/4-Weekly update/W11 - 10-Dec-2026/All Files/MLTX-02-003-WPR 2026-Dec-06.xlsx",
+   "cur_wpr": "17-stadiums-initiative-central-region/4-Weekly update/W12 - 17-Dec-2026/All Files/MLTX-02-003-WPR 2026-Dec-13.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-04",
+    "dd_cur": "2026-12-13",
+    "finish_prev": "2027-03-29",
+    "finish_cur": "2027-04-07",
+    "contract_finish": "2026-12-16",
+    "delay_prev": 103,
+    "delay_cur": 112,
+    "earned_prev": 74.38,
+    "earned_cur": 74.76,
+    "planned_cur": 98.19,
+    "neg_float": 261,
+    "min_float": -95.8
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 439,
+    "links_deleted": 0,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 128,
+    "oos": 233,
+    "oos_prev": 233,
+    "act_ne_earned": 0
+   }
+  },
+  "wpr": {
+   "checked": 15,
+   "mismatch": 7,
+   "not_updated": [
+    "DB",
+    "Manpower"
+   ]
+  }
+ },
+ {
+  "p": "18",
+  "id": "MLTX-02-004",
+  "files": [
+   "MLTX-02-004_Update_15-12-2026_Review.xlsx",
+   "MLTX-02-004_WPR_vs_Schedule_15-12-2026.xlsx",
+   "MLTX-02-004_WPR_email_15-12-2026.md",
+   "MLTX-02-004_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "18-stadiums-initiative-western-region/3-Baseline/All Files/1.MLTX-02-004 - B1.xer",
+   "prev_xer": "18-stadiums-initiative-western-region/4-Weekly update/W11 - 10-Dec-2026/All Files/2. MLTX-02-004-UPS-32-8-12-2026.xer",
+   "cur_xer": "18-stadiums-initiative-western-region/4-Weekly update/W12 - 17-Dec-2026/All Files/2. MLTX-02-004-UPS-33-15-12-2026.xer",
+   "prev_wpr": "18-stadiums-initiative-western-region/4-Weekly update/W11 - 10-Dec-2026/All Files/00. MLTX-02-004-WPR-32-8-12-2026.xlsx",
+   "cur_wpr": "18-stadiums-initiative-western-region/4-Weekly update/W12 - 17-Dec-2026/All Files/00. MLTX-02-004-WPR-33-15-12-2026.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-08",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-05-30",
+    "finish_cur": "2027-05-29",
+    "contract_finish": "2027-01-25",
+    "delay_prev": 125,
+    "delay_cur": 124,
+    "earned_prev": 49.29,
+    "earned_cur": 53.35,
+    "planned_cur": 81.9,
+    "neg_float": 164,
+    "min_float": -99.0
+   },
+   "struct": {
+    "od": 0,
+    "links_added": 123,
+    "links_deleted": 531,
+    "cstr": 0,
+    "rsrc_budget": 2
+   },
+   "progress": {
+    "no_progress": 3,
+    "oos": 0,
+    "oos_prev": 57,
+    "act_ne_earned": 0
+   }
+  },
+  "wpr": {
+   "checked": 22,
+   "mismatch": 8,
+   "not_updated": [
+    "Procurement",
+    "Quality-Stat"
+   ]
+  }
+ },
+ {
+  "p": "19",
+  "id": "MLTX-02-005",
+  "files": [
+   "MLTX-02-005_Update_15-12-2026_Review.xlsx",
+   "MLTX-02-005_WPR_vs_Schedule_15-12-2026.xlsx",
+   "MLTX-02-005_WPR_email_15-12-2026.md",
+   "MLTX-02-005_مراجعة_التقرير_الأسبوعي_15-12-2026.xlsx"
+  ],
+  "notes": [],
+  "inputs": {
+   "baseline": "19-stadiums-initiative-eastern-region/3-Baseline/All Files/01.MLTX-02-005-Rev 05.xer",
+   "prev_xer": "19-stadiums-initiative-eastern-region/4-Weekly update/W11 - 10-Dec-2026/All Files/MLTX-02-005_WPR32-07-12-26.xer",
+   "cur_xer": "19-stadiums-initiative-eastern-region/4-Weekly update/W12 - 17-Dec-2026/All Files/MLTX-02-005_WPR33-15-12-26.xer",
+   "prev_wpr": "19-stadiums-initiative-eastern-region/4-Weekly update/W11 - 10-Dec-2026/All Files/MLTX-02-005_WPR32-07-12-26.xlsx",
+   "cur_wpr": "19-stadiums-initiative-eastern-region/4-Weekly update/W12 - 17-Dec-2026/All Files/MLTX-02-005_WPR33-15-12-26.xlsx"
+  },
+  "p6": {
+   "status": {
+    "dd_prev": "2026-12-07",
+    "dd_cur": "2026-12-15",
+    "finish_prev": "2027-04-12",
+    "finish_cur": "2027-04-19",
+    "contract_finish": "2027-01-02",
+    "delay_prev": 100,
+    "delay_cur": 107,
+    "earned_prev": 49.41,
+    "earned_cur": 50.43,
+    "planned_cur": 84.99,
+    "neg_float": 225,
+    "min_float": -88.1
+   },
+   "struct": {
+    "od": 2,
+    "links_added": 43,
+    "links_deleted": 265,
+    "cstr": 0,
+    "rsrc_budget": 0
+   },
+   "progress": {
+    "no_progress": 9,
+    "oos": 0,
+    "oos_prev": 0,
+    "act_ne_earned": 25
+   }
+  },
+  "wpr": {
+   "checked": 19,
+   "mismatch": 3,
+   "not_updated": []
+  }
+ }
+]
