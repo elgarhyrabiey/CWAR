@@ -70,7 +70,7 @@ def read_wpr(f):
         wr = {'AD':f'{WP}!V3', 'AE':f'{WP}!V4', 'AF':f'{WP}!X3', 'AG':f'{WP}!X4'}
         if not all(num(v) for v in w.values()):
             # same template shifted (e.g. KHJ1-02-007): find the values by their labels
-            lab = {'plan value':'AD', 'earned value':'AE', 'phys. plan value':'AF', 'phys. earn value':'AG',
+            lab = {'plan value':'AD', 'earned value':'AE', 'earn value':'AE', 'phys. plan value':'AF', 'phys. earn value':'AG',
                    'submitted invoices (gross value)':'AA', 'quality score':'AH', 'safety score':'AI'}
             w = {}; wr = {}
             for ri, r in enumerate(rows):
@@ -79,7 +79,11 @@ def read_wpr(f):
                     if k and k not in w:
                         x, xj = right(r, j)
                         if num(x): w[k] = x; wr[k] = f'{WP}!{CL(xj+1)}{ri+1} (next to "{str(v).strip()}")'
-            if not all(num(w.get(k)) for k in ('AD','AE','AF','AG')): w = {}
+                        elif isinstance(x, str) and x.startswith('#') and k in ('AD','AE','AF','AG'):
+                            ref[k] = f'{WP}!{CL(xj+1)}{ri+1} (next to "{str(v).strip()}", the contractor file shows {x})'
+            # keep a plan/actual pair only when both are there (e.g. MLTX-02-003 W13: overall % is #REF!, physical % is fine)
+            for a, b2 in (('AD','AE'), ('AF','AG')):
+                if not (num(w.get(a)) and num(w.get(b2))): w.pop(a, None); w.pop(b2, None)
         for k,v in w.items():
             if k not in d or d[k] is None: d[k] = v; ref[k] = wr[k]
         for ri, r in enumerate(rows):
@@ -184,7 +188,7 @@ def read_wpr(f):
         else:
             if len(h) > 5 and num(h[5]) and d.get('EU') is None: d['EU'] = h[5]; ref['EU'] = f'{hs[0]}!F4'
             if len(h) > 6 and num(h[6]) and d.get('EV') is None: d['EV'] = h[6]; ref['EV'] = f'{hs[0]}!G4'
-    return d if all(num(d.get(k)) for k in ('AD','AE')) else None
+    return d if all(num(d.get(k)) for k in ('AD','AE')) or all(num(d.get(k)) for k in ('AF','AG')) else None
 
 def find_wpr(root, p, week):
     for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/All Files/**/*.xls[xm]', recursive=True)):
