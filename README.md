@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-22Dec2026-automatic-R00.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W13%20-%2024-Dec-2026/CWAR-22Dec2026-automatic-R00.xlsx) |
+| Workbook (Excel) | [Download CWAR-22Dec2026-automatic-R01.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W13%20-%2024-Dec-2026/CWAR-22Dec2026-automatic-R01.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-22Dec2026.csv](W13%20-%2024-Dec-2026/CWAR-sheet-22Dec2026.csv) |
 | Every changed cell | [CHANGES-22Dec2026.md](W13%20-%2024-Dec-2026/CHANGES-22Dec2026.md) |
 
@@ -17,7 +17,7 @@ One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automa
 | Week | Automated CWAR | Automated vs manual |
 |---|---|---|
 | [W14 - 31-Dec-2026](W14%20-%2031-Dec-2026) | — | — |
-| [W13 - 24-Dec-2026](W13%20-%2024-Dec-2026) | [CWAR-22Dec2026-automatic-R00.xlsx](W13%20-%2024-Dec-2026/CWAR-22Dec2026-automatic-R00.xlsx) | — |
+| [W13 - 24-Dec-2026](W13%20-%2024-Dec-2026) | [CWAR-22Dec2026-automatic-R01.xlsx](W13%20-%2024-Dec-2026/CWAR-22Dec2026-automatic-R01.xlsx) | [COMPARE-22Dec2026.md](W13%20-%2024-Dec-2026/COMPARE-22Dec2026.md) — 606 match (86.3%) |
 | [W12 - 17-Dec-2026](W12%20-%2017-Dec-2026) | [CWAR-15Dec2026-automatic-R07.xlsx](W12%20-%2017-Dec-2026/CWAR-15Dec2026-automatic-R07.xlsx) | [COMPARE-15Dec2026.md](W12%20-%2017-Dec-2026/COMPARE-15Dec2026.md) — 626 match (89.2%) |
 | [W11 - 10-Dec-2026](W11%20-%2010-Dec-2026) | [CWAR-08Dec2026-automatic-R01.xlsx](W11%20-%2010-Dec-2026/CWAR-08Dec2026-automatic-R01.xlsx) | [COMPARE-08Dec2026.md](W11%20-%2010-Dec-2026/COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%) |
 | [W09 - 26-Nov-2026](W09%20-%2026-Nov-2026) | — | [COMPARE-trial-24Nov2026.md](W09%20-%2026-Nov-2026/COMPARE-trial-24Nov2026.md) — 434 of 540 cells match (80.4%) |
