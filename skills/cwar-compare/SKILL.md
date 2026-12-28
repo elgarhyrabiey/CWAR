@@ -15,15 +15,15 @@ The user (MODON owner-side project controls) keeps a manual CWAR and an automate
 
 ## Steps
 1. **Find the manual file for the date** and copy it to `manual/CWAR-<DDMonYYYY>-manual.xlsx` in the CWAR repo.
-2. **Make sure the automated file is current.** If contractor files were uploaded after the latest automatic revision (compare commit dates), build a new revision first, otherwise the comparison mostly measures stale inputs:
+2. **Do not update the CWAR data yourself.** The user's rule: the automated CWAR is updated only on Thursday (the scheduled "CWAR weekly update" task) or when the user explicitly asks for an update ("حدث الـ CWAR"). A request to compare is not a request to update: compare against the latest automatic revision as it is. If contractor files were uploaded after that revision, say so in the reply and ask whether to build a new revision; build it only if the user says yes:
    `python3 tools/run_week.py manual/CWAR-<previous week>-manual.xlsx <PROJECTS- clone> <prev Wnn> <cur Wnn> <YYYY-MM-DD>` — it writes R<n+1>, moves older revisions to `old revisions/`, and runs the comparison itself when the manual copy exists.
-3. **Or run only the comparison** with the bundled script (no other repo files needed):
+3. **Run the comparison** with the bundled script (no other repo files needed):
    `python3 -I scripts/compare.py AUTO.xlsx MANUAL.xlsx <week folder>/COMPARE-<DDMonYYYY>.md AUTO.sources.json`
    It writes both formats:
    - `COMPARE-<date>.md`: match %, differences per column, and a table of every difference with the automated value's source (file → sheet!cell) or why the base value was kept.
    - `COMPARE-<date>.xlsx`: sheets Summary (by column, by project), Differences (typed values, Automated − Manual, ⚠ lower-than-last-week flag, source, an empty "Your comment" column), All cells (✓/✗).
    Tolerances: 0.05 percentage points for %, 1 SAR for amounts, same day for dates. 27 weekly columns × the projects (AD AE AF AG AH AJ AK AL AM AN AY BC BF BG BH CD CE CF CG CH CI CJ CK CL CO CP CQ).
-4. **Publish**: commit the md + xlsx (and the manual copy, new revision) to CWAR; copy the two COMPARE files next to the manual file in PROJECTS- `main files/1-CWAR/<week>/`. If a hand-written COMPARE md already exists for that date, keep its text and regenerate only the xlsx.
+4. **Publish**: commit the md + xlsx (and the manual copy) to CWAR; copy the two COMPARE files next to the manual file in PROJECTS- `main files/1-CWAR/<week>/`. If a hand-written COMPARE md already exists for that date, keep its text and regenerate only the xlsx.
 
 ## Reading the result (what the user wants in the reply)
 Give the score (e.g. 606/702 = 86.3%) and group the differences by cause, not by cell — this is what makes the comparison useful:

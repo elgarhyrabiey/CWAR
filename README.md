@@ -8,7 +8,7 @@
 | CWAR sheet (table view) | [CWAR-sheet-22Dec2026.csv](W13%20-%2024-Dec-2026/CWAR-sheet-22Dec2026.csv) |
 | Every changed cell | [CHANGES-22Dec2026.md](W13%20-%2024-Dec-2026/CHANGES-22Dec2026.md) |
 
-Updated every Thursday from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-).
+Updated every Thursday (scheduled) from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-), and otherwise only when the user asks; uploading files does not change the CWAR data. A comparison with the manual CWAR uses the latest automatic revision as it is.
 
 ## Weekly folders
 

@@ -35,7 +35,7 @@ open(os.path.join(R, 'README.md'), 'w', encoding='utf8').write(f"""# CWAR — We
 | CWAR sheet (table view) | [CWAR-sheet-{tag}.csv]({u(wk + '/CWAR-sheet-' + tag + '.csv')}) |
 | Every changed cell | [CHANGES-{tag}.md]({u(wk + '/CHANGES-' + tag + '.md')}) |
 
-Updated every Thursday from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-).
+Updated every Thursday (scheduled) from the contractor weekly reports in [engmostafa2982-sudo/PROJECTS-](https://github.com/engmostafa2982-sudo/PROJECTS-), and otherwise only when the user asks; uploading files does not change the CWAR data. A comparison with the manual CWAR uses the latest automatic revision as it is.
 
 ## Weekly folders
 
