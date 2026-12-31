@@ -205,7 +205,14 @@ def pptx_physical(root, p, week):
     for f in sorted(glob.glob(f'{root}/{p}-*/4-Weekly update/{week} *-*/MD Files/*.md'), key=lambda x: 'pptx' not in x and 'tracking' not in x.lower()):
         t = open(f, encoding='utf8').read()
         m = re.search(r'نسبة الإنجاز المخطط له \| ([\d.]+)% \| نسبة الإنجاز الفعلي \| ([\d.]+)%', t)
-        if m: return f, {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100, '_ref': {'AF': 'PowerPoint: نسبة الإنجاز المخطط له', 'AG': 'PowerPoint: نسبة الإنجاز الفعلي'}}
+        if m:
+            d = {'AF': float(m.group(1))/100, 'AG': float(m.group(2))/100, '_ref': {'AF': 'PowerPoint: نسبة الإنجاز المخطط له', 'AG': 'PowerPoint: نسبة الإنجاز الفعلي'}}
+            # safety slide: "عدد ساعات العمل بدون إصابة" then (a few lines on) the number = total and safe manhours
+            h = re.search(r'عدد ساعات العمل بدون إصابة(?:\n[^\n]*){0,4}?\n\s*(\d[\d,]{3,})\s*\n', t)
+            if h:
+                d['EU'] = d['EV'] = float(h.group(1).replace(',', ''))
+                d['_ref']['EU'] = d['_ref']['EV'] = 'PowerPoint safety slide: عدد ساعات العمل بدون إصابة'
+            return f, d
         # MKH2-02-004 tracking sheet: overall progress (actual first, then plan)
         m = re.search(r'([\d.]+) ?% \| نسبة إنجاز المشروع الفعلية \| ([\d.]+) ?% \| نسبة تقدم المشروع المخططة', t)
         if m: return f, {'AD': round(float(m.group(2))/100, 4), 'AE': round(float(m.group(1))/100, 4), '_ref': {'AD': 'PowerPoint tracking sheet: نسبة تقدم المشروع المخططة', 'AE': 'PowerPoint tracking sheet: نسبة إنجاز المشروع الفعلية'}}
@@ -346,7 +353,7 @@ def main(base, root, calw, curw, rdate, out):
             elif deck:  # MD regex values first, the deck charts fill the rest
                 for k, v in deck.items():
                     if k != '_ref' and k not in cur: cur[k] = v; cur['_ref'][k] = deck['_ref'][k]
-            fields = [(c, k) for c, k in CORE + [('AF','CN')] if cur and k in cur]
+            fields = [(c, k) for c, k in CORE + [('AF','CN'), ('CG','EU'), ('CH','EV')] if cur and k in cur]
         if not cur:
             skipped.append((p,pid,f'no readable WPR in {curw}'))
             W(pid, '*', f'kept from base CWAR: no readable WPR (Excel with DB / Weekly Progress Report sheet, or a progress PowerPoint) in the {curw} folder'); continue
@@ -373,7 +380,13 @@ def main(base, root, calw, curw, rdate, out):
                     notes.append(f'{pid} {c}: CWAR value did not match the {calw} WPR; updated anyway (main progress field)')
             if num(nv) and rnd is not None: nv = round(nv, rnd) if rnd > 0 else int(round(nv))
             old = cw(c)
-            if c == 'CD' and num(nv): nv = int(round(nv))  # planned manpower may be an average: round it
+            if c == 'CD' and num(nv):
+                ce_raw = cur.get('CSCV')
+                if num(ce_raw) and abs(ce_raw - round(ce_raw)) > 0.01 and abs(nv - round(nv)) > 0.01:
+                    # the whole manpower table is in decimals (e.g. JDH3-02-009 W14): not head counts, keep it like CE/CF
+                    W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {nv:,.2f} and the actual manpower are not whole numbers, so they are not head counts')
+                    notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {nv:,.2f} is not a whole number (nor the actual manpower); not changed'); continue
+                nv = int(round(nv))  # planned manpower may be an average: round it
             if c in ('CE','CF','CL','AE') and num(nv) and abs(nv - round(nv)) > 0.01:  # head counts are whole numbers
                 W(pid, c, f'kept from base CWAR: {fn} {at(k)} = {nv:,.2f} is not a whole number, so it is not a head count')
                 notes.append(f'{pid} {NAMES[c]}: WPR {at(k)} = {nv:,.2f} is not a whole number; not changed'); continue
@@ -455,10 +468,9 @@ def main(base, root, calw, curw, rdate, out):
                 plan.append(dict(p='S', id=pid, row=i+1, col=c, old=o, new=nv, src=t)); ch = True
             for c in ('AF', 'AY', 'CD', 'CE', 'CF', 'CG', 'CH', 'CI', 'CJ', 'CK', 'CL'):
                 W(pid, c, 'kept from base CWAR: supervision contract, this column is not in the financial file')
-            if ch:
-                plan.append(dict(p='S', id=pid, row=i+1, col='BC', old=r[CI('BC')-1], new=rd, src='CWAR report date'))
-                W(pid, 'BC', 'CWAR report date (set for every updated project)')
-            else: W(pid, 'BC', 'kept from base CWAR: nothing changed in the financial file')
+            # the manual CWAR moves BC of every supervision contract to the report date, changed or not
+            plan.append(dict(p='S', id=pid, row=i+1, col='BC', old=r[CI('BC')-1], new=rd, src='CWAR report date'))
+            W(pid, 'BC', 'CWAR report date (set for every supervision contract)')
     # AG / AH = number of invoices whose running total in the WPR Invoice Log equals AM / AN; AK = value of invoice no. AH
     for pid, (cur, wsrc) in wprs.items():
         inv = cur.get('INV') or []

@@ -4,7 +4,7 @@
 
 | File | Open |
 |---|---|
-| Workbook (Excel) | [Download CWAR-29Dec2026-automatic-R00.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W14%20-%2031-Dec-2026/CWAR-29Dec2026-automatic-R00.xlsx) |
+| Workbook (Excel) | [Download CWAR-29Dec2026-automatic-R02.xlsx](https://github.com/elgarhyrabiey/CWAR/raw/main/W14%20-%2031-Dec-2026/CWAR-29Dec2026-automatic-R02.xlsx) |
 | CWAR sheet (table view) | [CWAR-sheet-29Dec2026.csv](W14%20-%2031-Dec-2026/CWAR-sheet-29Dec2026.csv) |
 | Every changed cell | [CHANGES-29Dec2026.md](W14%20-%2031-Dec-2026/CHANGES-29Dec2026.md) |
 
@@ -16,7 +16,7 @@ One folder per Thursday, named as in PROJECTS- (`W12 - 17-Dec-2026`): the automa
 
 | Week | Automated CWAR | Automated vs manual |
 |---|---|---|
-| [W14 - 31-Dec-2026](W14%20-%2031-Dec-2026) | [CWAR-29Dec2026-automatic-R00.xlsx](W14%20-%2031-Dec-2026/CWAR-29Dec2026-automatic-R00.xlsx) | — |
+| [W14 - 31-Dec-2026](W14%20-%2031-Dec-2026) | [CWAR-29Dec2026-automatic-R02.xlsx](W14%20-%2031-Dec-2026/CWAR-29Dec2026-automatic-R02.xlsx) | [COMPARE-29Dec2026.md](W14%20-%2031-Dec-2026/COMPARE-29Dec2026.md) — 633 match (90.2%) |
 | [W13 - 24-Dec-2026](W13%20-%2024-Dec-2026) | [CWAR-22Dec2026-automatic-R01.xlsx](W13%20-%2024-Dec-2026/CWAR-22Dec2026-automatic-R01.xlsx) | [COMPARE-22Dec2026.md](W13%20-%2024-Dec-2026/COMPARE-22Dec2026.md) — 606 match (86.3%) |
 | [W12 - 17-Dec-2026](W12%20-%2017-Dec-2026) | [CWAR-15Dec2026-automatic-R07.xlsx](W12%20-%2017-Dec-2026/CWAR-15Dec2026-automatic-R07.xlsx) | [COMPARE-15Dec2026.md](W12%20-%2017-Dec-2026/COMPARE-15Dec2026.md) — 626 match (89.2%) |
 | [W11 - 10-Dec-2026](W11%20-%2010-Dec-2026) | [CWAR-08Dec2026-automatic-R01.xlsx](W11%20-%2010-Dec-2026/CWAR-08Dec2026-automatic-R01.xlsx) | [COMPARE-08Dec2026.md](W11%20-%2010-Dec-2026/COMPARE-08Dec2026.md) — 571 of 702 cells match (81.3%) |
@@ -59,7 +59,9 @@ Base: **CWAR-22Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 18 | MLTX-02-004 | 00. MLTX-02-004-WPR-35-29-12-2026.xlsx → DB!AD4 | 88.92% → 93.46% | 57.67% → 60.10% |
 | 19 | MLTX-02-005 | MLTX-02-005_WPR35-28-12-26.xlsx → DB!AD4 | 50.88% → 51.64% | 51.61% → 51.72% |
 | S | MLTX-01-100 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value | 39.17% → 45.50% | 39.17% → 45.50% |
+| S | ORG1-06-005 | CWAR report date | unchanged | unchanged |
 | S | ORG1-06-006 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid | unchanged | unchanged |
+| S | MLTX-01-113 | CWAR report date | unchanged | unchanged |
 | S | WAS1-02-002S | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% | 57.27% → 59.36% | 57.27% → 59.36% |
 | S | MLTX-07-006 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value − Value_of_Invoice_Paid | 95.07% → 86.59% | 95.07% → 86.59% |
 
@@ -105,6 +107,7 @@ Cumulative values that went down. The new value from the source file is in the C
 - JDH3-02-009 Safe Manhours: 147,980 → 153,200, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 3,704.05 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 216.84 is not a whole number; not changed
+- JDH3-02-009 Plan Manpower: WPR Weekly Progress Report!T90 (under "Total Plan") = 4,621.82 is not a whole number (nor the actual manpower); not changed
 - JDH3-02-009 BF kept (tracked separately from BG)
 - TAB1-02-003 BF kept (tracked separately from BG)
 - MLTX-02-003 BF kept (tracked separately from BG)

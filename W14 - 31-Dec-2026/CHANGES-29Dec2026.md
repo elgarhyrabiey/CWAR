@@ -31,7 +31,9 @@ Base: **CWAR-22Dec2026-manual.xlsx**. Source: contractor WPRs in engmostafa2982-
 | 18 | MLTX-02-004 | 00. MLTX-02-004-WPR-35-29-12-2026.xlsx → DB!AD4 | 88.92% → 93.46% | 57.67% → 60.10% |
 | 19 | MLTX-02-005 | MLTX-02-005_WPR35-28-12-26.xlsx → DB!AD4 | 50.88% → 51.64% | 51.61% → 51.72% |
 | S | MLTX-01-100 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Executed_Work_Value | 39.17% → 45.50% | 39.17% → 45.50% |
+| S | ORG1-06-005 | CWAR report date | unchanged | unchanged |
 | S | ORG1-06-006 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid | unchanged | unchanged |
+| S | MLTX-01-113 | CWAR report date | unchanged | unchanged |
 | S | WAS1-02-002S | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% | 57.27% → 59.36% | 57.27% → 59.36% |
 | S | MLTX-07-006 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-07-006, column Executed_Work_Value − Value_of_Invoice_Paid | 95.07% → 86.59% | 95.07% → 86.59% |
 
@@ -77,6 +79,7 @@ Cumulative values that went down. The new value from the source file is in the C
 - JDH3-02-009 Safe Manhours: 147,980 → 153,200, below the total manhours: the safe-hours counter restarted after an accident
 - JDH3-02-009 Actual Manpower: WPR DB!CS4 + DB!CV4 = 3,704.05 is not a whole number; not changed
 - JDH3-02-009 Saudi Manpower: WPR DB!CX4 = 216.84 is not a whole number; not changed
+- JDH3-02-009 Plan Manpower: WPR Weekly Progress Report!T90 (under "Total Plan") = 4,621.82 is not a whole number (nor the actual manpower); not changed
 - JDH3-02-009 BF kept (tracked separately from BG)
 - TAB1-02-003 BF kept (tracked separately from BG)
 - MLTX-02-003 BF kept (tracked separately from BG)
@@ -112,7 +115,6 @@ Cumulative values that went down. The new value from the source file is in the C
 | JDH3-02-009 | CI962 | Safety Score | 81.00% | 78.00% | JDH3-02-009-WPR.87 28-12-2026.xlsx → Weekly Progress Report!Z5 (next to "Safety Score") |
 | JDH3-02-009 | CK962 | Quality Score | 88.81% | 88.86% | JDH3-02-009-WPR.87 28-12-2026.xlsx → Weekly Progress Report!Z3 (next to "Quality Score") |
 | JDH3-02-009 | CL962 | Quality NCRs | 124 | 125 | JDH3-02-009-WPR.87 28-12-2026.xlsx → Quality-Stat!C5 (NCR issued) |
-| JDH3-02-009 | CD962 | Plan Manpower | 453 | 4,622 | JDH3-02-009-WPR.87 28-12-2026.xlsx → Weekly Progress Report!T90 (under "Total Plan") |
 | JDH3-02-009 | AL962 | Value of Invoices Submitted | 280,450,762.43 | 289,631,541.35 | JDH3-02-009-WPR.87 28-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") |
 | JDH3-02-009 | CO962 | Original Physical Plan % | 57.18% | 57.52% | JDH3-02-009-WPR.87 28-12-2026.xlsx → DB!AF4 (same as CP) |
 | JDH3-02-009 | AD962 | Total FIR Approved Value | 320,524,046.19 | 289,631,541.35 | JDH3-02-009-WPR.87 28-12-2026.xlsx → Weekly Progress Report!S5 (next to "Submitted Invoices (Gross Value)") = Submitted Invoices (AD can not be lower than invoiced value) ⚠ LOWER than last week (320,524,046.19 → 289,631,541.35): not normal, please check |
@@ -208,6 +210,8 @@ Cumulative values that went down. The new value from the source file is in the C
 | DAM3-02-008 | BC839 | Data Date | 22-Dec-2026 | 29-Dec-2026 | CWAR report date |
 | DAM3-05-011 | CP870 | Revised Physical Plan % | 93.87% | 95.46% | DAM3-05-11_WPR45_2026-12-29.pptx.md → PowerPoint: نسبة الإنجاز المخطط له |
 | DAM3-05-011 | CQ870 | Physical Actual % | 94.31% | 95.88% | DAM3-05-11_WPR45_2026-12-29.pptx.md → PowerPoint: نسبة الإنجاز الفعلي |
+| DAM3-05-011 | CG870 | Total Manhours | 414,570 | 431,430 | DAM3-05-11_WPR45_2026-12-29.pptx.md → PowerPoint safety slide: عدد ساعات العمل بدون إصابة |
+| DAM3-05-011 | CH870 | Safe Manhours | 414,570 | 431,430 | DAM3-05-11_WPR45_2026-12-29.pptx.md → PowerPoint safety slide: عدد ساعات العمل بدون إصابة |
 | DAM3-05-011 | CO870 | Original Physical Plan % | 93.87% | 95.46% | DAM3-05-11_WPR45_2026-12-29.pptx.md → PowerPoint: نسبة الإنجاز المخطط له (same as CP) |
 | DAM3-05-011 | BC870 | Data Date | 22-Dec-2026 | 29-Dec-2026 | CWAR report date |
 | DHRT-02-001 | BG871 | Revised Plan % | 65.51% | 70.52% | DHRT-01-001_WPR_-45- 28-12Rev.2026 (version 1).xlsx → DB!AD4 |
@@ -320,8 +324,10 @@ Cumulative values that went down. The new value from the source file is in the C
 | MLTX-01-100 | CQ274 | Physical Actual % | 39.17% | 45.50% | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Financial_Progress_% |
 | MLTX-01-100 | AJ274 | Date Last Invoice Paid | 24-Aug-2026 | 08-Dec-2026 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = MLTX-01-100, column Date_Last_Invoice_Paid (dd-mm-yyyy; day/month corrected) |
 | MLTX-01-100 | BC274 | Data Date | 24-Dec-2026 | 29-Dec-2026 | CWAR report date |
+| ORG1-06-005 | BC630 | Data Date | 22-Dec-2026 | 29-Dec-2026 | CWAR report date |
 | ORG1-06-006 | AK632 | Value of Last Invoice Paid | 1,126,420.00 | 1,083,603.33 | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = ORG1-06-006, column Executed_Work_Value − Value_of_Invoice_Paid |
 | ORG1-06-006 | BC632 | Data Date | 22-Dec-2026 | 29-Dec-2026 | CWAR report date |
+| MLTX-01-113 | BC633 | Data Date | 22-Dec-2026 | 29-Dec-2026 | CWAR report date |
 | WAS1-02-002S | BF864 | Original Baseline Plan % | 57.27% | 59.36% | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
 | WAS1-02-002S | BG864 | Revised Plan % | 57.27% | 59.36% | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
 | WAS1-02-002S | BH864 | Actual % | 57.27% | 59.36% | PORTFOLIO FINANCIAL PERFORMANCE 23-12-2026.xlsx → Master Data, row Project_Code = WAS1-02-002S, column Financial_Progress_% |
